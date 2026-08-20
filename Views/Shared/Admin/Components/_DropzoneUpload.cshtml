@@ -1,0 +1,62 @@
+@model Unimart.ViewModels.Admin.Forms.AdminDropzoneUploadViewModel
+@{
+    var existingUrls = (Model.ExistingUrls ?? string.Empty)
+        .Split(["\r\n", "\n", ";", ","], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+<article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+  <h2 class="mb-4 text-[16px] font-semibold text-ink-900">@Model.Label</h2>
+  @if (!string.IsNullOrWhiteSpace(Model.ExistingUrlsName))
+  {
+    <input type="hidden" name="@Model.ExistingUrlsName" value="@Model.ExistingUrls" />
+  }
+  <label
+    data-drop-zone
+    class="flex cursor-pointer flex-col gap-3 rounded-base border-2 border-dashed border-brand-300 bg-brand-50/40 px-5 py-5 transition-colors hover:bg-brand-50 sm:flex-row sm:items-center sm:text-left"
+  >
+    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-base bg-brand-100 text-brand-600">
+      <i data-lucide="upload" class="h-5 w-5"></i>
+    </span>
+    <span>
+      <span class="block text-[14px] font-semibold text-ink-900">@Model.Title</span>
+      <span class="mt-0.5 block text-[13px] text-ink-400">@Model.Subtitle</span>
+    </span>
+    <input type="file" name="@Model.FileName" multiple="@Model.Multiple" accept="@Model.Accept" aria-label="Upload @Model.Label files" class="sr-only" />
+  </label>
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", Model.FileName)
+  @if (!string.IsNullOrWhiteSpace(Model.HelpText))
+  {
+    <p class="mt-2 text-[12px] text-ink-400">@Model.HelpText</p>
+  }
+  <div id="@Model.PreviewId" class="mt-4 flex flex-wrap gap-3">
+    @foreach (var url in existingUrls)
+    {
+      <div class="relative h-20 w-20 overflow-hidden rounded-base border border-surface-line bg-surface-body" data-existing-media="@url">
+        <img src="@url" alt="" class="h-full w-full object-cover" />
+        <button type="button" data-remove-existing-media aria-label="Remove media"
+                class="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full text-white shadow"
+                style="background-color: #dc2626;">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    }
+  </div>
+</article>
+
+<script>
+  document.addEventListener('click', function (event) {
+    const removeButton = event.target.closest('[data-remove-existing-media]');
+    if (!removeButton) return;
+    const mediaItem = removeButton.closest('[data-existing-media]');
+    const container = removeButton.closest('article');
+    const hiddenInput = container?.querySelector('input[type="hidden"][name="@Model.ExistingUrlsName"]');
+    if (!mediaItem || !hiddenInput) return;
+    const removedUrl = mediaItem.dataset.existingMedia;
+    hiddenInput.value = hiddenInput.value
+      .split(/[\r\n;,]+/)
+      .map(value => value.trim())
+      .filter(value => value && value !== removedUrl)
+      .join('\n');
+    mediaItem.remove();
+  });
+</script>

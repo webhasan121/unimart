@@ -1,0 +1,16 @@
+@model string
+@{
+    var errors = ViewData.ModelState.TryGetValue(Model, out var fieldState)
+        ? fieldState.Errors
+        : null;
+}
+
+@if (errors is { Count: > 0 })
+{
+  <div class="mt-1.5 space-y-1">
+    @foreach (var error in errors)
+    {
+      <p class="text-[12px] font-semibold text-danger-500">@error.ErrorMessage</p>
+    }
+  </div>
+}

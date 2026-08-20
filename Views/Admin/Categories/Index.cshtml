@@ -1,0 +1,173 @@
+@model Unimart.ViewModels.Admin.Categories.CategoryIndexViewModel
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Categories";
+    ViewData["AdminPage"] = "categories";
+    ViewData["AdminScript"] = "/admin/assets/main.bundle.js";
+    var fallbackImage = "/admin/assets/images/catagory-img/cat-bg-headphones-01.webp";
+}
+
+<main class="px-4 py-6 lg:px-6 min-h-[calc(100vh-140px)]">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <p class="mb-1 text-[13px] font-semibold uppercase text-brand-600">Catalog</p>
+      <h1 class="text-[24px] font-semibold text-ink-900">Categories</h1>
+      <p class="mt-1 text-[14px] text-ink-500">Organize storefront navigation and merchandising groups.</p>
+    </div>
+    <a href="/admin/categories/create" class="inline-flex h-11 items-center gap-2 rounded-base bg-brand-600 px-4 text-[14px] font-semibold text-white hover:bg-brand-700">
+      <i data-lucide="plus" class="h-4 w-4"></i> Add Category
+    </a>
+  </div>
+
+  @if (TempData["SuccessMessage"] is string success)
+  {
+    <div class="mb-5 rounded-base border border-success-500/30 bg-success-50 px-4 py-3 text-[13px] font-semibold text-success-600">@success</div>
+  }
+  @if (TempData["ErrorMessage"] is string error)
+  {
+    <div class="mb-5 rounded-base border border-danger-500/30 bg-danger-50 px-4 py-3 text-[13px] font-semibold text-danger-600">@error</div>
+  }
+
+  <section class="mb-6 rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-[20px] font-medium text-ink-900">Category</h2>
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-cat-prev aria-label="Previous categories" class="grid h-8 w-8 place-items-center rounded-full border border-surface-line text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink-500"><i data-lucide="chevron-left" class="h-4 w-4"></i></button>
+        <button type="button" data-cat-next aria-label="Next categories" class="grid h-8 w-8 place-items-center rounded-full border border-surface-line text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink-500"><i data-lucide="chevron-right" class="h-4 w-4"></i></button>
+      </div>
+    </div>
+    <div data-cat-scroll class="no-scrollbar mt-5 flex flex-nowrap gap-5 overflow-x-auto pb-2">
+      @foreach (var category in Model.Categories)
+      {
+        <a href="/admin/categories/edit/@category.Id" class="group min-w-[110px] text-center">
+          <span class="mx-auto block h-[104px] w-[104px] transition duration-300">
+            <img src="@(string.IsNullOrWhiteSpace(category.ThumbnailUrl) ? fallbackImage : category.ThumbnailUrl)" alt="" width="104" height="104" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          </span>
+          <span class="mt-3 block truncate text-[14px] tracking-normal text-ink-600 transition-colors group-hover:text-brand-600">@category.Name</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <form id="bulk-delete-form" method="post" action="/admin/categories/bulk-delete">
+    @Html.AntiForgeryToken()
+  </form>
+  <form id="delete-category-form" method="post" action="/admin/categories/0/delete">
+    @Html.AntiForgeryToken()
+  </form>
+
+  <section data-list-table data-list-noun="categories" class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+    <div class="mb-5 flex flex-wrap items-center gap-3">
+      <label class="relative block min-w-[200px] flex-1">
+        <span class="sr-only">Search categories</span>
+        <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"></i>
+        <input data-list-search class="h-11 w-full rounded-base border border-surface-line bg-surface-body pl-11 pr-4 text-[14px] focus:border-brand-600" type="search" placeholder="Search categories" />
+      </label>
+      <select data-list-filter class="h-11 rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600">
+        <option value="all">All status</option>
+        <option value="published">Published</option>
+        <option value="draft">Draft</option>
+        <option value="archived">Archived</option>
+      </select>
+      <div class="relative">
+        <button type="button" data-menu-toggle="cols-categories" aria-haspopup="true" aria-expanded="false" class="inline-flex h-11 items-center gap-2 rounded-base border border-surface-line bg-surface-card px-4 text-[14px] font-semibold text-ink-700 transition-colors hover:bg-surface-muted">
+          <i data-lucide="sliders-horizontal" class="h-4 w-4"></i> Columns
+        </button>
+        <div data-menu="cols-categories" class="absolute right-0 z-20 mt-2 hidden w-48 rounded-base border border-surface-line bg-surface-card p-2 shadow-card">
+          <p class="px-2 py-1 text-[12px] font-semibold uppercase text-ink-400">Toggle columns</p>
+          <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted"><input type="checkbox" data-col-item="3" checked aria-label="Toggle Slug column" /> Slug</label>
+          <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted"><input type="checkbox" data-col-item="4" checked aria-label="Toggle Products column" /> Products</label>
+          <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted"><input type="checkbox" data-col-item="5" checked aria-label="Toggle Status column" /> Status</label>
+        </div>
+      </div>
+      <button type="button" data-bulk-delete disabled class="inline-flex h-11 items-center justify-center gap-2 rounded-base bg-danger-500 px-4 text-[14px] font-semibold text-white transition-colors hover:bg-danger-600 disabled:cursor-not-allowed disabled:opacity-50">
+        <i data-lucide="trash-2" class="h-4 w-4"></i> Delete Selected (<span data-bulk-count>0</span>)
+      </button>
+    </div>
+
+    <div class="dashboard-scrollbar overflow-x-auto">
+      <table class="w-full min-w-[820px] text-left">
+        <thead>
+          <tr class="border-b border-surface-line text-[13px] uppercase text-ink-400">
+            <th class="w-10 pb-3 pr-3"><input data-select-all type="checkbox" aria-label="Select all categories" class="h-4 w-4" /></th>
+            <th class="pb-3 pr-4 font-semibold"><button type="button" data-sort="name" class="inline-flex items-center gap-1 uppercase hover:text-ink-700">Category <i data-lucide="chevrons-up-down" class="h-3.5 w-3.5"></i></button></th>
+            <th class="pb-3 pr-4 font-semibold">Slug</th>
+            <th class="pb-3 pr-4 font-semibold"><button type="button" data-sort="count" data-sort-type="num" class="inline-flex items-center gap-1 uppercase hover:text-ink-700">Products <i data-lucide="chevrons-up-down" class="h-3.5 w-3.5"></i></button></th>
+            <th class="pb-3 pr-4 font-semibold">Status</th>
+            <th class="pb-3 text-right font-semibold">Action</th>
+          </tr>
+        </thead>
+        <tbody data-cat-tbody class="text-[14px]">
+          @foreach (var category in Model.Categories)
+          {
+            var status = category.Status.ToLowerInvariant();
+            var displayStatus = char.ToUpperInvariant(status[0]) + status[1..];
+            var badgeClass = status == "published" ? "bg-success-50 text-success-600" : status == "archived" ? "bg-danger-50 text-danger-500" : "bg-surface-muted text-ink-600";
+            <tr data-cat-row data-name="@category.Name" data-status="@status" data-count="@category.ProductCount" class="border-b border-surface-line hover:bg-surface-body/70">
+              <td class="py-4 pr-3"><input data-row-select form="bulk-delete-form" name="selectedIds" value="@category.Id" type="checkbox" aria-label="Select @category.Name" class="h-4 w-4" /></td>
+              <td class="py-4 pr-4">
+                <div class="flex items-center gap-3">
+                  <img src="@(string.IsNullOrWhiteSpace(category.ThumbnailUrl) ? fallbackImage : category.ThumbnailUrl)" alt="" width="48" height="48" loading="lazy" decoding="async" class="h-12 w-12 rounded-base bg-surface-body object-cover" />
+                  <a href="/admin/categories/edit/@category.Id" class="font-semibold text-ink-900 hover:text-brand-600">@category.Name</a>
+                </div>
+              </td>
+              <td class="py-4 pr-4 text-ink-500">@category.Slug</td>
+              <td class="py-4 pr-4 text-ink-700">@category.ProductCount products</td>
+              <td class="py-4 pr-4"><span class="badge @badgeClass">@displayStatus</span></td>
+              <td class="py-4 text-right">
+                <div class="inline-flex items-center gap-1">
+                  <a href="/admin/categories/edit/@category.Id" class="icon-button hover:bg-brand-50 hover:text-brand-600" aria-label="Edit category"><i data-lucide="pencil" class="h-4 w-4"></i></a>
+                  <button type="button" class="icon-button hover:bg-danger-50 hover:text-danger-500" aria-label="Delete category" data-category-delete-url="/admin/categories/@category.Id/delete" data-modal-open="confirm-delete" data-modal-message="This will permanently remove the '@category.Name' category. Products assigned to it will not be deleted."><i data-lucide="trash-2" class="h-4 w-4"></i></button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p data-list-empty class="hidden py-10 text-center text-[14px] text-ink-400">No categories match your search.</p>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-surface-line pt-4">
+      <p class="text-[13px] text-ink-500" data-list-info>Showing @Model.Categories.Count of @Model.Categories.Count categories</p>
+    </div>
+  </section>
+</main>
+
+<div data-modal="confirm-delete" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+  <div data-modal-backdrop class="absolute inset-0 bg-ink-900/50 opacity-0 transition-opacity duration-300"></div>
+  <div data-modal-panel class="relative w-full max-w-md scale-95 rounded-card bg-surface-card p-6 text-center opacity-0 shadow-lift transition-all duration-300">
+    <button type="button" data-modal-close class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-base text-ink-400 transition-colors hover:bg-surface-muted hover:text-ink-700" aria-label="Close"><i data-lucide="x" class="h-4 w-4"></i></button>
+    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-danger-50 text-danger-500"><i data-lucide="trash-2" class="h-6 w-6"></i></div>
+    <h3 id="confirm-delete-title" class="text-[20px] font-semibold text-ink-900">Are you sure?</h3>
+    <p class="mx-auto mt-2 max-w-xs text-[14px] text-ink-500" data-modal-message>This item will be permanently removed. This action cannot be undone.</p>
+    <div class="mt-6 flex items-center justify-center gap-3">
+      <button type="button" data-modal-close class="h-11 min-w-[88px] rounded-base border border-surface-line px-5 text-[14px] font-semibold text-ink-700 transition-colors hover:bg-surface-muted">No</button>
+      <button type="button" data-modal-confirm class="h-11 min-w-[88px] rounded-base bg-danger-500 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-danger-600">Yes, delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const modal = document.querySelector('[data-modal="confirm-delete"]');
+    const singleForm = document.getElementById('delete-category-form');
+    const bulkForm = document.getElementById('bulk-delete-form');
+    let deleteMode = null;
+
+    document.querySelectorAll('[data-category-delete-url]').forEach((button) => {
+      button.addEventListener('click', () => {
+        deleteMode = 'single';
+        singleForm.action = button.dataset.categoryDeleteUrl;
+      });
+    });
+
+    document.querySelector('[data-bulk-delete]')?.addEventListener('click', () => {
+      deleteMode = 'bulk';
+    });
+
+    modal?.querySelector('[data-modal-confirm]')?.addEventListener('click', () => {
+      if (deleteMode === 'single') singleForm.submit();
+      if (deleteMode === 'bulk') bulkForm.submit();
+    });
+  })();
+</script>

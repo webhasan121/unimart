@@ -1,0 +1,96 @@
+@model Unimart.ViewModels.Admin.Categories.CategoryFormViewModel
+@using Unimart.ViewModels.Admin.Shared
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Category";
+    ViewData["AdminPage"] = "categories";
+    ViewData["AdminScript"] = "/admin/assets/addCategory.bundle.js";
+}
+
+<main class="min-h-[calc(100vh-140px)] px-4 py-5 lg:px-6">
+  <div class="edit-category-page-header mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0 max-w-full">
+      <nav class="mb-1 flex items-center gap-1.5 text-[13px] text-ink-400">
+        <a href="/admin/dashboard" class="hover:text-brand-600">Home</a>
+        <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+        <a href="/admin/categories" class="hover:text-brand-600">Catalog</a>
+        <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+        <span class="text-ink-700">Edit Category</span>
+      </nav>
+      <h1 class="text-[22px] font-semibold text-ink-900">Edit Category</h1>
+      <p class="mt-1 break-words text-[14px] text-ink-500">Update the category thumbnail, description, SEO meta, and product assignment rules.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" data-drawer-open="form-guide" class="inline-flex h-10 items-center gap-2 rounded-base border border-surface-line px-4 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted">
+        <i data-lucide="panel-left" class="h-4 w-4"></i> Form Guide
+      </button>
+      <button type="button" data-modal-open="confirm-delete" data-modal-message="This will permanently remove the '@Model.Name' category. Products assigned to it will not be deleted." class="inline-flex h-10 items-center gap-2 rounded-base border border-danger-100 bg-danger-50 px-4 text-[14px] font-semibold text-danger-500 hover:bg-danger-100">
+        <i data-lucide="trash-2" class="h-4 w-4"></i> Delete Category
+      </button>
+    </div>
+  </div>
+
+  <partial name="_CategoryForm" model="Model" />
+
+  <div class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-surface-line pt-5">
+    @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new AdminButtonViewModel { Text = "Cancel", Variant = "secondary", Href = "/admin/categories" })
+    @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new AdminButtonViewModel { Text = "Save Changes", Icon = "save", Type = "submit", Form = "edit-category-form" })
+  </div>
+</main>
+
+<form id="delete-category-form" method="post" action="/admin/categories/@Model.Id/delete">
+  @Html.AntiForgeryToken()
+</form>
+
+<div data-modal="confirm-delete" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+  <div data-modal-backdrop class="absolute inset-0 bg-ink-900/50 opacity-0 transition-opacity duration-300"></div>
+  <div data-modal-panel class="relative w-full max-w-md scale-95 rounded-card bg-surface-card p-6 text-center opacity-0 shadow-lift transition-all duration-300">
+    <button type="button" data-modal-close class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-base text-ink-400 transition-colors hover:bg-surface-muted hover:text-ink-700" aria-label="Close"><i data-lucide="x" class="h-4 w-4"></i></button>
+    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-danger-50 text-danger-500"><i data-lucide="trash-2" class="h-6 w-6"></i></div>
+    <h3 id="confirm-delete-title" class="text-[20px] font-semibold text-ink-900">Are you sure?</h3>
+    <p class="mx-auto mt-2 max-w-xs text-[14px] text-ink-500" data-modal-message>This item will be permanently removed. This action cannot be undone.</p>
+    <div class="mt-6 flex items-center justify-center gap-3">
+      <button type="button" data-modal-close class="h-11 min-w-[88px] rounded-base border border-surface-line px-5 text-[14px] font-semibold text-ink-700 transition-colors hover:bg-surface-muted">No</button>
+      <button type="submit" form="delete-category-form" class="h-11 min-w-[88px] rounded-base bg-danger-500 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-danger-600">Yes, delete</button>
+    </div>
+  </div>
+</div>
+
+<div data-drawer="form-guide" class="fixed inset-0 z-50 hidden justify-end" role="dialog" aria-modal="true">
+  <div data-drawer-backdrop class="absolute inset-0 bg-ink-900/45 opacity-0 transition-opacity duration-200"></div>
+  <aside data-drawer-panel class="relative ml-auto flex h-full w-full max-w-md translate-x-full flex-col bg-surface-card shadow-lift transition-transform duration-200">
+    <div class="flex items-start justify-between gap-4 border-b border-surface-line px-5 py-4">
+      <div>
+        <p class="text-[12px] font-semibold uppercase tracking-wide text-brand-600">Form Guide</p>
+        <h2 class="mt-1 text-[18px] font-semibold text-ink-900">Compact editing checklist</h2>
+        <p class="mt-1 text-[13px] text-ink-500">Use the tabs to finish only the section you are working on.</p>
+      </div>
+      <button type="button" data-drawer-close class="grid h-9 w-9 shrink-0 place-items-center rounded-base border border-surface-line text-ink-500 hover:bg-surface-muted hover:text-ink-900" aria-label="Close form guide"><i data-lucide="x" class="h-4 w-4"></i></button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-5 py-5">
+      <div class="space-y-4">
+        <section class="rounded-base border border-surface-line p-4">
+          <h3 class="text-[14px] font-semibold text-ink-900">Before publishing</h3>
+          <ul class="mt-3 space-y-2 text-[13px] text-ink-500">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 text-success-500"></i>Required category name and status are filled.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 text-success-500"></i>Thumbnail and preview match the storefront content.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 text-success-500"></i>SEO and assignment rules are reviewed before saving.</li>
+          </ul>
+        </section>
+        <section class="rounded-base border border-surface-line p-4">
+          <h3 class="text-[14px] font-semibold text-ink-900">Fast layout tips</h3>
+          <p class="mt-2 text-[13px] leading-6 text-ink-500">Use General for content, SEO for search metadata, and Rules for automatic product assignment.</p>
+        </section>
+        <section class="rounded-base border border-surface-line p-4">
+          <h3 class="text-[14px] font-semibold text-ink-900">Common saves</h3>
+          <div class="mt-3 grid grid-cols-2 gap-2 text-[12px] font-semibold text-ink-600">
+            <span class="rounded-base bg-surface-muted px-3 py-2">Draft first</span>
+            <span class="rounded-base bg-surface-muted px-3 py-2">Check preview</span>
+            <span class="rounded-base bg-surface-muted px-3 py-2">Review rules</span>
+            <span class="rounded-base bg-surface-muted px-3 py-2">Save changes</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </aside>
+</div>

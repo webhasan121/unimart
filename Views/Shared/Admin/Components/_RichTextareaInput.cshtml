@@ -1,0 +1,48 @@
+@model Unimart.ViewModels.Admin.Forms.AdminRichTextareaInputViewModel
+@{
+    var textareaClass = string.IsNullOrWhiteSpace(Model.TextareaClass)
+        ? "min-h-[132px] w-full resize-y bg-transparent px-3 py-3 text-[14px] text-ink-700 placeholder:text-ink-400 focus:outline-none"
+        : Model.TextareaClass;
+}
+
+<div class="@Model.ContainerClass">
+  <span class="text-[13px] font-semibold text-ink-700">
+    @Model.Label
+    @if (Model.Required)
+    {
+      <span class="text-danger-500">*</span>
+    }
+  </span>
+  <div class="mt-1.5 rounded-base border border-surface-line bg-surface-body">
+    <div class="flex flex-wrap items-center gap-1 border-b border-surface-line px-3 py-2">
+      <select class="h-7 rounded border-0 bg-transparent py-0 text-[12px] text-ink-600 focus:ring-0">
+        <option>Normal</option>
+        <option>Heading 1</option>
+        <option>Heading 2</option>
+      </select>
+      <div class="mx-1 h-5 w-px bg-surface-line"></div>
+      <button type="button" class="rounded px-2 py-1 text-[13px] font-bold text-ink-600 hover:bg-surface-muted">B</button>
+      <button type="button" class="rounded px-2 py-1 text-[13px] italic text-ink-600 hover:bg-surface-muted">I</button>
+      <button type="button" class="rounded px-2 py-1 text-[13px] text-ink-600 underline hover:bg-surface-muted">U</button>
+      <div class="mx-1 h-5 w-px bg-surface-line"></div>
+      <button type="button" aria-label="Insert image" class="rounded px-2 py-1 hover:bg-surface-muted">
+        <i data-lucide="image" class="h-3.5 w-3.5 text-ink-600"></i>
+      </button>
+      <button type="button" aria-label="Insert code snippet" class="rounded px-2 py-1 hover:bg-surface-muted">
+        <i data-lucide="code" class="h-3.5 w-3.5 text-ink-600"></i>
+      </button>
+    </div>
+    <textarea
+      rows="@Model.Rows"
+      name="@Model.Name"
+      required="@Model.Required"
+      placeholder="@Model.Placeholder"
+      class="@textareaClass"
+    >@Model.Value</textarea>
+  </div>
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", Model.Name)
+  @if (!string.IsNullOrWhiteSpace(Model.HelpText))
+  {
+    <p class="mt-1 text-[12px] text-ink-400">@Model.HelpText</p>
+  }
+</div>

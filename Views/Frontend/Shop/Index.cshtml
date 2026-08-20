@@ -1,0 +1,2753 @@
+﻿@{
+    Layout = "~/Views/Shared/Frontend/_FrontendLayout.cshtml";
+    ViewData["Title"] = "Shop Products";
+    ViewData["Description"] = "Browse products at Unimart Tech Store.";
+}
+
+<style>
+    .rbt-product-card:not(.dynamic-product-card) { display: none !important; }
+    .dynamic-product-card .rbt-card-img { height: 260px; }
+    .dynamic-product-card .rbt-card-img .rbt-prd-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+</style>
+
+
+
+    
+    
+@* Shop page previously contained a duplicate static header. The shared layout renders _FrontendHeader. *@
+@*
+    
+*@
+    <div class="rbt-breadcrumb-two rbt-bg-color-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="rbt-breadcrumb-inner text-left">
+                    <ul class="rbt-breadcrumb-page-list justify-content-start mt--0">
+                        <li class="rbt-breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li>
+                            <div class="icon-right"><i class="fa-solid fa-chevron-right"></i></div>
+                        </li>
+                        <li class="rbt-breadcrumb-item"><a href="#">Pages</a></li>
+                        <li>
+                            <div class="icon-right"><i class="fa-solid fa-chevron-right"></i></div>
+                        </li>
+                        <li class="rbt-breadcrumb-item active">Shop</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  
+
+    <!-- Start Component Area -->
+    <div class="rbt-component-area rbt-catagories-area pt--0 pt_sm--16 pt_md--16 rbt-bg-color-white">
+        <div class="container">
+            <!-- Start Component Area -->
+<div class="row row--12 align-items-end rbt-tablet-row rbt-mobile-row">
+
+    <!-- Start Single Card  -->
+@{ var featuredCategories = ViewBag.FeaturedCategories as IReadOnlyList<Unimart.Models.Category> ?? []; }
+@foreach (var category in featuredCategories)
+{
+    var image = string.IsNullOrWhiteSpace(category.ThumbnailUrl) ? "/frontend/assets/images/catagory-img/cat-img-01.webp" : category.ThumbnailUrl;
+    <div class="col-lg-1-8 col-md-2 col-sm-3 col-3">
+        <a class="rbt-cat-box rbt-cat-box-1 text-center rbt-scroll-trigger fade_in" href="/categories/@category.Slug">
+            <div class="inner"><div class="rbt-image-portion"><img src="@image" alt="@category.Name"></div><div class="content"><p class="title">@category.Name</p></div></div>
+        </a>
+    </div>
+}
+<!-- End Component Area -->
+        </div>
+    </div>
+    <!-- End Component Area -->
+
+    <div class="rbt-component-area ptb--32 ptb_sm--12 ptb_md--20">
+        <div class="container">
+            <div class="rbt-separator rbt-separator-gray200"></div>
+        </div>
+    </div>
+
+    <!-- Start Component Area -->
+    <div class="rbt-component-area rbt-shop-filter-area rbt-bg-color-white rbt-section-gapBottom">
+        <div class="container">
+            <div class="row row--16 mt_dec--24 overflow-hidden">
+                <div class="col-xl-3 col-lg-4 col-md-12 col-sm-12 col-12 mt--24 d-none d-lg-block">
+                    <aside class="rbt-sidebar has-rbt-fshape d-none d-lg-block">
+    <div class="rbt-sidebar-widget-wrapper rbt-sidebar-bg-one position-relative">
+
+        <div class="rbt-sidebar-top">
+            <h2 class="rbt-sidebar-title h6"><i class="fa-sharp fa-regular fa-filter-list mr--4"></i>
+                Filter & Refine
+                <span class="rbt-fshape-right-portion">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="42" height="40" viewBox="0 0 52 50" fill="none">
+                        <path
+                            d="M51.5337 49.984C-64.8544 49.9977 116.427 49.9764 0.0390625 49.9901C0.0390625 31.262 0.0390625 20.7619 0.0390625 2.03378C11.2391 1.63419 16.5034 4.56468 19.5034 10.5602L30.0034 38.5311C34.0374 47.934 45.4209 49.4481 51.5337 49.984Z"
+                            fill="var(--color-white)" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.246 1.97519C16.582 3.50685 18.8114 5.90944 20.3979 9.07997L20.4213 9.12681L30.9315 37.1248C33.053 42.053 36.807 44.7979 40.7367 46.3047C44.6934 47.8219 48.798 48.068 51.4731 47.987C51.4731 47.987 51.51 49.2041 51.5337 49.984C48.7087 50.0695 44.3134 49.8162 40.02 48.17C35.7052 46.5155 31.4643 43.4388 29.0842 37.891L29.0751 37.8698C29.0751 37.8698 19.997 12.7279 18.5857 9.92689C17.1743 7.12591 15.2591 5.09828 12.4108 3.79055C8.49554 1.49902 0.0390625 2.03378 0.0390625 2.03378C0.0390625 20.7619 0.0390625 31.262 0.0390625 49.9901L0.0408325 0.0348727C5.70805 -0.16568 9.9493 0.461575 13.246 1.97519Z"
+                            fill="var(--color-gray-200)" />
+                    </svg>
+                </span>
+            </h2>
+        </div>
+        <div class="rbt-sidebar-bottom">
+            <!-- Start Widget Area  -->
+            <div class="rbt-single-widget rbt-widget-categories">
+                <div class="rbt-single-widget-inner">
+                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                        <a data-bs-toggle="collapse" href="#rbt-collapse-3" role="button" aria-expanded="false"
+                            aria-controls="rbt-collapse-3">
+                            Categories
+                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                        </a>
+                    </h2>
+                    <div class="collapse show" id="rbt-collapse-3">
+                        <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
+                            <li class="rbt-check-group">
+                                <input id="cat-list-1" type="checkbox" name="cat-list-1">
+                                <label for="cat-list-1">Accessories <span class="rbt-lable count">(96)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="cat-list-2" type="checkbox" name="cat-list-2">
+                                <label for="cat-list-2">Best seller <span class="rbt-lable count">(12)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="cat-list-3" type="checkbox" name="cat-list-3">
+                                <label for="cat-list-3">Computers & Tablets <span
+                                        class="rbt-lable count">(67)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="cat-list-4" type="checkbox" name="cat-list-4">
+                                <label for="cat-list-4">Home Audio & Theatre<span
+                                        class="rbt-lable count">(30)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="cat-list-5" type="checkbox" name="cat-list-5">
+                                <label for="cat-list-5">Home Theatre Accessories <span
+                                        class="rbt-lable count">(89)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="cat-list-6" type="checkbox" name="cat-list-6">
+                                <label for="cat-list-6">Media Streamers<span class="rbt-lable count">(37)</span></label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- End Widget Area  -->
+
+            <!-- Start Widget Area  -->
+            <div class="rbt-single-widget rbt-widget-categories">
+                <div class="rbt-single-widget-inner">
+                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                        <a data-bs-toggle="collapse" href="#rbt-collapse-6" role="button" aria-expanded="false"
+                            aria-controls="rbt-collapse-6">
+                            Customer Reviews
+                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                        </a>
+                    </h2>
+                    <div class="collapse show" id="rbt-collapse-6">
+                        <ul class="rbt-sidebar-list-wrapper rbt-categories-review-list">
+                            <li class="rbt-review-group">
+                                <a href="#" class="rbt-card-rating d-flex">
+                                    <ul class="rbt-rating-icon-list">
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star"></i></li>
+                                    </ul>
+                                    <p class="rbt-rating-text">& Up</p>
+                                </a>
+                            </li>
+                            <li class="rbt-review-group">
+                                <a href="#" class="rbt-card-rating d-flex">
+                                    <ul class="rbt-rating-icon-list">
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star"></i></li>
+                                    </ul>
+                                    <p class="rbt-rating-text">& Up</p>
+                                </a>
+                            </li>
+                            <li class="rbt-review-group">
+                                <a href="#" class="rbt-card-rating d-flex">
+                                    <ul class="rbt-rating-icon-list">
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star"></i></li>
+                                        <li><i class="fa-solid fa-star"></i></li>
+                                    </ul>
+                                    <p class="rbt-rating-text">& Up</p>
+                                </a>
+                            </li>
+                            <li class="rbt-review-group">
+                                <a href="#" class="rbt-card-rating d-flex">
+                                    <ul class="rbt-rating-icon-list">
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                        <li><i class="fa-solid fa-star"></i></li>
+                                        <li><i class="fa-solid fa-star"></i></li>
+                                        <li><i class="fa-solid fa-star"></i></li>
+                                    </ul>
+                                    <p class="rbt-rating-text">& Up</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- End Widget Area  -->
+
+            <!-- Start Widget Area  -->
+            <div class="rbt-single-widget rbt-widget-categories">
+                <div class="rbt-single-widget-inner">
+                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                        <a data-bs-toggle="collapse" href="#rbt-collapse-7" role="button" aria-expanded="false"
+                            aria-controls="rbt-collapse-7">
+                            Filter by price
+                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                        </a>
+                    </h2>
+                    <div class="collapse show" id="rbt-collapse-7">
+                        <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-fil-1" type="checkbox" name="rbt-cat-list-fil-1">
+                                <label for="rbt-cat-list-fil-1">Under $25 <span
+                                        class="rbt-lable count">(9)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-fil-2" type="checkbox" name="rbt-cat-list-fil-2">
+                                <label for="rbt-cat-list-fil-2">$25 to $50 <span
+                                        class="rbt-lable count">(12)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-fil-3" type="checkbox" name="rbt-cat-list-fil-3">
+                                <label for="rbt-cat-list-fil-3">$50 to $100 <span
+                                        class="rbt-lable count">(67)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-fil-4" type="checkbox" name="rbt-cat-list-fil-4">
+                                <label for="rbt-cat-list-fil-4">$100 to $200<span
+                                        class="rbt-lable count">(30)</span></label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-fil-5" type="checkbox" name="rbt-cat-list-fil-5">
+                                <label for="rbt-cat-list-fil-5">$200 & Above<span
+                                        class="rbt-lable count">(89)</span></label>
+                            </li>
+                        </ul>
+                        <div class="rbt-price-range-slider">
+                            <div id="rbt-slider-range" class="rbt-range-bar"></div>
+
+                            <p class="rbt-range-value">
+                                <input type="text" id="amount" readonly>
+                            </p>
+                        </div>
+                        <div class="rbt-price-input-grp">
+                            <input type="number" min="0" placeholder="$ Min">
+                            <input type="number" min="0" placeholder="$ Max">
+                            <a href="#" class="rbt-btn">$Go</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Widget Area  -->
+
+            <!-- Start Widget Area  -->
+            <div class="rbt-single-widget rbt-widget-categories">
+                <div class="rbt-single-widget-inner">
+                    <h2 class="rbt-widget-title rbt-widget-title-without-border pb--0 h4">
+                        <a data-bs-toggle="collapse" href="#rbt-collapse-8" role="button" aria-expanded="false"
+                            aria-controls="rbt-collapse-8">
+                            Filter by color
+                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                        </a>
+                    </h2>
+                    <div class="rbt-inner-search-field border-0 pt--16 pb--16">
+                        <div class="rbt-search-input-section rbt-sm-search-section">
+                            <input class="rbt-filter-search-field" type="text" placeholder="Search and Select Product">
+                            <span class="search-btn search-btn-dark bg-transparent rbt-text-color-gray-400"><i
+                                    class="fa-sharp fa-solid fa-magnifying-glass"></i></span>
+                        </div>
+                    </div>
+                    <div class="collapse show" id="rbt-collapse-8">
+                        <div class="rbt-has-show-more">
+                            <span class="rbt-filter-item-not-found rbt-text-color-danger">Color not matched</span>
+                            <ul
+                                class="rbt-sidebar-list-wrapper rbt-categories-list-color-swatch rbt-search-filter-item-list rbt-has-show-more-inner-content">
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-black"></span>
+                                            <span class="rbt-color-swatch-text">Black</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(33)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content active">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-blue"></span>
+                                            <span class="rbt-color-swatch-text">Blue</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(56)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-brown"></span>
+                                            <span class="rbt-color-swatch-text">Brown</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(90)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-gray"></span>
+                                            <span class="rbt-color-swatch-text">Gray</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(33)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-green"></span>
+                                            <span class="rbt-color-swatch-text">Green</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(46)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-orange"></span>
+                                            <span class="rbt-color-swatch-text">Orange</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(94)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-red"></span>
+                                            <span class="rbt-color-swatch-text">Red</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(85)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-yellow"></span>
+                                            <span class="rbt-color-swatch-text">Yellow</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(55)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-orange"></span>
+                                            <span class="rbt-color-swatch-text">Orange</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(94)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-red"></span>
+                                            <span class="rbt-color-swatch-text">Red</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(85)</span>
+                                </li>
+                                <li class="rbt-color-swatch-group">
+                                    <a href="#" class="rbt-color-swatch-content">
+                                        <span class="rbt-color-swatch">
+                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-yellow"></span>
+                                            <span class="rbt-color-swatch-text">Yellow</span>
+                                        </span>
+                                    </a>
+                                    <span class="rbt-color-swatch-count">(55)</span>
+                                </li>
+                            </ul>
+                            <div class="rbt-show-more-btn-area">
+                                <button class="rbt-show-more-btn">Show More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Widget Area  -->
+
+            <!-- Start Widget Area  -->
+            <div class="rbt-single-widget rbt-widget-categories">
+                <div class="rbt-single-widget-inner">
+                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                        <a data-bs-toggle="collapse" href="#rbt-collapse-9" role="button" aria-expanded="false"
+                            aria-controls="rbt-collapse-9">
+                            Brand
+                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                        </a>
+                    </h2>
+                    <div class="collapse show" id="rbt-collapse-9">
+                        <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check rbt-categories-brand-list-check">
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-brand-radio-1" type="radio" name="rbt-cat-list-brand-radio">
+                                <label for="rbt-cat-list-brand-radio-1">
+                                    <span class="rbt-lable-content">
+                                        <span class="rbt-lable-img"><img
+                                                src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-01.webp"
+                                                alt="Catagory Image"></span>
+                                        <span class="rbt-lable-text">Acme</span>
+                                    </span>
+                                    <span class="rbt-lable-count">(96)</span>
+                                </label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-brand-radio-2" type="radio" name="rbt-cat-list-brand-radio">
+                                <label for="rbt-cat-list-brand-radio-2">
+                                    <span class="rbt-lable-content">
+                                        <span class="rbt-lable-img"><img
+                                                src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-02.webp"
+                                                alt="Catagory Image"></span>
+                                        <span class="rbt-lable-text">Aurarts</span>
+                                    </span>
+                                    <span class="rbt-lable-count">(12)</span>
+                                </label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-brand-radio-3" type="radio" name="rbt-cat-list-brand-radio">
+                                <label for="rbt-cat-list-brand-radio-3">
+                                    <span class="rbt-lable-content">
+                                        <span class="rbt-lable-img"><img
+                                                src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-03.webp"
+                                                alt="Catagory Image"></span>
+                                        <span class="rbt-lable-text">Hamofy</span>
+                                    </span>
+                                    <span class="rbt-lable-count">(67)</span>
+                                </label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-brand-radio-4" type="radio" name="rbt-cat-list-brand-radio">
+                                <label for="rbt-cat-list-brand-radio-4">
+                                    <span class="rbt-lable-content">
+                                        <span class="rbt-lable-img"><img
+                                                src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-04.webp"
+                                                alt="Catagory Image"></span>
+                                        <span class="rbt-lable-text">Starwalks</span>
+                                    </span>
+                                    <span class="rbt-lable-count">(30)</span>
+                                </label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-brand-radio-5" type="radio" name="rbt-cat-list-brand-radio">
+                                <label for="rbt-cat-list-brand-radio-5">
+                                    <span class="rbt-lable-content">
+                                        <span class="rbt-lable-img"><img
+                                                src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-05.webp"
+                                                alt="Catagory Image"></span>
+                                        <span class="rbt-lable-text">Massive</span>
+                                    </span>
+                                    <span class="rbt-lable-count">(89)</span>
+                                </label>
+                            </li>
+                            <li class="rbt-check-group">
+                                <input id="rbt-cat-list-brand-radio-6" type="radio" name="rbt-cat-list-brand-radio">
+                                <label for="rbt-cat-list-brand-radio-6">
+                                    <span class="rbt-lable-content">
+                                        <span class="rbt-lable-img"><img
+                                                src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-06.webp"
+                                                alt="Catagory Image"></span>
+                                        <span class="rbt-lable-text">Superga</span>
+                                    </span>
+                                    <span class="rbt-lable-count">(60)</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- End Widget Area  -->
+
+            <!-- Start Widget Area  -->
+            <div class="rbt-single-widget rbt-widget-categories">
+                <div class="rbt-single-widget-inner">
+                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                        <a data-bs-toggle="collapse" href="#rbt-collapse-10" role="button" aria-expanded="false"
+                            aria-controls="rbt-collapse-10">
+                            Promotion & Services
+                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                        </a>
+                    </h2>
+                    <div class="collapse show" id="rbt-collapse-10">
+                        <div class="rbt-sidebar-list-wrapper rbt-tag-list justify-content-start pt--0">
+                            <a href="#">Free Delivery <i class="fa-regular fa-truck-fast"></i></a>
+                            <a href="#">Hot Deals <i class="fa-sharp fa-regular fa-stars"></i></a>
+                            <a href="#">Authentic Brands <i class="fa-regular fa-badge-check"></i></a>
+                            <a href="#">Cash On Delivery <i class="fa-regular fa-money-bill"></i></a>
+                            <a href="#">Installment <i class="fa-sharp fa-regular fa-calendar-days"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Widget Area  -->
+        </div>
+    </div>
+    <div class="rbt-sidebar-widget-wrapper">
+        <div class="rbt-sidebar-widget-img">
+            <a href="#"><img src="/frontend/assets/images/sidebar/sidebar-banner-one.webp" alt="Sidebar Banner"></a>
+        </div>
+    </div>
+</aside>
+                </div>
+                <div class="col-xl-9 col-lg-8 col-md-12 col-sm-12 col-12 mt--24 mt_sm--8 mt_md--8">
+                    <div class="row row--12">
+    <div class="col-md-12">
+        <div class="rbt-shop-tools-wrapper">
+            <div class="rbt-shop-tool-content rbt-shop-filter-tag-wrapper w-100">
+                <p class="rbt-shop-tools-title h6">Fast FIlter :</p>
+                <div class="rbt-shop-filter-tag-list rbt-tag-list rbt-tag-list-rounded rbt-tag-list-var-one">
+                    <a href="#"><i class="fa-regular fa-truck-fast"></i> Featured</a>
+                    <a href="#"><i class="fa-sharp fa-regular fa-stars"></i> Best Sellers</a>
+                    <a href="#"><i class="fa-regular fa-badge-check"></i> Top Rated </a>
+                    <a href="#"><i class="fa-regular fa-money-bill"></i> New</a>
+                    <a href="#"><i class="fa-sharp fa-regular fa-calendar-days"></i> Top Items</a>
+                    <a href="#"><i class="fa-sharp fa-regular fa-stars"></i> Popular Item</a>
+                    <a href="#"><i class="fa-regular fa-badge-check"></i> Top Rated </a>
+                    <a href="#"><i class="fa-regular fa-palette"></i> Best Colors</a>
+                </div>
+            </div>
+        </div>
+        <div class="rbt-shop-tools-wrapper rbt-shop-tools-wrapper-var-one mt--20 mt_sm--12">
+            <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper sm_w-100 md_w-100">
+                <p class="rbt-shop-tools-title h6">Showing 1â€“20 of 45 results </p>
+                <div class="rbt-shop-view-btn-list rbt-tag-list-rounded rbt-shop-view-menu d-none d-lg-flex">
+                    <a href="#" class="tooltips" data-tooltip="List Style" data-tooltip-position="top"><i
+                            class="fa-regular fa-list"></i></a>
+                    <a href="#" class="tooltips" data-tooltip="Two Column" data-tooltip-position="top"><i
+                            class="fa-regular fa-grid-2"></i></a>
+                    <a class="active tooltips" href="#" data-tooltip="Three Column" data-tooltip-position="top"><i
+                            class="fa-sharp fa-light fa-grid"></i></a>
+                    <a href="#" class="tooltips" data-tooltip="Four Column" data-tooltip-position="top"><i
+                            class="fa-sharp fa-light fa-grid-4"></i></a>
+                </div>
+                <div class="rbt-shop-tools-title h3 rbt--text-color-heading d-flex w-100 justify-content-end d-lg-none">
+                    <div class="rbt-modern-select rbt-shop-view-sort-select-one rbt-shop-sort-icon-only">
+                        <select class="rbt-select-activation rbt-select-icon-only" aria-label="Sort products">
+                            <option value="latest">Sort by latest</option>
+                            <option value="date">Sort by date</option>
+                            <option value="oldest">Sort by oldest</option>
+                            <option value="type">Sort by type</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="rbt-shop-tool-content rbt-shop-view-sort-wrapper d-none d-lg-flex">
+                <div class="rbt-tools-select-single">
+                    <p class="rbt-shop-tools-title h6">Sort :</p>
+                    <div class="rbt-modern-select rbt-shop-view-sort-select-one">
+                        <select class="rbt-select-activation">
+                            <option>Sort by latest</option>
+                            <option>Sort by date</option>
+                            <option>Sort by oldest</option>
+                            <option>Sort by type</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="rbt-tools-select-single d-none d-lg-flex">
+                    <p class="rbt-shop-tools-title h6">Show :</p>
+                    <div class="rbt-modern-select rbt-shop-view-sort-select-two">
+                        <select class="rbt-select-activation">
+                            <option>16 Items</option>
+                            <option>12 Items</option>
+                            <option>8 Items</option>
+                            <option>4 Items</option>
+                            <option>2 Items</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper d-none d-lg-flex">
+                <div class="rbt-inner-search-field style-one rbt-search-field-rounded">
+                    <input type="text" placeholder="Search for products">
+                    <button class="rbt-round-btn search-btn" type="submit" aria-label="Search"><i
+                            class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+
+        </div>
+        <div class="rbt-shop-tools-wrapper mt--20 d-none d-lg-block">
+            <div class="rbt-shop-tool-content rbt-shop-filter-tag-wrapper">
+                <div
+                    class="rbt-shop-filter-tag-list rbt-tag-list rbt-tag-list-sm rbt-tag-list-bg-var-one rbt-tag-list-rounded rbt-tag-cancel-var">
+                    <a href="#"><i class="fa-solid fa-xmark"></i> Featured</a>
+                    <a href="#"><i class="fa-solid fa-xmark"></i> Best Products</a>
+                    <a href="#"><i class="fa-solid fa-xmark"></i> Popular</a>
+                    <a href="#" class="text-decoration-underline">Clear All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rbt-shop-tool-content rbt-shop-view-var-wrapper justify-content-between d-lg-none mt--16 mt_sm--12">
+    <p class="rbt-shop-tools-title h6 rbt-text-color-heading">
+        <a href="#" class="rbt-filter-offcanvas-activation rbt-filter-button">
+            <i class="fa-sharp fa-regular fa-filter mr--4"></i>
+            <span class="filter-text">Show Filter</span>
+        </a>
+    </p>
+</div>
+
+
+<!-- Mobile Menu Section -->
+<div class="popup-mobile-menu">
+    <div class="inner-wrapper">
+        <div class="mobile-menu-top">
+            <div class="inner-top">
+                <div class="content">
+                    <div class="logo">
+                        <a href="/">
+                            <img src="/frontend/assets/images/logo/logo.webp" alt="Unimart Logo Images">
+                        </a>
+                    </div>
+                    <div class="rbt-btn-close">
+                        <button class="close-button rbt-round-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <p class="description">Unimart is a E-commerce Template. Worldwide electronics store since 1978.</p>
+                <div class="rbt-inner-search-field style-one rbt-search-field-rounded rbt-search-field-sm-width">
+                    <input type="text" placeholder="Search for products">
+                    <button class="rbt-round-btn search-btn rbt-text-color-gray-500" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+            <div class="rbt-tab rbt-round-shape-tab">
+                <ul class="nav nav-tabs mb--0" id="mobile-menuTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="rbt-tab-mobilemenu-1" data-bs-toggle="tab"
+                            data-bs-target="#rbt-tab-pane-mobilemenu-1" type="button" role="tab"
+                            aria-controls="rbt-tab-pane-mobilemenu-1" aria-selected="true">
+                            <i class="fa-solid fa-bars-sort"></i>
+                            Menu
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="rbt-tab-mobilemenu-2" data-bs-toggle="tab"
+                            data-bs-target="#rbt-tab-pane-mobilemenu-2" type="button" role="tab"
+                            aria-controls="rbt-tab-pane-mobilemenu-2" aria-selected="false">
+                            <i class="fa-sharp fa-regular fa-layer-group"></i>
+                            Catagories
+                        </button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="mobile-menuTabContent">
+                    <div class="tab-pane fade show active" id="rbt-tab-pane-mobilemenu-1" role="tabpanel"
+                        aria-labelledby="rbt-tab-mobilemenu-1" tabindex="0">
+                        <nav class="rbt-mainmenu-nav">
+    <ul class="mainmenu">
+        <li class="with-rbt-megamenu has-menu-child-item position-static">
+            <a href="#!">Home <i class="fa-regular fa-chevron-down"></i></a>
+            <!-- Start Mega Menu  -->
+<div class="rbt-megamenu rbt-prsentation-megamenu rbt-width-fullscreen">
+    <div class="rbt-megamenu-wrapper">
+        <div class="container p_sm--0 p_md--0 p_lg--0">
+            <div class="row row--12 home-plesentation-wrapper single-dropdown-menu-presentation mt_dec--24 mb_sm--0">
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-1">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="/"><img src="/frontend/assets/images/splash/demo-pages/demo-1.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="/">Electronics One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-2">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-fashion.html"><img src="/frontend/assets/images/splash/demo-pages/demo-5.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-fashion.html">Fashion One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-3">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-furniture.html"><img src="/frontend/assets/images/splash/demo-pages/demo-8.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-furniture.html">Furniture One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-4">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-printing-service.html"><img
+                                        src="/frontend/assets/images/splash/demo-pages/demo-6.webp" alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-printing-service.html">Print Service One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-5">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-cosmetic-beauty.html"><img
+                                        src="/frontend/assets/images/splash/demo-pages/demo-2.webp" alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-cosmetic-beauty.html">Cosmetic Beauty One</a>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-6">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-sports.html"><img src="/frontend/assets/images/splash/demo-pages/demo-9.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-sports.html">Sports One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-7">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-glass.html"><img src="/frontend/assets/images/splash/demo-pages/demo-3.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-glass.html">Glass One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-8">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-phone-case.html"><img src="/frontend/assets/images/splash/demo-pages/demo-4.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-phone-case.html">Phone One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-9">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-accessories.html"><img src="/frontend/assets/images/splash/demo-pages/demo-10.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-accessories.html">Accessories One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+                <!-- Start Single Demo  -->
+                <div
+                    class="col-lg-1-5 col-md-12 col-sm-12 col-12 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                    <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                        <div class="inner">
+                            <div class="thumbnail">
+                                <a href="home-jewellery.html"><img src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                        alt="Demo Images"></a>
+                            </div>
+                            <div class="content">
+                                <h2 class="rbt-title h4"><a href="home-jewellery.html">jewellery One</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Demo  -->
+
+            </div>
+
+            <div class="load-demo-btn text-center pt--24 pt_sm--0 pt_lg--0 position-relative">
+                <a href="index.html#rbt-demo-presentation-section"
+                    class="rbt-btn-grp rbt-has-separator-shape justify-content-center rbt-scroll-trigger fade_in animation-order-2 pb_sm--0">
+                    <span
+                        class="rbt-btn rbt-btn-single rbt-btn rbt-marquee-btn marquee-auto rbt-btn-md has-primary-overlay has-no-hover-transform">
+                        <span data-text="View All The Trending Collection">
+                            VIEW ALL DEMOS (81+) New drops every month ðŸ”¥
+                        </span>
+                    </span>
+                    <span class="rbt-btn rbt-btn-single animated-icon-btn round-sm defalt-primary-bg p--0">
+                        <span class="animated-icon">
+                            <svg class="icon_external" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15.5 15.5">
+                                <g class="icon-wrapper">
+                                    <path class="icon-rectangle"
+                                        d="m7.75,0c.41,0,.75.34.75.75s-.34.75-.75.75H3.08c-.87,0-1.58.71-1.58,1.58v9.33c0,.87.71,1.58,1.58,1.58h9.33c.87,0,1.58-.71,1.58-1.58v-4.67c0-.41.34-.75.75-.75s.75.34.75.75v4.67c0,1.7-1.38,3.08-3.08,3.08H3.08c-1.7,0-3.08-1.38-3.08-3.08V3.08C0,1.38,1.38,0,3.08,0h4.67Z"
+                                        stroke-width="0">
+                                    </path>
+                                    <path class="icon-arrow-el-one"
+                                        d="m15.5,0v4.29c0,.41-.34.75-.75.75s-.75-.34-.75-.75V1.5h-2.75c-.38,0-.69-.28-.74-.65v-.1c0-.41.33-.75.74-.75h4.25Z"
+                                        stroke-width="0"
+                                        style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px 0px;"
+                                        data-svg-origin="15.5 0" transform="matrix(1,0,0,1,0,0)">
+                                    </path>
+                                    <path class="icon-arrow-line-one"
+                                        d="m14.22.22c.29-.29.77-.29,1.06,0,.29.29.29.77,0,1.06L5.95,10.61c-.29.29-.77.29-1.06,0-.29-.29-.29-.77,0-1.06.4-.4.76-.76,1.09-1.09l.47-.47c.37-.37.7-.7,1-1l.34-.34.46-.46.41-.41c.74-.74,1.29-1.29,2.09-2.09l.61-.61c.17-.17.34-.34.53-.53.13-.13.25-.25.36-.36l.59-.59c.08-.08.16-.16.23-.23l.36-.36c.1-.1.19-.19.26-.26l.42-.42s.07-.07.11-.11Z"
+                                        stroke-width="0"
+                                        style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px 0px;"
+                                        data-svg-origin="15.4975004196167 0.002499997615814209"
+                                        transform="matrix(1,0,0,1,0,0)">
+                                    </path>
+                                    <path class="icon-arrow-el-two"
+                                        d="m15.5,0v4.29c0,.41-.34.75-.75.75s-.75-.34-.75-.75V1.5h-2.75c-.38,0-.69-.28-.74-.65v-.1c0-.41.33-.75.74-.75h4.25Z"
+                                        stroke-width="0"
+                                        style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px 0px;"
+                                        data-svg-origin="15.5 0" transform="matrix(1,0,0,1,0,0)">
+                                    </path>
+                                    <path class="icon-arrow-line-two"
+                                        d="m14.22.22c.29-.29.77-.29,1.06,0,.29.29.29.77,0,1.06L5.95,10.61c-.29.29-.77.29-1.06,0-.29-.29-.29-.77,0-1.06.4-.4.76-.76,1.09-1.09l.47-.47c.37-.37.7-.7,1-1l.34-.34.46-.46.41-.41c.74-.74,1.29-1.29,2.09-2.09l.61-.61c.17-.17.34-.34.53-.53.13-.13.25-.25.36-.36l.59-.59c.08-.08.16-.16.23-.23l.36-.36c.1-.1.19-.19.26-.26l.42-.42s.07-.07.11-.11Z"
+                                        stroke-width="0"
+                                        style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px 0px;"
+                                        data-svg-origin="15.4975004196167 0.002499997615814209"
+                                        transform="matrix(1,0,0,1,0,0)">
+                                    </path>
+                                </g>
+                            </svg>
+                        </span>
+                    </span>
+                </a>
+                <span class="rbt-overlay-counter counter-md rbt-scroll-trigger fade_in animation-order-4">
+                    <span class="odometer" data-count="100">00</span>
+                    <span class="counter-suffix">+</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Mega Menu  -->
+        </li>
+
+        <li class="with-rbt-megamenu has-menu-child-item">
+            <a href="#!">Shop <i class="fa-regular fa-chevron-down"></i></a>
+            <!-- Start Mega Menu  -->
+<div class="rbt-megamenu grid-item-3 pl_sm--0 pl_md--0 pl_lg--0">
+    <div class="rbt-megamenu-wrapper">
+        <div class="row d-none d-xl-flex">
+            <div class="col-lg-12">
+                <div class="mega-top-banner bg-two">
+                    <div class="rbt-banner-inner justify-content-start">
+                        <div class="rbt-banner-content">
+                            <h2 class="title">Buy One and Get 50% Off the Second Purchase Now</h2>
+                            <p class="b3 desc">Send us your idea, it may appear on Unimart.</p>
+                        </div>
+                        <div class="pricing-action d-flex flex-column align-items-center rbt-gap--8">
+                            <div class="rbt-pricing-part d-flex">
+                                <span class="rbt-price-text offer-price">$189.00</span>
+                                <del class="rbt-dis-price-text">$295.00</del>
+                            </div>
+                            <a class="rbt-btn rbt-btn-sm rbt-btn-black" href="/products/details">View
+                                Details</a>
+                        </div>
+                        <a href="#" class="product-img position-bottom"><img
+                                src="/frontend/assets/images/splash/menu-banner/menu-prd-01.webp" alt="Eccommerce Product"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row row--16">
+            <div class="col-lg-12 col-xl-6 col-xxl-4 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                <p class="rbt-short-title h5">Shop Pages</p>
+                <ul class="mega-menu-item">
+                    <li>
+                        <a href="/shop">
+                            Shop Default
+                            <div class="rbt-product-badge rbt-product-badge-bg-green border-rounded">
+                                SHOP
+                            </div>
+                        </a>
+                    </li>
+                    <li><a href="/shop">Shop Right Sidebar</a></li>
+                    <li><a href="shop-filter-list-left-sidebar.html">Shop List Left Sidebar</a></li>
+                    <li><a href="shop-filter-list-right-sidebar.html">Shop List Right Sidebar</a></li>
+                    <li><a href="/shop">Shop Left Sidebar</a></li>
+                    <li><a href="shop-sticky-sidebar.html">Sticky Sidebar Shop
+                            <div class="rbt-product-badge rbt-product-badge-bg-primary border-rounded">
+                                POPULAR
+                            </div>
+                        </a></li>
+                    <li><a href="shop-collapsible-sidebar.html">Collapse Sidebar Shop</a></li>
+                    <li><a href="shop-scroll-sidebar.html">Scroll Sidebar Shop</a></li>
+                    <li><a href="/shop">Load More Button</a></li>
+                    <li><a href="shop-sm-categories.html">Shop Small Categories</a></li>
+                    <li><a href="products-inside-border-column-shop.html">Bordered inside
+                            Products Shop</a></li>
+                    <li><a href="products-show-rating-shop.html">
+                            Products Show Rating
+                            <div class="rbt-product-badge rbt-product-badge-bg-danger border-rounded">
+                                HOT
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-12 col-xl-6 col-xxl-4 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                <p class="rbt-short-title h5">Custom Pages</p>
+                <ul class="mega-menu-item">
+                    <li><a href="shop-filter-grid-two.html">Two Columns</a></li>
+                    <li><a href="shop-filter-grid-three.html">Three Columns</a></li>
+                    <li><a href="shop-filter-grid-four.html">Four Columns
+                            <div class="rbt-product-badge rbt-product-badge-bg-danger border-rounded ml--8">
+                                POPULAR
+                            </div>
+                        </a></li>
+                    <li><a href="shop-wider.html">Three Columns Wide</a></li>
+                    <li><a href="shop-wider-four.html">
+                            Four Columns
+                            <div class="rbt-product-badge rbt-product-badge-bg-green border-rounded ml--8">
+                                POPULAR
+                            </div>
+                        </a></li>
+                    <li><a href="shop-wider-five.html">Five Columns Wide</a></li>
+
+                    <li><a href="shop-wider-six.html">Six Columns Wide</a></li>
+
+                    <li><a href="shop-featured.html">Featured Products</a></li>
+                    <li><a href="shop-best-prds.html">Best Selling Products</a></li>
+                    <li><a href="shop-collapse-filter-top.html">Hidden Side Bar Shop</a></li>
+                    <li><a href="products-show-countdown-shop-style-two.html">Products Show
+                            Countdown Two</a>
+                    </li>
+                    <li><a href="products-even-list-shop.html">Even List Products</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-12 col-xl-6 col-xxl-4 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                <p class="rbt-short-title h5">Custom Pages</p>
+                <ul class="mega-menu-item">
+                    <li><a href="shop-no-page-heading.html">Shop No Page Heading</a></li>
+                    <li><a href="shop-only-category.html">Shop Only Category</a></li>
+                    <li><a href="shop-offcanvas-sidebar-left.html">Shop offcanvas Left</a></li>
+                    <li><a href="shop-offcanvas-sidebar-right.html">Shop offcanvas Right</a></li>
+                    <li><a href="shop-offcanvas-sidebar-top.html">Shop offcanvas top</a></li>
+                    <li><a href="shop-offcanvas-sidebar-bottom.html">Shop offcanvas Bottom</a></li>
+                    <li><a href="shop-collapse-filter-bottom.html">Shop Filter Collapse Bottom</a></li>
+                    <li><a href="shop-collapse-filter-left.html">Shop Filter Collapse Left</a></li>
+                    <li><a href="shop-collapse-filter-right.html">Shop Filter Collapse Right</a></li>
+                    <li><a href="products-show-progressbar-shop.html">Products Show
+                            Progress-bar</a></li>
+                    <li><a href="products-show-countdown-shop.html">Products Show
+                            Countdown</a></li>
+                    <li><a href="#!">Infinite Scroll
+                            <div class="rbt-product-badge rbt-product-badge-bg-yellow border-rounded">
+                                Coming Soon
+                            </div>
+                        </a>
+                    </li>
+                    <li><a href="#!">Shop Classic
+                            <div class="rbt-product-badge rbt-product-badge-bg-yellow border-rounded">
+                                Coming Soon
+                            </div>
+                        </a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Mega Menu  -->
+        </li>
+
+        <li class="with-rbt-megamenu has-menu-child-item position-static">
+            <a href="#!">Pages <i class="fa-regular fa-chevron-down"></i></a>
+            <!-- Start Mega Menu  -->
+<div class="rbt-megamenu rbt-width-fullscreen mega-has-bg-img mega-bg-one p-0 ">
+    <!-- Start Mega Menu  -->
+    <div class="rbt-megamenu-wrapper bg-transparent">
+        <div class="wrapper">
+            <div class="row row--12 mt_dec--12">
+                <div class="col-xl-9">
+                    <div class="h-100 d-flex flex-column justify-content-between">
+                        <div class="row">
+                            <div
+                                class="col-12 col-lg-1-5 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">Inner Pages</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/contact">Contact Page One</a></li>
+                                    <li><a href="/about">About Us One</a></li>
+                                    <li><a href="/faq">FAQs One</a></li>
+                                    <li><a href="/contact">Contact Page Two</a></li>
+                                    <li><a href="/about">About Us Two</a></li>
+                                    <li><a href="/contact">Contact Page Four</a></li>
+                                    <li><a href="/faq">FAQs Two</a></li>
+                                    <li><a href="/stores">Find A Store</a></li>
+                                    <li><a href="/compare">Compare Products</a></li>
+                                    <li><a href="compare-empty-page.html">Compare Empty</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-12 col-lg-1-5 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">Inner Pages</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="team-page-one.html">Team One</a></li>
+                                    <li><a href="team-page-two.html">Team Two</a></li>
+                                    <li><a href="team-page-three.html">Team Three</a></li>
+                                    <li><a href="team-page-four.html">Team Four</a></li>
+                                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                                    <li><a href="error-404.html">Error 404</a></li>
+                                    <li><a href="error-maintanance.html">Maintanace</a></li>
+                                    <li><a href="portfolio-default.html">Portfolio Default</a></li>
+                                    <li><a href="portfolio-grid-layout-full-width.html">Portfolio Full Width</a></li>
+                                    <li><a href="portfolio-details.html">Portfolio Details</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-12 col-lg-1-5 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">Inner Pages</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="blog-default.html">Blog Default</a></li>
+                                    <li><a href="blog-grid.html">Blog Grid</a></li>
+                                    <li><a href="blog-sidebar.html">Blog Sidebar</a></li>
+                                    <li><a href="blog-modern.html">Blog Modern</a></li>
+                                    <li><a href="blog-infinite-scroll.html">Blog Infinite Scroll</a></li>
+                                    <li><a href="blog-load-more.html">Blog load-more</a></li>
+                                    <li><a href="blog-single.html">Blog Details</a></li>
+                                    <li><a href="/brands">Brand List</a></li>
+                                    <li><a href="#!">Blog Timeline
+                                            <div class="rbt-product-badge rbt-product-badge-bg-primary border-rounded">
+                                                Coming
+                                            </div>
+                                        </a></li>
+                                    <li><a href="#!">Blog Gallery
+                                            <div class="rbt-product-badge rbt-product-badge-bg-primary border-rounded">
+                                                Coming
+                                            </div>
+                                        </a></li>
+
+                                </ul>
+                            </div>
+                            <div
+                                class="col-12 col-lg-1-5 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">Shop User Pages</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/account/orders">Order History</a></li>
+                                    <li><a href="/account/wishlist">Wishlist</a></li>
+                                    <li><a href="/account/payments">Payment Methods</a></li>
+                                    <li><a href="/account">Personal info</a></li>
+                                    <li><a href="/account/notifications">Notifications</a></li>
+                                    <li><a href="/faq">User Help Center</a></li>
+                                    <li><a href="/terms">Terms and conditions</a></li>
+                                    <li><a href="/account/signin">Sign In</a></li>
+                                    <li><a href="/account/signup">Sign Up</a></li>
+                                    <li><a href="#!">Membership Details
+                                            <div class="rbt-product-badge rbt-product-badge-bg-success border-rounded">
+                                                Coming
+                                            </div>
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </div>
+                            <div
+                                class="col-12 col-lg-1-5 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">E-commerce</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/cart">Cart Page</a></li>
+                                    <li><a href="/return-policy">
+                                            Return Policy
+                                            <div class="rbt-product-badge rbt-product-badge-bg-yellow border-rounded">
+                                                New
+                                            </div>
+                                        </a></li>
+                                    <li><a href="/wishlist">Wishlist Page</a></li>
+                                    <li><a href="/checkout">Checkout Page</a></li>
+                                    <li><a href="/checkout/shipping">Checkout Delivary Info</a></li>
+                                    <li><a href="/checkout/payment">Checkout Payment</a></li>
+                                    <li><a href="/checkout/shipping">Checkout Shipping</a></li>
+                                    <li><a href="/checkout/thank-you">Thank You</a></li>
+                                    <li><a href="/categories">Categories List</a></li>
+                                    <li><a href="/deals">Offer List</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <hr
+                                    class="rbt-separator rbt-separator-gray200 mb--16 mt--16 mt_sm--12 mb_sm--12 rbt-bg-color-gray-100">
+                            </div>
+                            <div class="col-lg-12">
+                                <ul class="rbt-nav-brand-list liststyle d-flex justify-content-xl-between">
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-01.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-02.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-03.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-04.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-05.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-06.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-07.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-01.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-02.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                    <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-03.webp"
+                                                alt="Ecommerce Brand Image"></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Mega Menu  -->
+</div>
+<!-- End Mega Menu  -->
+        </li>
+        
+        <li class="with-rbt-megamenu has-menu-child-item position-static">
+            <a href="#!">Elements <i class="fa-regular fa-chevron-down"></i></a>
+            <!-- Start Mega Menu  -->
+<div class="rbt-megamenu container pl_sm--0 pl_md--0 pl_lg--0">
+    <div class="rbt-megamenu-wrapper">
+        <div class="row row--12 d-flex justify-content-between">
+            <div class="col-xl-9">
+                <div class="h-100 d-flex flex-column justify-content-between">
+                    <div class="row row--12">
+                        <div class="col-xl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                            <p class="rbt-short-title h5">Base Elements</p>
+                            <ul class="mega-menu-item">
+                                <li><a href="element-titles.html">Title Styles</a></li>
+                                <li><a href="element-carousels.html">Carosels Styles</a></li>
+                                <li><a href="element-sliders.html">Sliders Styles</a></li>
+                                <li><a href="element-product-banner.html">Banner Styles</a></li>
+                                <li><a href="element-button.html">Button Styles</a></li>
+                                <li><a href="element-brands.html">Brands Styles</a></li>
+                                <li><a href="element-list-styles.html">List Styles</a></li>
+                                <li><a href="#!">Icon Box Styles
+                                        <div class="rbt-product-badge rbt-product-badge-bg-primary border-rounded">
+                                            Coming
+                                        </div>
+                                    </a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                            <p class="rbt-short-title h5">Template Elements</p>
+                            <ul class="mega-menu-item">
+                                <li><a href="element-hotspot-styles.html">Hotspot Styles</a></li>
+                                <li><a href="element-countdown-styles.html">Countdown Styles</a></li>
+                                <li><a href="element-insta-post.html">Instagram Posts</a></li>
+                                <li><a href="element-products.html">Product Card Styles</a></li>
+                                <li><a href="element-catagories-style.html">Catagories Card Styles</a></li>
+                                <li><a href="element-video-styles.html">Video Styles</a></li>
+                                <li><a href="element-header-styles.html">Header Styles</a></li>
+                                <li><a href="element-footer-styles.html">Footer Styles</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                            <p class="rbt-short-title h5">Template Elements</p>
+                            <ul class="mega-menu-item">
+                                <li><a href="element-table-styles.html">Table Styles</a></li>
+                                <li><a href="element-social-buttons.html">Social Buttons</a></li>
+                                <li><a href="element-image-gallary.html">Image Gallary</a></li>
+                                <li><a href="element-team-styles.html">Team Card Styles</a></li>
+                                <li><a href="element-accordion-styles.html">Accordion Styles</a></li>
+                                <li><a href="element-portfolio-styles.html">PortFolio Card Styles</a></li>
+                                <li><a href="element-blog-styles.html">Blog Card Styles</a></li>
+                                <li><a href="element-review-card.html">Review Cards</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                            <p class="rbt-short-title h5">E-Commerce</p>
+                            <ul class="mega-menu-item">
+                                <li><a href="element-recent-products.html">Recent Products</a></li>
+                                <li><a href="element-featured-products.html">Featured Products</a></li>
+                                <li><a href="element-best-selling-products.html">Best Selling Products</a></li>
+                                <li><a href="element-single-product.html">Single Product</a></li>
+                                <li><a href="element-sale-products.html">Sale Products</a></li>
+                                <li><a href="element-pricing.html">Pricing Styles</a></li>
+                                <li><a href="element-cart.html">Cart Styles</a></li>
+                                <li><a href="#">Order Tracking
+                                        <div class="rbt-product-badge rbt-product-badge-bg-primary border-rounded">
+                                            Coming
+                                        </div>
+                                    </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row row--12 d-none d-xl-flex">
+                        <div class="col-12">
+                            <hr
+                                class="rbt-separator rbt-separator-gray200 mb--16 mt--16 mt_sm--12 mb_sm--12 rbt-bg-color-gray-100">
+                        </div>
+                        <div class="col-lg-12">
+                            <ul class="rbt-nav-brand-list liststyle d-flex justify-content-xl-between">
+                                <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-01.webp"
+                                            alt="Ecommerce Brand Image"></a></li>
+                                <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-02.webp"
+                                            alt="Ecommerce Brand Image"></a></li>
+                                <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-03.webp"
+                                            alt="Ecommerce Brand Image"></a></li>
+                                <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-04.webp"
+                                            alt="Ecommerce Brand Image"></a></li>
+                                <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-05.webp"
+                                            alt="Ecommerce Brand Image"></a></li>
+                                <li><a href="/brands"><img src="/frontend/assets/images/brands/brand-a-06.webp"
+                                            alt="Ecommerce Brand Image"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                <div class="rbt-menu-offer-card rbt-bg-style-box rbt-bg-two">
+                    <div class="mega-top-banner">
+                        <div
+                            class="rbt-banner-inner flex-column justify-content-center rbt-gap--8 align-items-center text-center">
+                            <div class="rbt-banner-content">
+                                <h2 class="title rbt-text-color-white">New Aurora Watch</h2>
+                                <p class="b3 desc rbt-text-color-gray-200">Send your idea, appear Unimart.</p>
+                            </div>
+                            <a class="rbt-btn rbt-btn-sm" href="#">View Details</a>
+                            <a href="#" class="product-img position-bottom mt--24"><img
+                                    src="/frontend/assets/images/splash/menu-banner/menu-prd-03-lg.webp"
+                                    alt="Eccommerce Product"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Mega Menu  -->
+        </li>
+
+        <li class="with-rbt-megamenu has-menu-child-item position-static">
+            <a href="#!">Core Features <i class="fa-regular fa-chevron-down"></i></a>
+            <!-- Start Mega Menu  -->
+<div class="rbt-megamenu p-0 container">
+    <!-- Start Mega Menu  -->
+    <div class="rbt-megamenu-wrapper p--0">
+        <div class="wrapper">
+            <div class="row row--0 mt_dec--32">
+                <div class="col-xl-8 mt--24 rbt-scroll-trigger zoom_in animation-order-2">
+                    <div class="rbt-inner-menu-wrapper p--24 p_sm--0 p_md--0 p_lg--0">
+                        <div class="row row-12 mt_dec--16">
+                            <div
+                                class="col-12 col-xl-4 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">Ultimate User Experience</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="customize-options.html">Easy to Customize Codes</a></li>
+                                    <li><a href="page-customizability.html">Highly Customizable Elements</a></li>
+                                    <li><a href="performance.html">Fast Performance
+                                            <div class="rbt-product-badge rbt-product-badge-bg-red border-rounded">
+                                                Hot
+                                            </div>
+                                        </a></li>
+                                    <li><a href="header-builder.html">Ultimate Header Layouts</a></li>
+                                    <li><a href="footer-builder.html">Excessive Footer Variation</a></li>
+                                    <li><a href="advanced-megamenu.html">Advanced Mega Menu</a></li>
+                                    <li><a href="popup-builder.html">Popup & Sidebar Search</a></li>
+                                    <li><a href="boost-features.html">All Boost Sales Features
+                                            <div class="rbt-product-badge rbt-product-badge-bg-primary border-rounded">
+                                                New
+                                            </div>
+                                        </a></li>
+                                    <li><a href="mobile-first.html">Mobile-first Experience</a></li>
+                                    <li><a href="#!">User Feedback
+                                            <div class="rbt-product-badge rbt-product-badge-bg-yellow border-rounded">
+                                                Coming
+                                            </div>
+                                        </a></li>
+                                    <li><a href="#!">Seamless Integration
+                                            <div class="rbt-product-badge rbt-product-badge-bg-yellow border-rounded">
+                                                Coming
+                                            </div>
+                                        </a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-12 col-xl-4 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">Flexible Shopping</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="product-filtering.html">Smart Product Filtering</a></li>
+                                    <li><a href="variant-switcher.html">Variant Swatches
+                                            <div
+                                                class="rbt-product-badge rbt-product-badge-bg-secondary border-rounded">
+                                                Fully Ready
+                                            </div>
+                                        </a></li>
+                                    <li><a href="compare-table-builder.html">Product Compare</a></li>
+                                    <li><a href="wishlist-builder.html">WishLists Builder</a></li>
+                                    <li><a href="quick-view.html">Quick View</a></li>
+                                    <li><a href="flash-sell-management.html">Flash Sales Management</a></li>
+                                    <li><a href="cart-builder.html">Cart Upsell
+                                            <div class="rbt-product-badge rbt-product-badge-bg-primary border-rounded">
+                                                New
+                                            </div>
+                                        </a></li>
+                                    <li><a href="size-chart-builder.html">Size Chart Variation</a></li>
+                                    <li><a href="sticky-cart-builder.html">Sticky Add To Cart</a></li>
+                                    <li><a href="product-display.html">Product Video & 3D View</a></li>
+                                    <li><a href="/checkout">Multi-Step Checkout</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-12 col-xl-4 single-mega-item rbt-scroll-trigger fade_in animation-order-1 mt--16">
+                                <p class="rbt-short-title h5">Boost Sales</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="notifications.html">Back To Stock Notification</a></li>
+                                    <li><a href="sales-popup.html">Sales Popup</a></li>
+                                    <li><a href="pre-order.html">Pre Order</a></li>
+                                    <li><a href="backorder.html">Backorder</a></li>
+                                    <li><a href="partial-payment.html">Partial Payment</a></li>
+                                    <li><a href="shareable-cart.html">Shareable Cart</a></li>
+                                    <li><a href="bulk-amount-purchase.html">Bulk Amount Purchase</a></li>
+                                    <li><a href="stock-progressbar.html">Stock Progress Bar</a></li>
+                                    <li><a href="sale-push-notification.html">Sales Push Notification</a></li>
+                                    <li><a href="offer-management.html">Special Offers Management</a></li>
+                                    <li><a href="free-shipping.html">Free Shipping Threshold</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 mt--24 single-mega-item rbt-scroll-trigger zoom_in animation-order-2">
+                    <img class="h-100" src="/frontend/assets/images/header-bg/megamenu-banner-hr-01.webp" alt="Eccommerce Banner">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Mega Menu  -->
+</div>
+<!-- End Mega Menu  -->
+        </li>
+        
+        <li class="has-dropdown position-relative">
+            <a href="#!">More <i class="fa-regular fa-chevron-down"></i></a>
+            <ul class="submenu">
+                <li><a href="docs/index.html">Documentation</a></li>
+                <li><a href="https://www.youtube.com/@@rainbow-themes/videos">Video Tutorials</a></li>
+                <li>
+                    <a href="https://support.rainbowit.net/support/login">
+                        Support Center
+                        <div class="rbt-product-badge rbt-product-badge-bg-green border-rounded">
+                            24/7
+                        </div>
+                    </a>
+                </li>
+                <li><a href="docs/doc-changelog.html">Change Log</a></li>
+                <li><a href="https://rainbowthemes.net/contact/">Contact Us</a></li>
+                <li><a href="https://rainbowthemes.net/faqs/">FAQ</a></li>
+                <li><a href="https://rainbowthemes.net/services/">Customization</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+                    </div>
+                    <div class="tab-pane fade" id="rbt-tab-pane-mobilemenu-2" role="tabpanel"
+                        aria-labelledby="rbt-tab-mobilemenu-2" tabindex="0">
+                        <nav class="rbt-mainmenu-nav">
+    <ul class="mainmenu">
+        <li class="with-rbt-megamenu has-menu-child-item position-static">
+            <a href="/categories">
+                <span><i class="rbt-catagories-icon mr--8 fa-regular fa-house-chimney"></i></span>Home & Garden
+                <span class="rbt-chevron-right"><i class="fa-regular fa-chevron-right"></i></span>
+            </a>
+            <!-- Start Mega Menu  -->
+            <div class="rbt-megamenu grid-item-5 pl_sm--0 pl_md--0 pl_lg--0">
+                <div class="container p_sm--0 p_md--0 p_lg--0">
+                    <div class="rbt-megamenu-wrapper">
+                        <!-- Start Card Area -->
+                        <div class="row row--12">
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <p class="rbt-short-title h5">Home & Garden</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/categories">Furniture</a></li>
+                                    <li><a href="/categories">Living Room Sets</a></li>
+                                    <li><a href="/categories">Sofas & Couches</a></li>
+                                    <li><a href="/categories">Coffee Tables</a></li>
+                                    <li><a href="/categories">Bedroom Furniture</a></li>
+                                    <li><a href="/categories">Mattresses & Bedding</a></li>
+                                    <li><a href="/categories">Wardrobes & Storage</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <p class="rbt-short-title h5">More Home & Garden</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/categories">Home Decor</a></li>
+                                    <li><a href="/categories">Clocks & Mirrors</a></li>
+                                    <li><a href="/categories">Curtains & Blinds</a></li>
+                                    <li><a href="/categories">Rugs & Carpets</a></li>
+                                    <li><a href="/categories">Lighting & Lamps</a></li>
+                                    <li><a href="/categories">Outdoor Furniture</a></li>
+                                    <li><a href="/categories">BBQ & Grills</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <div class="rbt-menu-offer-card">
+                                    <div class="mega-top-banner rbt-bg-color-extra-six">
+                                        <div
+                                            class="rbt-banner-inner flex-column justify-content-center rbt-gap--8 align-items-center text-center">
+                                            <div class="rbt-banner-content">
+                                                <h2 class="title">All For Garden</h2>
+                                                <p class="b3 desc">Send your idea, appear Unimart.</p>
+                                            </div>
+                                            <a class="rbt-btn rbt-btn-sm rbt-btn-black"
+                                                href="/products/details">View Details</a>
+                                            <a href="#" class="product-img position-bottom mt--24"><img
+                                                    src="/frontend/assets/images/splash/menu-banner/menu-prd-garden.webp"
+                                                    alt="Eccommerce Product"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Card Area -->
+                    </div>
+                </div>
+            </div>
+            <!-- End Mega Menu  -->
+        </li>
+
+        <li class="with-rbt-megamenu has-menu-child-item position-static">
+            <a href="/categories">
+                <span><i class="rbt-catagories-icon mr--8 fa-regular fa-mobile-notch"></i></span>Smart Phones
+                <span class="rbt-chevron-right"><i class="fa-regular fa-chevron-right"></i></span>
+            </a>
+            <!-- Start Mega Menu  -->
+            <div class="rbt-megamenu grid-item-5 pl_sm--0 pl_md--0 pl_lg--0">
+                <div class="container p_sm--0 p_md--0 p_lg--0">
+                    <div class="rbt-megamenu-wrapper">
+                        <!-- Start Card Area -->
+                        <div class="row row--12">
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <p class="rbt-short-title h5">Smart Phones</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/categories">Latest Models</a></li>
+                                    <li><a href="/categories">5G Phones</a></li>
+                                    <li><a href="/categories">Android Phones</a></li>
+                                    <li><a href="/categories">iPhones</a></li>
+                                    <li><a href="/categories">Gaming Phones</a></li>
+                                    <li><a href="/categories">Budget Phones</a></li>
+                                    <li><a href="/categories">Accessories</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <p class="rbt-short-title h5">Tablets & Accessories</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/categories">Latest Tablets</a></li>
+                                    <li><a href="/categories">Android Tablets</a></li>
+                                    <li><a href="/categories">iPads</a></li>
+                                    <li><a href="/categories">Tablet Keyboards</a></li>
+                                    <li><a href="/categories">Stylus Pens</a></li>
+                                    <li><a href="/categories">Screen Protectors</a></li>
+                                    <li><a href="/categories">Tablet Cases</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <div class="rbt-menu-offer-card rbt-bg-style-box rbt-bg-two">
+                                    <div class="mega-top-banner">
+                                        <div
+                                            class="rbt-banner-inner flex-column justify-content-center rbt-gap--8 align-items-center text-center">
+                                            <div class="rbt-banner-content">
+                                                <h2 class="title rbt-text-color-white">Apple 16 Pro</h2>
+                                                <p class="b3 desc rbt-text-color-gray-200">Send your idea,
+                                                    appear Unimart.</p>
+                                            </div>
+                                            <a class="rbt-btn rbt-btn-sm" href="#">View Details</a>
+                                            <a href="#" class="product-img position-bottom mt--24"><img
+                                                    src="/frontend/assets/images/splash/menu-banner/menu-prd-apple.webp"
+                                                    alt="Eccommerce Product"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Card Area -->
+                    </div>
+                </div>
+            </div>
+            <!-- End Mega Menu  -->
+        </li>
+        <li class="with-rbt-megamenu has-menu-child-item position-static">
+            <a href="/categories">
+                <span><i class="rbt-catagories-icon mr--8 fa-regular fa-desktop"></i></span>Electronics Gadgets
+                <span class="rbt-chevron-right"><i class="fa-regular fa-chevron-right"></i></span>
+            </a>
+            <!-- Start Mega Menu  -->
+            <div class="rbt-megamenu grid-item-5 pl_sm--0 pl_md--0 pl_lg--0">
+                <div class="container p_sm--0 p_md--0 p_lg--0">
+                    <div class="rbt-megamenu-wrapper">
+                        <!-- Start Card Area -->
+                        <div class="row row--12">
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <p class="rbt-short-title h5">Wearable Tech</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/categories">Smartwatches</a></li>
+                                    <li><a href="/categories">Fitness Trackers</a></li>
+                                    <li><a href="/categories">VR & AR Headsets</a></li>
+                                    <li><a href="/categories">Smart Glasses</a></li>
+                                    <li><a href="/categories">Sleep Trackers</a></li>
+                                    <li><a href="/categories">Wearable Cameras</a></li>
+                                    <li><a href="/categories">Wireless Earbuds</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <p class="rbt-short-title h5">Smart Home & Office</p>
+                                <ul class="mega-menu-item">
+                                    <li><a href="/categories">Smart Speakers</a></li>
+                                    <li><a href="/categories">Smart Plugs & Lights</a></li>
+                                    <li><a href="/categories">Home Security Systems</a></li>
+                                    <li><a href="/categories">Streaming Devices</a></li>
+                                    <li><a href="/categories">External Monitors</a></li>
+                                    <li><a href="/categories">Portable Projectors</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="col-lg-12 col-xl-3 col-xxl-3 single-mega-item rbt-scroll-trigger fade_in animation-order-1">
+                                <div class="rbt-menu-offer-card rbt-bg-color-brand-50 rbt-rounded--12">
+                                    <div class="mega-top-banner">
+                                        <div
+                                            class="rbt-banner-inner flex-column justify-content-center rbt-gap--8 align-items-center text-center">
+                                            <div class="rbt-banner-content">
+                                                <h2 class="title">Straps of Colors</h2>
+                                                <p class="b3 desc">Send your idea, appear Unimart.</p>
+                                            </div>
+                                            <a class="rbt-btn rbt-btn-sm rbt-btn-black"
+                                                href="/products/details">View Details</a>
+                                            <a href="#" class="product-img position-bottom mt--24"><img
+                                                    src="/frontend/assets/images/splash/menu-banner/menu-prd-02-lg.webp"
+                                                    alt="Eccommerce Product"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Card Area -->
+                    </div>
+                </div>
+            </div>
+            <!-- End Mega Menu  -->
+        </li>
+        <li>
+            <a href="/categories">
+                <span><i class="rbt-catagories-icon mr--8 fa-regular fa-shirt"></i></span>Fashion Wear
+            </a>
+        </li>
+        <li>
+            <a href="/categories">
+                <span><i class="rbt-catagories-icon mr--8 fa-regular fa-camera"></i></span>Cameras &amp; Photo
+            </a>
+        </li>
+        <li>
+            <a href="/categories">
+                <span><i class="rbt-catagories-icon mr--8 fa-regular fa-cauldron"></i></span>Cooking Items
+            </a>
+        </li>
+        <li>
+            <a href="/categories">
+                <span><i class="rbt-catagories-icon mr--8 fa-regular fa-heart-pulse"></i></span>Health &amp; Beauty
+            </a>
+        </li>
+        <li>
+            <a href="/categories">
+                View All Categories
+            </a>
+        </li>
+    </ul>
+</nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-menu-bottom">
+            <div class="social-share-wrapper">
+                <span class="rbt-short-title d-block">Find With Us</span>
+                <ul class="rbt-social-icon-list mt--12">
+                    <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-whatsapp"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href="#"><i class="fa-brands fa-telegram"></i></a></li>
+                </ul>
+            </div>
+            <ul class="navbar-top-left rbt-information-list justify-content-center">
+                <li>
+                    <a href="mailto:support&#64;unimart.com"><i class="fa-light fa-envelope"></i>support&#64;unimart.com</a>
+                </li>
+                <li>
+                    <a href="tel:+302555-0107"><i class="fa-regular fa-phone"></i>(302) 555-0107</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Start Side Nav -->
+<div class="rbt-filter-offcanvas-area side-menu start-from-left">
+    <div class="inner-wrapper p--32">
+        <aside class="rbt-sidebar position-sticky sticky-top">
+            <div class="rbt-sidebar-widget-wrapper rbt-sidebar-bg-one position-relative">
+
+                <button class="rbt-sidebar-close-btn">
+                    <i class="fa-sharp fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="rbt-sidebar-top">
+                    <h2 class="rbt-sidebar-title h6"><i class="fa-sharp fa-regular fa-filter-list mr--4"></i>
+                        Filter & Refine
+                    </h2>
+                </div>
+                <div class="rbt-sidebar-bottom">
+
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-3" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-3">
+                                    Categories
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-3">
+                                <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
+                                    <li class="rbt-check-group">
+                                        <input id="cat-list-1" type="checkbox" name="cat-list-1">
+                                        <label for="cat-list-1">Accessories <span
+                                                class="rbt-lable count">(96)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="cat-list-2" type="checkbox" name="cat-list-2">
+                                        <label for="cat-list-2">Best seller <span
+                                                class="rbt-lable count">(12)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="cat-list-3" type="checkbox" name="cat-list-3">
+                                        <label for="cat-list-3">Computers & Tablets <span
+                                                class="rbt-lable count">(67)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="cat-list-4" type="checkbox" name="cat-list-4">
+                                        <label for="cat-list-4">Home Audio & Theatre<span
+                                                class="rbt-lable count">(30)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="cat-list-5" type="checkbox" name="cat-list-5">
+                                        <label for="cat-list-5">Home Theatre Accessories <span
+                                                class="rbt-lable count">(89)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="cat-list-6" type="checkbox" name="cat-list-6">
+                                        <label for="cat-list-6">Media Streamers<span
+                                                class="rbt-lable count">(37)</span></label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-4" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-4">
+                                    Filter by Size
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-4">
+                                <ul class="rbt-sidebar-list-wrapper rbt-size-select-btn">
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-prd-size-1" type="radio" name="rbt-prd-size">
+                                        <label for="rbt-prd-size-1">
+                                            <span>L</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-prd-size-2" type="radio" name="rbt-prd-size">
+                                        <label for="rbt-prd-size-2">
+                                            <span>M</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-prd-size-3" type="radio" name="rbt-prd-size">
+                                        <label for="rbt-prd-size-3">
+                                            <span>S</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-prd-size-4" type="radio" name="rbt-prd-size">
+                                        <label for="rbt-prd-size-4">
+                                            <span>XS</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-prd-size-5" type="radio" name="rbt-prd-size">
+                                        <label for="rbt-prd-size-5">
+                                            <span>XL</span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-5" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-5">
+                                    Categories
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-5">
+                                <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
+                                    <li class="rbt-check-group">
+                                        <input id="prd-status-1" type="checkbox" name="prd-status-1">
+                                        <label for="prd-status-1">On sale <span
+                                                class="rbt-lable count">(96)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="prd-status-2" type="checkbox" name="prd-status-2">
+                                        <label for="prd-status-2">In stock <span
+                                                class="rbt-lable count">(12)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="prd-status-3" type="checkbox" name="prd-status-3">
+                                        <label for="prd-status-3">On backorder <span
+                                                class="rbt-lable count">(67)</span></label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-6" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-6">
+                                    Customer Reviews
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-6">
+                                <ul class="rbt-sidebar-list-wrapper rbt-categories-review-list">
+                                    <li class="rbt-review-group">
+                                        <div class="rbt-card-rating">
+                                            <ul class="rbt-rating-icon-list">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star"></i></li>
+                                            </ul>
+                                            <p class="rbt-rating-text">& Up</p>
+                                        </div>
+                                    </li>
+                                    <li class="rbt-review-group">
+                                        <div class="rbt-card-rating">
+                                            <ul class="rbt-rating-icon-list">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star"></i></li>
+                                            </ul>
+                                            <p class="rbt-rating-text">& Up</p>
+                                        </div>
+                                    </li>
+                                    <li class="rbt-review-group">
+                                        <div class="rbt-card-rating">
+                                            <ul class="rbt-rating-icon-list">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star"></i></li>
+                                                <li><i class="fa-solid fa-star"></i></li>
+                                            </ul>
+                                            <p class="rbt-rating-text">& Up</p>
+                                        </div>
+                                    </li>
+                                    <li class="rbt-review-group">
+                                        <div class="rbt-card-rating">
+                                            <ul class="rbt-rating-icon-list">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star"></i></li>
+                                                <li><i class="fa-solid fa-star"></i></li>
+                                                <li><i class="fa-solid fa-star"></i></li>
+                                            </ul>
+                                            <p class="rbt-rating-text">& Up</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-7" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-7">
+                                    Filter by price
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-7">
+                                <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-fil-1" type="checkbox" name="rbt-cat-list-fil-1">
+                                        <label for="rbt-cat-list-fil-1">Under $25 <span
+                                                class="rbt-lable count">(9)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-fil-2" type="checkbox" name="rbt-cat-list-fil-2">
+                                        <label for="rbt-cat-list-fil-2">$25 to $50 <span
+                                                class="rbt-lable count">(12)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-fil-3" type="checkbox" name="rbt-cat-list-fil-3">
+                                        <label for="rbt-cat-list-fil-3">$50 to $100 <span
+                                                class="rbt-lable count">(67)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-fil-4" type="checkbox" name="rbt-cat-list-fil-4">
+                                        <label for="rbt-cat-list-fil-4">$100 to $200<span
+                                                class="rbt-lable count">(30)</span></label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-fil-5" type="checkbox" name="rbt-cat-list-fil-5">
+                                        <label for="rbt-cat-list-fil-5">$200 & Above<span
+                                                class="rbt-lable count">(89)</span></label>
+                                    </li>
+                                </ul>
+                                <div class="rbt-price-range-slider">
+                                    <div id="rbt-slider-range" class="rbt-range-bar"></div>
+
+                                    <p class="rbt-range-value">
+                                        <input type="text" id="amount" readonly>
+                                    </p>
+                                </div>
+                                <div class="rbt-price-input-grp">
+                                    <input type="number" min="0" placeholder="$ Min">
+                                    <input type="number" min="0" placeholder="$ Max">
+                                    <a href="#" class="rbt-btn">$Go</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border pb--0 h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-8" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-8">
+                                    Filter by color
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-8">
+                                <div class="rbt-has-show-more">
+                                    <span class="rbt-filter-item-not-found rbt-text-color-danger">Color not
+                                        matched</span>
+                                    <ul
+                                        class="rbt-sidebar-list-wrapper rbt-categories-list-color-swatch rbt-search-filter-item-list rbt-has-show-more-inner-content">
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-black"></span>
+                                                    <span class="rbt-color-swatch-text">Black</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(33)</span>
+                                        </li>
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content active">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-blue"></span>
+                                                    <span class="rbt-color-swatch-text">Blue</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(56)</span>
+                                        </li>
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-brown"></span>
+                                                    <span class="rbt-color-swatch-text">Brown</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(90)</span>
+                                        </li>
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-gray"></span>
+                                                    <span class="rbt-color-swatch-text">Gray</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(33)</span>
+                                        </li>
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-green"></span>
+                                                    <span class="rbt-color-swatch-text">Green</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(46)</span>
+                                        </li>
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-orange"></span>
+                                                    <span class="rbt-color-swatch-text">Orange</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(94)</span>
+                                        </li>
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-red"></span>
+                                                    <span class="rbt-color-swatch-text">Red</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(85)</span>
+                                        </li>
+                                        <li class="rbt-color-swatch-group">
+                                            <a href="#" class="rbt-color-swatch-content">
+                                                <span class="rbt-color-swatch">
+                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-yellow"></span>
+                                                    <span class="rbt-color-swatch-text">Yellow</span>
+                                                </span>
+                                            </a>
+                                            <span class="rbt-color-swatch-count">(55)</span>
+                                        </li>
+                                    </ul>
+
+                                    <div class="rbt-show-more-btn-area">
+                                        <button class="rbt-show-more-btn">Show More</button>
+                                    </div>
+                                </div>
+                                <div class="rbt-inner-search-field border-0 pt--16 pb--16">
+                                    <div class="rbt-search-input-section rbt-sm-search-section">
+                                        <input class="rbt-filter-search-field" type="text"
+                                            placeholder="Search and Select Product">
+                                        <span
+                                            class="search-btn search-btn-dark bg-transparent rbt-text-color-gray-400"><i
+                                                class="fa-sharp fa-solid fa-magnifying-glass"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+
+
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-9" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-9">
+                                    Brand
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-9">
+                                <ul
+                                    class="rbt-sidebar-list-wrapper rbt-categories-list-check rbt-categories-brand-list-check">
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-brand-radio-1" type="radio"
+                                            name="rbt-cat-list-brand-radio">
+                                        <label for="rbt-cat-list-brand-radio-1">
+                                            <span class="rbt-lable-content">
+                                                <span class="rbt-lable-img"><img
+                                                        src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-01.webp"
+                                                        alt="Catagory Image"></span>
+                                                <span class="rbt-lable-text">Acme</span>
+                                            </span>
+                                            <span class="rbt-lable-count">(96)</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-brand-radio-2" type="radio"
+                                            name="rbt-cat-list-brand-radio">
+                                        <label for="rbt-cat-list-brand-radio-2">
+                                            <span class="rbt-lable-content">
+                                                <span class="rbt-lable-img"><img
+                                                        src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-02.webp"
+                                                        alt="Catagory Image"></span>
+                                                <span class="rbt-lable-text">Aurarts</span>
+                                            </span>
+                                            <span class="rbt-lable-count">(12)</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-brand-radio-3" type="radio"
+                                            name="rbt-cat-list-brand-radio">
+                                        <label for="rbt-cat-list-brand-radio-3">
+                                            <span class="rbt-lable-content">
+                                                <span class="rbt-lable-img"><img
+                                                        src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-03.webp"
+                                                        alt="Catagory Image"></span>
+                                                <span class="rbt-lable-text">Hamofy</span>
+                                            </span>
+                                            <span class="rbt-lable-count">(67)</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-brand-radio-4" type="radio"
+                                            name="rbt-cat-list-brand-radio">
+                                        <label for="rbt-cat-list-brand-radio-4">
+                                            <span class="rbt-lable-content">
+                                                <span class="rbt-lable-img"><img
+                                                        src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-04.webp"
+                                                        alt="Catagory Image"></span>
+                                                <span class="rbt-lable-text">Starwalks</span>
+                                            </span>
+                                            <span class="rbt-lable-count">(30)</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-brand-radio-5" type="radio"
+                                            name="rbt-cat-list-brand-radio">
+                                        <label for="rbt-cat-list-brand-radio-5">
+                                            <span class="rbt-lable-content">
+                                                <span class="rbt-lable-img"><img
+                                                        src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-05.webp"
+                                                        alt="Catagory Image"></span>
+                                                <span class="rbt-lable-text">Massive</span>
+                                            </span>
+                                            <span class="rbt-lable-count">(89)</span>
+                                        </label>
+                                    </li>
+                                    <li class="rbt-check-group">
+                                        <input id="rbt-cat-list-brand-radio-6" type="radio"
+                                            name="rbt-cat-list-brand-radio">
+                                        <label for="rbt-cat-list-brand-radio-6">
+                                            <span class="rbt-lable-content">
+                                                <span class="rbt-lable-img"><img
+                                                        src="/frontend/assets/images/sidebar/catagory-brand/catagory-brand-img-06.webp"
+                                                        alt="Catagory Image"></span>
+                                                <span class="rbt-lable-text">Superga</span>
+                                            </span>
+                                            <span class="rbt-lable-count">(60)</span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+
+                    <!-- Start Widget Area  -->
+                    <div class="rbt-single-widget rbt-widget-categories">
+                        <div class="rbt-single-widget-inner">
+                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
+                                <a data-bs-toggle="collapse" href="#rbt-collapse-10" role="button" aria-expanded="false"
+                                    aria-controls="rbt-collapse-10">
+                                    Promotion & Services
+                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
+                                </a>
+                            </h2>
+                            <div class="collapse show" id="rbt-collapse-10">
+                                <div class="rbt-sidebar-list-wrapper rbt-tag-list justify-content-start pt--0">
+                                    <a href="#">Free Delivery <i class="fa-regular fa-truck-fast"></i></a>
+                                    <a href="#">Hot Deals <i class="fa-sharp fa-regular fa-stars"></i></a>
+                                    <a href="#">Authentic Brands <i class="fa-regular fa-badge-check"></i></a>
+                                    <a href="#">Cash On Delivery <i class="fa-regular fa-money-bill"></i></a>
+                                    <a href="#">Installment <i class="fa-sharp fa-regular fa-calendar-days"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Widget Area  -->
+                </div>
+            </div>
+
+        </aside>
+    </div>
+</div>
+<!-- End Side Nav -->
+<!-- <a class="close_side_menu" href="javascript:void(0);"></a> -->
+                    <!-- Start Card Area -->
+<div class="row row--12 mt_sm--8 mt_md--8">
+    <!-- Start Single Card  -->
+    <!-- Product lists -->
+@foreach (var product in (ViewBag.Products as IReadOnlyList<Unimart.Models.Product> ?? []))
+{
+    var image = string.IsNullOrWhiteSpace(product.ThumbnailUrl)
+        ? "/frontend/assets/images/product-img/electronics/electronics-bg-trans-12-a-1.webp"
+        : product.ThumbnailUrl;
+
+    <div class="col-lg-4 col-md-6 col-sm-6 col-6 mt--24">
+        <div class="rbt-card rbt-product-card has-hover-box-shadow dynamic-product-card">
+            <div class="inner">
+                <div class="rbt-card-img rbt-bg-color-default">
+                    <a href="/products/details/@product.Id">
+                        <img class="rbt-prd-img" src="@image" alt="@product.Name">
+                    </a>
+                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
+                        <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button"
+                            data-bs-toggle="modal" data-bs-target="#wishlistModal"
+                            data-tooltip="Add to wishlist" data-tooltip-position="left">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="rbt-card-body">
+                    <a href="/categories/@product.Category?.Slug" class="rbt-card-subtitle rbt-card-catagories-text">
+                        @product.Category?.Name
+                    </a>
+                    <h2 class="rbt-card-title">
+                        <a href="/products/details/@product.Id">@product.Name</a>
+                    </h2>
+                    <div class="rbt-card-rating">
+                        <ul class="rbt-rating-icon-list">
+                            @for (var star = 0; star < 5; star++)
+                            {
+                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                            }
+                        </ul>
+                        <p class="rating-digit">(@(product.ReviewCount ?? 0))</p>
+                    </div>
+                    <div class="pricing-part">
+                        <span class="price-text">@product.Price.ToString("C")</span>
+                        <div class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
+                            @product.Stock in Stock
+                        </div>
+                    </div>
+                    <div class="prd-btn-grp">
+                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon js-add-to-cart" href="#" data-product-id="@product.Id">
+                            <i class="fa-regular fa-cart-shopping"></i> Add To Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}</div>
+<!-- End Card Area -->
+                    <div class="row mt--40 mt_sm--16">
+                        <div class="col-12">
+                            <nav>
+    <ul class="rbt-pagination">
+@{
+    var currentPage = ViewBag.CurrentPage as int? ?? 1;
+    var totalPages = ViewBag.TotalPages as int? ?? 1;
+}
+<li class="@(currentPage == 1 ? "disabled" : "")"><a href="?page=@(currentPage - 1)" aria-label="Previous"><i class="fa-regular fa-chevron-left"></i></a></li>
+@for (var pageNumber = 1; pageNumber <= totalPages; pageNumber++)
+{
+    <li class="@(pageNumber == currentPage ? "active" : "")"><a href="?page=@pageNumber">@pageNumber</a></li>
+}
+<li class="@(currentPage == totalPages ? "disabled" : "")"><a href="?page=@(currentPage + 1)" aria-label="Next"><i class="fa-regular fa-chevron-right"></i></a></li>
+</ul>
+</nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Component Area -->
+
+
+    <!-- Start notify Modal Area  -->
+<div class="rbt-default-modal modal fade has-rbt-top-folder-shape" id="notifyModal" tabindex="-1" role="dialog"
+    aria-modal="true" aria-labelledby="notifyModalLabel" aria-hidden="true">
+    <div class="modal-dialog xxs-size modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="rbt-folder-shape-right-portion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="85" height="90" viewBox="0 0 85 90" fill="none">
+                    <path
+                        d="M0 0H11.1844C14.5695 0 17.7971 1.42971 20.0716 3.93671L82.1927 72.4059C83.9992 74.397 84.9999 76.9893 84.9999 79.6778C84.9999 85.6547 85.0001 90 85.0001 90H0V0Z"
+                        fill="white" />
+                </svg>
+            </div>
+
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="rbt-top-folder-shape-wrapper">
+                <div class="rbt-bg-color-white rbt-content-trs-portion">
+                    <div class="rbt-notify-modal-content">
+                        <div class="rbt-title rbt-text-bold mb--8 h5" id="notifyModalLabel">
+                            <span class="mr--4"><i class="fa-regular fa-bell"></i></span>
+                            Back In Stock Notification
+                        </div>
+                        <div class="rbt-info-wrapper d-flex mt--8 rbt-gap--12">
+                            <div class="rbt-info-box rbt-notify-box w-100">
+                                <p class="b1 mb--16">
+                                    Want to be notified when this product is back in stock?
+                                </p>
+                                <div class="rbt-input-field-grp">
+                                    <input class="rbt-input-field rbt-bg-color-white shadow-none plr--24" type="email"
+                                        placeholder="Enter your e-mail">
+                                </div>
+                                <button class="rbt-btn rbt-btn-rounded w-100 mt--12">Notify Me</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End notify Modal Area  -->
+    <div class="rbt-comparison-message-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-2 col-xl-2">
+                <div class="rbt-compare-title">
+                    <h2 class="h6">Compare Product</h2>
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" fill="none">
+                            <path
+                                d="M28 7.5C25.0767 7.5 22.6975 9.88262 22.6975 12.8112C22.6936 13.7244 22.9272 14.6229 23.3755 15.4184C23.8237 16.214 24.4712 16.8793 25.2543 17.349C26.0823 17.8506 27.0319 18.1157 28 18.1157C28.9681 18.1157 29.9177 17.8506 30.7458 17.349C31.5289 16.8794 32.1764 16.2141 32.6247 15.4185C33.073 14.6229 33.3066 13.7244 33.3025 12.8112C33.3025 9.88262 30.9234 7.5 28 7.5ZM35.1392 42.6269H31.1667L31.1675 42.6225V19.1112C30.1963 19.61 29.1025 19.8638 28 19.8638C26.8975 19.8638 25.8038 19.61 24.8325 19.1112V42.6225L24.8334 42.6269H20.8609C19.8457 42.628 18.8723 43.0318 18.1544 43.7496C17.4364 44.4674 17.0324 45.4406 17.031 46.4559V47.6258C17.031 47.8578 17.1232 48.0804 17.2873 48.2445C17.4514 48.4086 17.674 48.5008 17.906 48.5008H38.094C38.3261 48.5008 38.5487 48.4086 38.7127 48.2445C38.8768 48.0804 38.969 47.8578 38.969 47.6258V46.4559C38.9676 45.4406 38.5637 44.4674 37.8457 43.7496C37.1277 43.0318 36.1544 42.628 35.1392 42.6269ZM12.2439 33.8524C15.9495 33.8524 18.9657 30.8371 18.9657 27.1306C18.9657 26.8629 18.9989 25.8575 18.8922 25.6134L18.8904 25.6055L13.5914 13.6871H21C20.9292 13.1059 20.9292 12.5183 21 11.9371H12.2395C12.0724 11.9416 11.9097 11.9922 11.7695 12.0833C11.6293 12.1744 11.517 12.3025 11.445 12.4534L5.60003 25.6037L5.59915 25.6064C5.4889 25.854 5.52128 26.8506 5.52128 27.1297C5.52215 30.8363 8.5374 33.8524 12.2439 33.8524ZM12.243 14.9611L16.744 25.0849H7.73853L12.243 14.9611ZM50.477 25.9529C50.4762 25.9161 50.4604 25.8803 50.4552 25.8435C50.4438 25.7612 50.4333 25.6799 50.4009 25.6064L50.4 25.6037L44.555 12.4525C44.4837 12.3013 44.3716 12.1729 44.2315 12.0818C44.0913 11.9906 43.9286 11.9402 43.7614 11.9362H35C35.0709 12.5174 35.0709 13.1051 35 13.6862H42.4086L37.1097 25.6046L37.1079 25.6125C37.086 25.6633 37.0834 25.7219 37.0712 25.777C37.0589 25.8356 37.0362 25.8934 37.0362 25.952L37.0344 25.959V27.1289C37.0344 30.8354 40.0497 33.8506 43.757 33.8506C47.4627 33.8506 50.4788 30.8354 50.4788 27.1289V25.959L50.477 25.9529ZM39.256 25.0849L43.757 14.9611L48.2615 25.0849H39.256Z"
+                                fill="#E6E6E6"></path>
+                        </svg>
+                    </span>
+                    <p class="rbt-compare-table-text">
+                        Find and select products to see the differences and similarities between them
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-7 col-xl-8">
+                <div class="row rbt-compare-products">
+                    <div class="col-10 col-md-3 col-lg-3">
+                        <div class="rbt-card rbt-comparison-prd-box">
+                            <button type="button" class="close-btn rbt-round-btn">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <div class="rbt-comparison-prd-img">
+                                <a href="product-single-default.html">
+                                    <img src="/frontend/assets/images/product-img/electronics/electronics-bg-trans-05-a-1.webp"
+                                        alt="Product Image">
+                                </a>
+                            </div>
+                            <h2 class="rbt-product-title h6">
+                                <a href="product-single-default.html">Logitech G Pro X Superlight Wireless Mouse</a>
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="col-10 col-md-3 col-lg-3">
+                        <div class="rbt-card rbt-comparison-prd-box">
+                            <button type="button" class="close-btn rbt-round-btn">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <div class="rbt-comparison-prd-img">
+                                <a href="product-single-default.html">
+                                    <img src="/frontend/assets/images/product-img/electronics/electronics-bg-trans-06-a-1.webp"
+                                        alt="Product Image">
+                                </a>
+                            </div>
+                            <h2 class="rbt-product-title h6">
+                                <a href="product-single-default.html">Sony Alpha A7 IV Full-Frame Camera</a>
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="col-10 col-md-3 col-lg-3">
+                        <div class="rbt-card rbt-comparison-prd-box">
+                            <button type="button" class="close-btn rbt-round-btn">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <div class="rbt-comparison-prd-img">
+                                <a href="product-single-default.html">
+                                    <img src="/frontend/assets/images/product-img/electronics/electronics-bg-trans-07-a-1.webp"
+                                        alt="Product Image">
+                                </a>
+                            </div>
+                            <h2 class="rbt-product-title h6">
+                                <a href="product-single-default.html">Samsung Galaxy Tab S9 Ultra 14.6"</a>
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="col-10 col-md-3 col-lg-3">
+                        <div class="rbt-card rbt-comparison-prd-box">
+                            <button type="button" class="close-btn rbt-round-btn">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <div class="rbt-comparison-prd-img">
+                                <a href="product-single-default.html">
+                                    <img src="/frontend/assets/images/product-img/electronics/electronics-bg-trans-08-a-1.webp"
+                                        alt="Product Image">
+                                </a>
+                            </div>
+                            <h2 class="rbt-product-title h6">
+                                <a href="product-single-default.html">Sony Alpha A7 IV Full-Frame Camera</a>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-3 col-xl-2">
+                <div class="rbt-popup-action-area justify-content-center">
+                    <a class="rbt-btn rbt-btn-sm rbt-square-btn has-left-icon mb--12" href="#"><i
+                            class="fa-regular fa-scale-balanced"></i> Compare Now</a>
+                    <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn has-left-icon mb--12" href="shop.html"><i
+                            class="fa-regular fa-browser"></i> Browse Products</a>
+                    <a href="#!" class="text-decoration-underline text-center">Clear All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="close-canvas-btn rbt-round-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+</div>
+    <!-- Start Coupon Collection Modal Area  -->
+<div class="rbt-default-modal modal fade" id="findstoreModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered xl-size">
+        <div class="modal-content p--0">
+
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="rbt-google-map bg-color-white">
+                <iframe class="w-100"
+                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d2965.0824050173574!2d-93.63905729999999!3d41.998507000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sWebFilings%2C+University+Boulevard%2C+Ames%2C+IA!5e0!3m2!1sen!2sus!4v1390839289319"
+                    height="600" style="border:0"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Coupon Collection Modal Area  -->
+    <!-- Start Wishlist Modal Area  -->
+<div class="rbt-default-modal modal fade has-rbt-top-folder-shape" id="wishlistModal" tabindex="-1" role="dialog"
+    aria-modal="true" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog sm-size modal-dialog-centered">
+        <div class="modal-content">
+            <div class="rbt-folder-shape-right-portion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="85" height="90" viewBox="0 0 85 90" fill="none">
+                    <path
+                        d="M0 0H11.1844C14.5695 0 17.7971 1.42971 20.0716 3.93671L82.1927 72.4059C83.9992 74.397 84.9999 76.9893 84.9999 79.6778C84.9999 85.6547 85.0001 90 85.0001 90H0V0Z"
+                        fill="white" />
+                </svg>
+            </div>
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="rbt-top-folder-shape-wrapper">
+                <div class="rbt-bg-color-white rbt-content-trs-portion">
+                    <div class="rbt-wishlist-modal-content">
+                        <div class="rbt-title rbt-text-bold h5" id="wishlistModalLabel">Product Wishlist</div>
+                        <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray pt--0 pb--0 mb--16">
+                            <table class="rbt-transparent-table-one mb--0 rbt-wishlist-table">
+                                <tbody>
+                                    <!-- Start single wishlist product row -->
+                                    <tr>
+                                        <td class="rbt-product-remove-btn-wrapper">
+                                            <button class="rbt-product-remove-btn rbt-round-btn">
+                                                <span><i class="fa-solid fa-xmark"></i></span>
+                                            </button>
+                                        </td>
+                                        <td class="product-thumbnail">
+                                            <a href="product-single-default.html">
+                                                <img src="/frontend/assets/images/wishlist/wishlist-prd-1.webp"
+                                                    alt="Product image">
+                                            </a>
+                                        </td>
+                                        <td class="rbt-wish-product-info">
+                                            <div class="rbt-wish-product-name h6">
+                                                <a href="product-single-default.html">
+                                                    JBL PartyBox 100W Speaker
+                                                </a>
+                                            </div>
+                                            <div class="rbt-product-price-text rbt-text-color-primary">
+                                                <span>$159.00</span>
+                                            </div>
+                                            <span class="rbt-product-id"><span class="rbt-text-semi-bold">SKU:</span>
+                                                #180036458</span>
+                                        </td>
+
+                                        <td>
+                                            <div class="rbt-button-group">
+                                                <a class="rbt-btn rbt-btn-sm has-left-icon" href="cart.html">
+                                                    <i class="fa-regular fa-cart-shopping"></i>
+                                                    Add To Cart
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- End single wishlist product row -->
+
+                                    <!-- Start single wishlist product row -->
+                                    <tr>
+                                        <td class="rbt-product-remove-btn-wrapper">
+                                            <button class="rbt-product-remove-btn rbt-round-btn">
+                                                <span><i class="fa-solid fa-xmark"></i></span>
+                                            </button>
+                                        </td>
+                                        <td class="product-thumbnail">
+                                            <a href="product-single-default.html">
+                                                <img src="/frontend/assets/images/wishlist/wishlist-prd-2.webp"
+                                                    alt="Product image">
+                                            </a>
+                                        </td>
+                                        <td class="rbt-wish-product-info">
+                                            <div class="rbt-wish-product-name h6">
+                                                <a href="product-single-default.html">
+                                                    Fossil Gen 6 Hybrid Smartwatch
+                                                </a>
+                                            </div>
+                                            <div class="rbt-product-price-text rbt-text-color-primary">
+                                                <span>$209.00</span>
+                                            </div>
+                                            <span class="rbt-product-id"><span class="rbt-text-semi-bold">SKU:</span>
+                                                #180036565</span>
+                                        </td>
+
+                                        <td>
+                                            <div class="rbt-button-group">
+                                                <a class="rbt-btn rbt-btn-sm has-left-icon" href="cart.html">
+                                                    <i class="fa-regular fa-cart-shopping"></i>
+                                                    Add To Cart
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- End single wishlist product row -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div
+                            class="rbt-wishlist-modal-footer d-flex flex-wrap rbt-gap--16 justify-content-between align-items-center">
+                            <a href="wishlist.html" class="rbt-link"><span class="icon mr--4"><i
+                                        class="fa-sharp fa-regular fa-heart"></i></span>Open wishlist page</a>
+                            <a href="shop.html" class="rbt-link">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Wishlist Modal Area  -->
+    <!-- Start Added Wishlist Modal Area  -->
+<div class="rbt-default-modal modal fade" id="addedcartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered xs-size">
+        <div class="modal-content p--24">
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="rbt-wishlist-added-wrapper">
+                <div class="rbt-quick-info-tag d-inline-flex w-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="13" viewBox="0 0 16 13" fill="none">
+                        <path
+                            d="M3.98047 1.58203C4.36328 0.96224 4.91016 0.643229 5.62109 0.625H10.3516C11.0807 0.643229 11.6458 0.96224 12.0469 1.58203L14.5625 5.73828C14.9453 6.41276 14.9453 7.08724 14.5625 7.76172L12.0469 11.918C11.6458 12.5378 11.0807 12.8568 10.3516 12.875H5.62109C4.91016 12.8568 4.36328 12.5378 3.98047 11.918L1.4375 7.76172C1.05469 7.08724 1.05469 6.41276 1.4375 5.73828L3.98047 1.58203ZM11.1719 5.54688C11.3177 5.38281 11.3906 5.20052 11.3906 5C11.3906 4.79948 11.3177 4.61719 11.1719 4.45312C11.0078 4.30729 10.8255 4.23438 10.625 4.23438C10.4245 4.23438 10.2422 4.30729 10.0781 4.45312L7.125 7.40625L5.92188 6.20312C5.75781 6.05729 5.57552 5.98438 5.375 5.98438C5.17448 5.98438 4.99219 6.05729 4.82812 6.20312C4.68229 6.36719 4.60938 6.54948 4.60938 6.75C4.60938 6.95052 4.68229 7.13281 4.82812 7.29688L6.57812 9.04688C6.74219 9.19271 6.92448 9.26562 7.125 9.26562C7.32552 9.26562 7.50781 9.19271 7.67188 9.04688L11.1719 5.54688Z"
+                            fill="#24BD25" />
+                    </svg>
+                    <p><strong>Product has been sucessfully added</strong></p>
+                </div>
+                <div class="row row--16">
+                    <div class="col-md-6 col-12 mt--16">
+                        <div class="rbt-card rbt-product-card">
+                            <div class="rbt-card-img rbt-rounded--8">
+                                <a href="product-single-default.html">
+                                    <img src="/frontend/assets/images/product-img/cart-product/cart-product-01-lg.webp"
+                                        alt="eCommerce Product Image">
+                                </a>
+                            </div>
+                            <div class="rbt-card-body">
+                                <p class="rbt-title mb--0 b1"><a href="product-single-default.html">Harman Kardon Aura
+                                        Studio 3 Bluetooth Speaker</a>
+                            </div>
+                            <div class="pricing-part mt--0">
+                                <span class="price-text">$179.98</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 mt--16">
+                        <div class="rbt-cart-info text-center">
+                            <p class="cart-quantity-text b1 rbt-text-color-heading mb--0">There are <span
+                                    class="number">2</span> items in your cart</p>
+                            <div class="pricing-part justify-content-center align-items-center">
+                                <p class="b3 rbt-text-color-heading rbt-text-medium mb--0">Total: </p>
+                                <span class="price-text rbt-text-color-primary h4 mb--0">$179.98</span>
+                            </div>
+                            <a class="rbt-btn rbt-btn-sm d-block mt--16" href="#">Checkout</a>
+                            <a class="rbt-btn rbt-btn-sm d-block rbt-btn-naked b3 text-decoration-underline mt--8 rbt-text-semi-bold"
+                                href="cart.html">View My Cart</a>
+                            <a class="rbt-btn rbt-btn-sm d-block rbt-btn-naked b3 text-decoration-underline mt--8 rbt-text-semi-bold"
+                                href="shop.html">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="rbt-separator rbt-separator-gray200 mt--16 mb--16">
+            <div class="rbt-rec-prd-section">
+                <div class="rbt-title h6">Recommended Products</div>
+                <div class="swiper rbt-rec-prd-swiper rbt-swiper-scrollbar-bottom">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
+                                <div class="inner">
+                                    <div class="rbt-card-img rbt-bg-color-default">
+                                        <a href="product-single-default.html"><img
+                                                src="/frontend/assets/images/product-img/electronics/electronics-bg-trans-01.webp"
+                                                alt="Card Image"></a>
+                                    </div>
+                                    <div class="rbt-card-body p-0">
+                                        <a href="#" class="rbt-card-subtitle rbt-card-catagories-text">Headphones</a>
+                                        <p class="rbt-card-title mt--0 b4"><a href="product-single-default.html">Samsung
+                                                Galaxy Buds 2 Pro Earbuds</a>
+                                        </p>
+                                        <div class="pricing-part mt--0">
+                                            <span class="price-text">$428.75</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
+                                <div class="inner">
+                                    <div class="rbt-card-img rbt-bg-color-default">
+                                        <a href="product-single-default.html"><img
+                                                src="/frontend/assets/images/product-img/electronics/electronics-bg-trans-02.webp"
+                                                alt="Card Image"></a>
+                                    </div>
+                                    <div class="rbt-card-body p-0">
+                                        <a href="#" class="rbt-card-subtitle rbt-card-catagories-text">Coffee
+                                            Machine</a>
+                                        <p class="rbt-card-title mt--0 b4"><a
+                                                href="product-single-default.html">Nespresso Vertuo Plus Coffee
+                                                Machine</a></p>
+                                        <div class="pricing-part mt--0">
+                                            <span class="price-text">$228.98</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
+                                <div class="inner">
+                                    <div class="rbt-card-img rbt-bg-color-default">
+                                        <a href="product-single-default.html"><img
+                                                src="/frontend/assets/images/product-img/electronics/electronics-bg-trans-03.webp"
+                                                alt="Card Image"></a>
+                                    </div>
+                                    <div class="rbt-card-body p-0">
+                                        <a href="#" class="rbt-card-subtitle rbt-card-catagories-text">Smartwatch</a>
+                                        <p class="rbt-card-title mt--0 b4"><a href="product-single-default.html">Fitbit
+                                                Sense 2 Advanced Smartwatch</a></p>
+                                        <div class="pricing-part mt--0">
+                                            <span class="price-text">$128.90</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rbt-swiper-scrollbar swiper-scrollbar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Added Wishlist Modal Area  -->
+
+    <!-- Start Wishlist Modal Area  -->
+<div class="rbt-default-modal modal fade has-rbt-top-folder-shape" id="socialShareModal" tabindex="-1" role="dialog"
+    aria-modal="true" aria-labelledby="socialShareModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered xxs-size">
+        <div class="modal-content">
+
+            <div class="rbt-folder-shape-right-portion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="85" height="90" viewBox="0 0 85 90" fill="none">
+                    <path
+                        d="M0 0H11.1844C14.5695 0 17.7971 1.42971 20.0716 3.93671L82.1927 72.4059C83.9992 74.397 84.9999 76.9893 84.9999 79.6778C84.9999 85.6547 85.0001 90 85.0001 90H0V0Z"
+                        fill="white" />
+                </svg>
+            </div>
+
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="rbt-top-folder-shape-wrapper">
+                <div class="rbt-bg-color-white rbt-content-trs-portion">
+                    <div class="rbt-title mb--8 rbt-text-bold" id="socialShareModalLabel">Share Options</div>
+                    <div class="rbt-social-share-wrapper">
+
+                        <ul
+                            class="social-icon rbt-social-default mt--16 mt_sm--0 rbt-social-default-v1 lg-size justify-content-start">
+                            <li>
+                                <a class="facebook-btn" href="https://www.facebook.com">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="tiktok-btn" href="https://www.tiktok.com">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="pinterest-btn" href="https://www.pinterest.com">
+                                    <i class="fa-brands fa-pinterest-p"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="tumblr-btn" href="https://www.tumblr.com/">
+                                    <i class="fa-brands fa-tumblr"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="telegram-btn" href="https://www.telegram.com">
+                                    <i class="fa-brands fa-telegram"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="whatsapp-btn" href="https://www.whatsapp.com/">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="email-btn" href="/cdn-cgi/l/email-protection#54273b39313b3a3114312c35392438317a373b39">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="rbt-copy-link-part rbt-text-copy-activation mt--24 mt_sm--8 w-100">
+                            <input class="rbt-copy-value-field w-100" type="text"
+                                value="https://unimart.template/wishlist" readonly>
+                            <button class="rbt-btn rbt-btn-xs has-left-icon rbt-copy-btn"
+                                data-tooltip="Copy to clipboard">
+                                <i class="fa-regular fa-copy"></i>
+                                <span class="rbt-btn-text">Copy</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Wishlist Modal Area  -->
+    
+

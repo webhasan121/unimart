@@ -1,0 +1,12 @@
+@model Unimart.ViewModels.Admin.Forms.AdminFormActionsViewModel
+
+<div class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-surface-line pt-5">
+  @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new Unimart.ViewModels.Admin.Shared.AdminButtonViewModel
+  {
+      Text = Model.CancelText, Variant = "secondary", Href = Model.CancelUrl
+  })
+  @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new Unimart.ViewModels.Admin.Shared.AdminButtonViewModel
+  {
+      Text = Model.SaveText, Icon = Model.Icon, Type = "submit", Form = Model.FormId
+  })
+</div>

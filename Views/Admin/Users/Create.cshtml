@@ -1,0 +1,133 @@
+@using Unimart.ViewModels.Admin.Forms
+@model Unimart.ViewModels.Admin.Users.UserCreateViewModel
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    var isEdit = Model.IsEdit;
+    var formAction = isEdit ? $"/admin/users/{Model.Id}/edit" : "/admin/users/create";
+    var roleOptions = new List<AdminSelectOptionViewModel>
+    {
+        new() { Value = "", Label = "Select role" }
+    };
+    roleOptions.AddRange(Model.Roles.Select(role => new AdminSelectOptionViewModel { Value = role, Label = role }));
+
+    ViewData["Title"] = isEdit ? "Edit User" : "Add User";
+    ViewData["AdminPage"] = isEdit ? "users" : "add-user";
+}
+
+<main class="min-h-[calc(100vh-140px)] px-4 py-6 lg:px-6">
+  <div class="mb-6">
+    <p class="mb-1 text-[13px] font-semibold uppercase text-brand-600">Users</p>
+    <h1 class="text-[24px] font-semibold text-ink-900">@(isEdit ? "Edit User" : "Add User")</h1>
+    <p class="mt-1 text-[14px] text-ink-500">@(isEdit ? "Update account profile, role, and status." : "Create an admin, staff, or customer profile.")</p>
+  </div>
+
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FormErrors.cshtml")
+
+  <form id="add-user-form" method="post" action="@formAction" class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <article class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+      <h2 class="mb-5 text-[17px] font-semibold text-ink-900">Profile Information</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+        {
+            Label = "Full Name",
+            Name = "FullName",
+            Value = Model.FullName,
+            Required = true,
+            Placeholder = "Jane Cooper"
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+        {
+            Label = "Email",
+            Name = "Email",
+            Value = Model.Email,
+            Type = "email",
+            Required = true,
+            Placeholder = "jane@example.com"
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+        {
+            Label = "Phone",
+            Name = "Phone",
+            Value = Model.Phone,
+            Type = "tel",
+            Placeholder = "+1 555 0142"
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_SelectInput.cshtml", new AdminSelectInputViewModel
+        {
+            Label = "Role",
+            Name = "Role",
+            Value = Model.Role,
+            Options = roleOptions
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+        {
+            Label = isEdit ? "New Password" : "Password",
+            Name = "Password",
+            Type = "password",
+            Required = !isEdit,
+            Autocomplete = "new-password",
+            Placeholder = isEdit ? "Leave blank to keep current password" : null
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+        {
+            Label = isEdit ? "Confirm New Password" : "Confirm Password",
+            Name = "ConfirmPassword",
+            Type = "password",
+            Required = !isEdit,
+            Autocomplete = "new-password"
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+        {
+            Label = "Address",
+            Name = "Address",
+            Value = Model.Address,
+            ContainerClass = "block md:col-span-2"
+        })
+      </div>
+    </article>
+
+    <aside class="space-y-5">
+      <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+        <h3 class="mb-3 text-[15px] font-semibold text-ink-900">Account Status</h3>
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_SelectInput.cshtml", new AdminSelectInputViewModel
+        {
+            Label = "Status",
+            Name = "Status",
+            Value = Model.Status,
+            ContainerClass = "block",
+            SelectClass = "h-11 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600",
+            Options =
+            [
+                new() { Value = "Active", Label = "Active" },
+                new() { Value = "Suspended", Label = "Suspended" }
+            ]
+        })
+      </article>
+
+      <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+        <h3 class="mb-3 text-[15px] font-semibold text-ink-900">Invite</h3>
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_CheckboxInput.cshtml", new AdminCheckboxInputViewModel
+        {
+            Label = "Send welcome email",
+            Name = "SendWelcomeEmail",
+            Checked = Model.SendWelcomeEmail
+        })
+      </article>
+    </aside>
+  </form>
+
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FormActions.cshtml", new AdminFormActionsViewModel
+  {
+      FormId = "add-user-form",
+      CancelUrl = "/admin/users"
+  })
+</main>

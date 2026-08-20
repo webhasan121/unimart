@@ -1,0 +1,16 @@
+@model Unimart.ViewModels.Admin.Categories.CategoryFormViewModel
+@using Unimart.ViewModels.Admin.Shared
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Category";
+    ViewData["AdminPage"] = "add-category";
+    ViewData["AdminScript"] = "/admin/assets/addCategory.bundle.js";
+}
+<main class="min-h-[calc(100vh-140px)] px-4 py-5 lg:px-6">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3"><div><nav class="mb-1 flex items-center gap-1.5 text-[13px] text-ink-400"><a href="/admin/dashboard">Home</a><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i><a href="/admin/categories">Catalog</a><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i><span class="text-ink-700">Add Category</span></nav><h1 class="text-[22px] font-semibold text-ink-900">Add Category</h1><p class="mt-1 text-[14px] text-ink-500">Create a merchandising group with thumbnail, SEO meta, and product assignment rules.</p></div></div>
+  <partial name="_CategoryForm" model="Model" />
+  <div class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-surface-line pt-5">
+    @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new AdminButtonViewModel { Text = "Cancel", Variant = "secondary", Href = "/admin/categories" })
+    @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new AdminButtonViewModel { Text = "Save Changes", Icon = "save", Type = "submit", Form = "add-category-form" })
+  </div>
+</main>

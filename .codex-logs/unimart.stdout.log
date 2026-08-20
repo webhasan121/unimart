@@ -1,0 +1,155 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='unimart_db' AND TABLE_NAME='__EFMigrationsHistory';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT `MigrationId`, `ProductVersion`
+      FROM `__EFMigrationsHistory`
+      ORDER BY `MigrationId`;
+warn: IdentitySeedData[0]
+      Identity seed skipped because database migrations are pending. Run dotnet ef database update.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+CREATE TABLE IF NOT EXISTS Carts (
+    Id INT NOT NULL AUTO_INCREMENT,
+    UserId VARCHAR(255) NOT NULL,
+    CreatedAtUtc DATETIME(6) NOT NULL,
+    UpdatedAtUtc DATETIME(6) NOT NULL,
+    PRIMARY KEY (Id),
+    UNIQUE KEY IX_Carts_UserId (UserId),
+    CONSTRAINT FK_Carts_AspNetUsers_UserId FOREIGN KEY (UserId) REFERENCES AspNetUsers (Id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS CartItems (
+    Id INT NOT NULL AUTO_INCREMENT,
+    CartId INT NOT NULL,
+    ProductId INT NOT NULL,
+    Quantity INT NOT NULL,
+    UnitPrice DECIMAL(18,2) NOT NULL,
+    CreatedAtUtc DATETIME(6) NOT NULL,
+    UpdatedAtUtc DATETIME(6) NOT NULL,
+    PRIMARY KEY (Id),
+    UNIQUE KEY IX_CartItems_CartId_ProductId (CartId, ProductId),
+    KEY IX_CartItems_ProductId (ProductId),
+    CONSTRAINT FK_CartItems_Carts_CartId FOREIGN KEY (CartId) REFERENCES Carts (Id) ON DELETE CASCADE,
+    CONSTRAINT FK_CartItems_Products_ProductId FOREIGN KEY (ProductId) REFERENCES Products (Id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (82ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+CREATE TABLE IF NOT EXISTS Orders (
+ Id INT NOT NULL AUTO_INCREMENT, OrderNumber VARCHAR(80) NOT NULL, UserId VARCHAR(255) NOT NULL,
+ FirstName VARCHAR(120) NOT NULL, LastName VARCHAR(120) NOT NULL, Email VARCHAR(255) NOT NULL,
+ Phone VARCHAR(80) NOT NULL, City VARCHAR(120) NOT NULL, Postcode VARCHAR(40) NOT NULL,
+ Address VARCHAR(500) NOT NULL, PaymentMethod VARCHAR(40) NOT NULL, Status VARCHAR(40) NOT NULL,
+ Subtotal DECIMAL(18,2) NOT NULL, Shipping DECIMAL(18,2) NOT NULL, Total DECIMAL(18,2) NOT NULL,
+ CreatedAtUtc DATETIME(6) NOT NULL, PRIMARY KEY (Id), UNIQUE KEY IX_Orders_OrderNumber (OrderNumber),
+ KEY IX_Orders_UserId (UserId), CONSTRAINT FK_Orders_AspNetUsers_UserId FOREIGN KEY (UserId) REFERENCES AspNetUsers(Id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS OrderItems (
+ Id INT NOT NULL AUTO_INCREMENT, OrderId INT NOT NULL, ProductId INT NOT NULL,
+ ProductName VARCHAR(255) NOT NULL, Sku VARCHAR(80) NOT NULL, ThumbnailUrl VARCHAR(500) NULL,
+ Quantity INT NOT NULL, UnitPrice DECIMAL(18,2) NOT NULL, PRIMARY KEY (Id), KEY IX_OrderItems_OrderId (OrderId),
+ CONSTRAINT FK_OrderItems_Orders_OrderId FOREIGN KEY (OrderId) REFERENCES Orders(Id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5000
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\don-net-projects\unimart
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@p='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `a`.`Id`, `a`.`AccessFailedCount`, `a`.`Address`, `a`.`ConcurrencyStamp`, `a`.`CreatedAtUtc`, `a`.`Email`, `a`.`EmailConfirmed`, `a`.`FullName`, `a`.`IsActive`, `a`.`LockoutEnabled`, `a`.`LockoutEnd`, `a`.`NormalizedEmail`, `a`.`NormalizedUserName`, `a`.`PasswordHash`, `a`.`PhoneNumber`, `a`.`PhoneNumberConfirmed`, `a`.`SecurityStamp`, `a`.`TwoFactorEnabled`, `a`.`UserName`
+      FROM `AspNetUsers` AS `a`
+      WHERE `a`.`Id` = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@user_Id='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `a`.`Id`, `a`.`ClaimType`, `a`.`ClaimValue`, `a`.`UserId`
+      FROM `AspNetUserClaims` AS `a`
+      WHERE `a`.`UserId` = @user_Id
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (44ms) [Parameters=[@userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `a0`.`Name`
+      FROM `AspNetUserRoles` AS `a`
+      INNER JOIN `AspNetRoles` AS `a0` ON `a`.`RoleId` = `a0`.`Id`
+      WHERE `a`.`UserId` = @userId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT `a`.`Id`, `a`.`ConcurrencyStamp`, `a`.`Description`, `a`.`Name`, `a`.`NormalizedName`, `a`.`Status`
+      FROM `AspNetRoles` AS `a`
+      WHERE `a`.`NormalizedName` = @normalizedName
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@role_Id='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `a`.`ClaimType`, `a`.`ClaimValue`
+      FROM `AspNetRoleClaims` AS `a`
+      WHERE `a`.`RoleId` = @role_Id
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `CartItems` AS `c`
+          INNER JOIN `Carts` AS `c0` ON `c`.`CartId` = `c0`.`Id`
+          WHERE `c0`.`UserId` = @userId)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (138ms) [Parameters=[@userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `c`.`ProductId`, `p`.`Name`, `p`.`Sku`, `p`.`ThumbnailUrl`, `c`.`Quantity`, `c`.`UnitPrice`
+      FROM `CartItems` AS `c`
+      INNER JOIN `Carts` AS `c0` ON `c`.`CartId` = `c0`.`Id`
+      INNER JOIN `Products` AS `p` ON `c`.`ProductId` = `p`.`Id`
+      WHERE `c0`.`UserId` = @userId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `CartItems` AS `c`
+          INNER JOIN `Carts` AS `c0` ON `c`.`CartId` = `c0`.`Id`
+          WHERE `c0`.`UserId` = @userId)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `a`.`Id`, `a`.`AccessFailedCount`, `a`.`Address`, `a`.`ConcurrencyStamp`, `a`.`CreatedAtUtc`, `a`.`Email`, `a`.`EmailConfirmed`, `a`.`FullName`, `a`.`IsActive`, `a`.`LockoutEnabled`, `a`.`LockoutEnd`, `a`.`NormalizedEmail`, `a`.`NormalizedUserName`, `a`.`PasswordHash`, `a`.`PhoneNumber`, `a`.`PhoneNumberConfirmed`, `a`.`SecurityStamp`, `a`.`TwoFactorEnabled`, `a`.`UserName`
+      FROM `AspNetUsers` AS `a`
+      WHERE `a`.`Id` = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[@userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `c`.`ProductId`, `p`.`Name`, `p`.`Sku`, `p`.`ThumbnailUrl`, `c`.`Quantity`, `c`.`UnitPrice`
+      FROM `CartItems` AS `c`
+      INNER JOIN `Carts` AS `c0` ON `c`.`CartId` = `c0`.`Id`
+      INNER JOIN `Products` AS `p` ON `c`.`ProductId` = `p`.`Id`
+      WHERE `c0`.`UserId` = @userId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `c`.`ProductId`, `p`.`Name`, `p`.`Sku`, `p`.`ThumbnailUrl`, `c`.`Quantity`, `c`.`UnitPrice`
+      FROM `CartItems` AS `c`
+      INNER JOIN `Carts` AS `c0` ON `c`.`CartId` = `c0`.`Id`
+      INNER JOIN `Products` AS `p` ON `c`.`ProductId` = `p`.`Id`
+      WHERE `c0`.`UserId` = @userId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@productId='?' (DbType = Int32), @userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `c`.`Id`, `c`.`CartId`, `c`.`CreatedAtUtc`, `c`.`ProductId`, `c`.`Quantity`, `c`.`UnitPrice`, `c`.`UpdatedAtUtc`, `c0`.`Id`, `c0`.`CreatedAtUtc`, `c0`.`UpdatedAtUtc`, `c0`.`UserId`
+      FROM `CartItems` AS `c`
+      INNER JOIN `Carts` AS `c0` ON `c`.`CartId` = `c0`.`Id`
+      WHERE (`c`.`ProductId` = @productId) AND (`c0`.`UserId` = @userId)
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = Int32), @p2='?' (DbType = Int32), @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      DELETE FROM `CartItems`
+      WHERE `Id` = @p0;
+      SELECT ROW_COUNT();
+      
+      UPDATE `Carts` SET `UpdatedAtUtc` = @p1
+      WHERE `Id` = @p2;
+      SELECT ROW_COUNT();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@userId='?' (Size = 255)], CommandType='Text', CommandTimeout='30']
+      SELECT `c`.`ProductId`, `p`.`Name`, `p`.`Sku`, `p`.`ThumbnailUrl`, `c`.`Quantity`, `c`.`UnitPrice`
+      FROM `CartItems` AS `c`
+      INNER JOIN `Carts` AS `c0` ON `c`.`CartId` = `c0`.`Id`
+      INNER JOIN `Products` AS `p` ON `c`.`ProductId` = `p`.`Id`
+      WHERE `c0`.`UserId` = @userId

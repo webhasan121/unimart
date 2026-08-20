@@ -1,0 +1,118 @@
+@model Unimart.ViewModels.Admin.Categories.CategoryFormViewModel
+@{
+    var formId = Model.IsEdit ? "edit-category-form" : "add-category-form";
+    var action = Model.IsEdit ? $"/admin/categories/edit/{Model.Id}" : "/admin/categories/create";
+    var preview = string.IsNullOrWhiteSpace(Model.ThumbnailUrl) ? "#" : Model.ThumbnailUrl;
+    var previewClass = string.IsNullOrWhiteSpace(Model.ThumbnailUrl) ? "absolute inset-0 hidden h-full w-full object-contain p-2" : "absolute inset-0 h-full w-full object-contain p-2";
+    var automationClass = Model.AssignmentMethod == "automatic" ? "mt-5 space-y-3" : "mt-5 hidden space-y-3";
+}
+
+<form id="@formId" method="post" action="@action" enctype="multipart/form-data" class="grid min-w-0 max-w-full gap-4 xl:grid-cols-[280px_minmax(0,1fr)]">
+  @Html.AntiForgeryToken()
+  <input asp-for="Id" type="hidden" />
+  <input asp-for="ThumbnailUrl" type="hidden" />
+  <input asp-for="ProductCount" type="hidden" />
+
+  <div class="min-w-0 space-y-4 xl:order-1">
+    <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+      <h2 class="mb-3 text-[15px] font-semibold text-ink-900">Thumbnail</h2>
+      <div class="flex flex-col items-center text-center">
+        <label data-thumb-zone class="group relative grid h-36 w-36 cursor-pointer place-items-center overflow-hidden rounded-base bg-surface-card shadow-soft transition-shadow hover:shadow-lift">
+          <span class="absolute right-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-surface-card text-ink-400 shadow-card group-hover:text-brand-600"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></span>
+          <span class="grid h-20 w-20 -rotate-6 place-items-center rounded-base bg-brand-50 text-brand-200"><i data-lucide="image" class="h-10 w-10" id="thumb-icon"></i></span>
+          <img id="thumb-preview" src="@preview" alt="Thumbnail preview" class="@previewClass" />
+          <input asp-for="ThumbnailFile" type="file" accept=".png,.jpg,.jpeg,.webp" aria-label="Upload thumbnail image" class="sr-only" id="thumb-input" />
+        </label>
+        <span asp-validation-for="ThumbnailFile" class="mt-2 block text-[12px] text-danger-500"></span>
+        <p class="mt-4 text-[12px] text-ink-400">Set the category thumbnail image. PNG, JPG, JPEG and WEBP files are accepted.</p>
+      </div>
+    </article>
+
+    <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+      <div class="mb-3 flex items-center justify-between"><h2 class="text-[15px] font-semibold text-ink-900">Status</h2><span id="status-dot" class="h-2.5 w-2.5 rounded-full bg-success-500"></span></div>
+      <select asp-for="Status" id="status-select" class="h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600">
+        @foreach (var status in Model.Statuses) { <option value="@status">@(char.ToUpperInvariant(status[0]) + status[1..])</option> }
+      </select>
+      <span asp-validation-for="Status" class="mt-1 block text-[12px] text-danger-500"></span>
+      <p class="mt-2 text-[12px] text-ink-400">Set the category status.</p>
+    </article>
+
+    @if (Model.IsEdit)
+    {
+      <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+        <h2 class="mb-3 text-[15px] font-semibold text-ink-900">Category Products</h2>
+        <div class="flex items-center justify-between text-[14px]">
+          <span class="text-ink-500">Assigned products</span>
+          <span class="text-[18px] font-semibold text-ink-900">@Model.ProductCount</span>
+        </div>
+        <a href="/admin/products" class="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted">
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i> View products
+        </a>
+      </article>
+    }
+
+    <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+      <h2 class="mb-3 text-[15px] font-semibold text-ink-900">Store Template</h2>
+      <label class="mb-1 block text-[13px] font-semibold text-ink-700">Select a store template</label>
+      <select asp-for="Template" class="h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600">
+        @foreach (var template in Model.Templates) { <option value="@template">@template</option> }
+      </select>
+      <span asp-validation-for="Template" class="mt-1 block text-[12px] text-danger-500"></span>
+      <p class="mt-2 text-[12px] text-ink-400">Assign a template from your current theme to define how the category products are displayed.</p>
+    </article>
+  </div>
+
+  <div data-form-tabs class="min-w-0 space-y-4 xl:order-2">
+    <div asp-validation-summary="ModelOnly" class="text-[13px] text-danger-500"></div>
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Category form sections">
+      <button type="button" role="tab" aria-selected="true" data-form-tab="general" class="inline-flex h-9 items-center rounded-base border px-4 text-[13px] font-semibold">General</button>
+      <button type="button" role="tab" aria-selected="false" data-form-tab="seo" class="inline-flex h-9 items-center rounded-base border px-4 text-[13px] font-semibold">SEO</button>
+      <button type="button" role="tab" aria-selected="false" data-form-tab="rules" class="inline-flex h-9 items-center rounded-base border px-4 text-[13px] font-semibold">Rules</button>
+    </div>
+
+    <article data-form-panel="general" class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+      <h2 class="mb-4 text-[16px] font-semibold text-ink-900">General</h2>
+      <div class="space-y-4">
+        <label class="block"><span class="text-[13px] font-semibold text-ink-700">Category Name <span class="text-danger-500">*</span></span>
+          <input asp-for="Name" required placeholder="Category name" class="mt-1.5 h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] placeholder:text-ink-400 focus:border-brand-600" />
+          <span asp-validation-for="Name" class="mt-1 block text-[12px] text-danger-500"></span>
+          <p class="mt-1 text-[12px] text-ink-400">A category name is required and recommended to be unique.</p>
+        </label>
+        <div><span class="text-[13px] font-semibold text-ink-700">Description</span>
+          <div class="mt-1.5 rounded-base border border-surface-line bg-surface-body">
+            <div class="flex flex-wrap items-center gap-1 border-b border-surface-line px-3 py-2"><select class="h-7 rounded border-0 bg-transparent py-0 text-[12px] text-ink-600"><option>Normal</option><option>Heading 1</option><option>Heading 2</option></select><div class="mx-1 h-5 w-px bg-surface-line"></div><button type="button" class="rounded px-2 py-1 text-[13px] font-bold text-ink-600 hover:bg-surface-muted">B</button><button type="button" class="rounded px-2 py-1 text-[13px] italic text-ink-600 hover:bg-surface-muted">I</button><button type="button" class="rounded px-2 py-1 text-[13px] text-ink-600 underline hover:bg-surface-muted">U</button><div class="mx-1 h-5 w-px bg-surface-line"></div><button type="button" aria-label="Insert image" class="rounded px-2 py-1 hover:bg-surface-muted"><i data-lucide="image" class="h-3.5 w-3.5 text-ink-600"></i></button><button type="button" aria-label="Insert code snippet" class="rounded px-2 py-1 hover:bg-surface-muted"><i data-lucide="code" class="h-3.5 w-3.5 text-ink-600"></i></button></div>
+            <textarea asp-for="Description" rows="3" placeholder="Type your text here..." class="min-h-[132px] w-full resize-y bg-transparent px-3 py-3 text-[14px] text-ink-700 placeholder:text-ink-400 focus:outline-none"></textarea>
+          </div><p class="mt-1 text-[12px] text-ink-400">Set a description to the category for better visibility.</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-form-panel="seo" class="hidden rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+      <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Meta Options</h2>
+      <div class="space-y-4">
+        <label class="block"><span class="text-[13px] font-semibold text-ink-700">Meta Tag Title</span><input asp-for="MetaTitle" placeholder="Meta tag name" class="mt-1.5 h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" /><span asp-validation-for="MetaTitle" class="mt-1 block text-[12px] text-danger-500"></span><p class="mt-1 text-[12px] text-ink-400">Set a meta tag title. Recommended to be simple and precise keywords.</p></label>
+        <div><span class="text-[13px] font-semibold text-ink-700">Meta Tag Description</span><div class="mt-1.5 rounded-base border border-surface-line bg-surface-body"><div class="flex items-center gap-1 border-b border-surface-line px-3 py-2"><button type="button" class="rounded px-2 py-1 text-[13px] font-bold text-ink-600">B</button><button type="button" class="rounded px-2 py-1 text-[13px] italic text-ink-600">I</button><button type="button" class="rounded px-2 py-1 text-[13px] underline text-ink-600">U</button></div><textarea asp-for="MetaDescription" rows="3" placeholder="Type your text here..." class="min-h-[88px] w-full resize-y bg-transparent px-3 py-3 text-[14px] text-ink-700 focus:outline-none"></textarea></div><p class="mt-1 text-[12px] text-ink-400">Set a meta tag description to the category for increased SEO ranking.</p></div>
+        <label class="block"><span class="text-[13px] font-semibold text-ink-700">Meta Tag Keywords</span><input asp-for="MetaKeywords" placeholder="e.g. grocery, fresh, organic" class="mt-1.5 h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" /><span asp-validation-for="MetaKeywords" class="mt-1 block text-[12px] text-danger-500"></span><p class="mt-1 text-[12px] text-ink-400">Separate keywords by adding a comma between each keyword.</p></label>
+      </div>
+    </article>
+
+    <article data-form-panel="rules" class="hidden rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+      <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Automation</h2><span class="text-[13px] font-semibold text-ink-700">Product assignment method</span>
+      <div class="mt-3 space-y-3">
+        @foreach (var method in new[] { "manual", "automatic" }) {
+          var optionClass = Model.AssignmentMethod == method ? "border-brand-600 bg-brand-50/60" : "border-surface-line hover:bg-surface-muted";
+          <label class="flex cursor-pointer items-start gap-3 rounded-base border px-4 py-3 @optionClass" data-assign-option><input asp-for="AssignmentMethod" type="radio" value="@method" class="mt-0.5 h-4 w-4 border-surface-line text-brand-600 focus:ring-brand-600" /><span><span class="block text-[14px] font-semibold text-ink-900">@(char.ToUpperInvariant(method[0]) + method[1..])</span><span class="block text-[13px] text-ink-500">@(method == "manual" ? "Add products to this category one by one during product creation or update." : "Products matched with the following conditions will be automatically assigned to this category.")</span></span></label>
+        }
+      </div>
+      <div id="automation-conditions" class="@automationClass">
+        <div class="grid gap-3 sm:grid-cols-[160px_140px_minmax(0,1fr)_auto]">
+          <select asp-for="RuleField" class="h-10 rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700">@foreach (var item in Model.RuleFields) { <option value="@item">@item</option> }</select>
+          <select asp-for="RuleOperator" class="h-10 rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700">@foreach (var item in Model.RuleOperators) { <option value="@item">@item</option> }</select>
+          <input asp-for="RuleValue" placeholder="Enter a value" class="h-10 rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" />
+          <button type="button" class="grid h-10 w-10 place-items-center rounded-base border border-danger-100 bg-danger-50 text-danger-500" aria-label="Clear condition" onclick="document.getElementById('RuleValue').value='' "><i data-lucide="x" class="h-4 w-4"></i></button>
+        </div>
+        <button type="button" class="inline-flex h-9 items-center gap-2 rounded-base bg-brand-50 px-3 text-[13px] font-semibold text-brand-600"><i data-lucide="plus" class="h-4 w-4"></i>Add another condition</button>
+      </div>
+    </article>
+  </div>
+</form>

@@ -1,0 +1,342 @@
+﻿@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Order";
+    ViewData["AdminPage"] = "add-order";
+    ViewData["AdminScript"] = "/admin/assets/addOrder.bundle.js";
+}
+
+<main class="px-4 py-6 lg:px-6 min-h-[calc(100vh-140px)]">
+        <!-- Page header -->
+        <div class="mb-6">
+          <nav class="mb-1 flex items-center gap-1.5 text-[13px] text-ink-400">
+            <a href="/admin/dashboard" class="hover:text-brand-600">Home</a>
+            <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+            <a href="/admin/orders" class="hover:text-brand-600">Orders</a>
+            <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+            <span class="text-ink-700">Add Order</span>
+          </nav>
+          <h1 class="text-[24px] font-semibold text-ink-900">Add Order</h1>
+        </div>
+
+        <form id="add-order-form" class="grid gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
+          <!-- Order Details -->
+          <aside class="min-w-0">
+            <article class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+              <h2 class="mb-5 text-[18px] font-semibold text-ink-900">Order Details</h2>
+
+              <div class="mb-5">
+                <p class="text-[13px] font-semibold text-ink-700">Order ID</p>
+                <p class="mt-1 text-[15px] font-semibold text-ink-900">#12516</p>
+              </div>
+
+              <div class="space-y-5">
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">Payment Method <span class="text-danger-500">*</span></span>
+                  <select
+                    required
+                    name="payment_method"
+                    class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600"
+                  >
+                    <option value="" selected disabled>Select an option</option>
+                    <option>Credit Card (Visa)</option>
+                    <option>PayPal</option>
+                    <option>Cash on Delivery</option>
+                    <option>Bank Transfer</option>
+                  </select>
+                  <p class="mt-1 text-[12px] text-ink-400">Set the payment method for the order.</p>
+                </label>
+
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">Shipping Method <span class="text-danger-500">*</span></span>
+                  <select
+                    required
+                    name="shipping_method"
+                    class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600"
+                  >
+                    <option value="" selected disabled>Select an option</option>
+                    <option>Standard Rate</option>
+                    <option>Flat Shipping Rate</option>
+                    <option>Express Rate</option>
+                  </select>
+                  <p class="mt-1 text-[12px] text-ink-400">Set the shipping method for the order.</p>
+                </label>
+
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">Order Date <span class="text-danger-500">*</span></span>
+                  <input
+                    required
+                    type="date"
+                    name="order_date"
+                    class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] text-ink-700 focus:border-brand-600"
+                  />
+                  <p class="mt-1 text-[12px] text-ink-400">Set the date of the order to process.</p>
+                </label>
+              </div>
+            </article>
+          </aside>
+
+          <!-- Right column -->
+          <div class="min-w-0 space-y-6">
+            <!-- Select Products -->
+            <article class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+              <h2 class="text-[18px] font-semibold text-ink-900">Select Products</h2>
+              <p class="mt-1 text-[14px] text-ink-700">Add products to this order</p>
+              <p class="mt-1 text-[13px] text-ink-400">Select one or more products from the list below by ticking the checkbox.</p>
+
+              <p class="mt-4 text-[15px] font-semibold text-ink-900">Total Cost: $ <span data-total-cost>0.00</span></p>
+
+              <label class="relative mt-5 block">
+                <span class="sr-only">Search products</span>
+                <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"></i>
+                <input
+                  data-product-search
+                  type="search"
+                  placeholder="Search Products"
+                  class="h-11 w-full rounded-base border border-surface-line bg-surface-body pl-11 pr-4 text-[14px] focus:border-brand-600"
+                />
+              </label>
+
+              <div class="mt-4 dashboard-scrollbar max-h-[360px] overflow-y-auto pr-1" data-product-list>
+                <div class="sticky top-0 flex items-center justify-between border-b border-surface-line bg-surface-card pb-2 text-[13px] uppercase text-ink-400">
+                  <span class="font-semibold">Product</span>
+                  <span class="font-semibold">Qty Remaining</span>
+                </div>
+                <label
+                  data-product-item
+                  data-name="Product 1"
+                  data-price="60.00"
+                  class="flex cursor-pointer items-center gap-3 border-b border-surface-line py-3 last:border-b-0 hover:bg-surface-body/60"
+                >
+                  <input
+                    type="checkbox"
+                    
+                    class="h-4 w-4 shrink-0 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                  />
+                  <img src="/admin/assets/images/products/organic-food-a-01.webp" alt="Product 1" class="h-11 w-11 shrink-0 rounded-base bg-surface-body object-cover" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-ink-900">Product 1</p>
+                    <p class="text-[13px] text-ink-400">Price: $60.00</p>
+                    <p class="text-[13px] text-ink-400">SKU: 04029007</p>
+                  </div>
+                  <span class="shrink-0 text-[14px] font-medium text-ink-500">31</span>
+                </label>
+                <label
+                  data-product-item
+                  data-name="Product 2"
+                  data-price="122.00"
+                  class="flex cursor-pointer items-center gap-3 border-b border-surface-line py-3 last:border-b-0 hover:bg-surface-body/60"
+                >
+                  <input
+                    type="checkbox"
+                    
+                    class="h-4 w-4 shrink-0 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                  />
+                  <img src="/admin/assets/images/products/bakery-product-img-02.webp" alt="Product 2" class="h-11 w-11 shrink-0 rounded-base bg-surface-body object-cover" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-ink-900">Product 2</p>
+                    <p class="text-[13px] text-ink-400">Price: $122.00</p>
+                    <p class="text-[13px] text-ink-400">SKU: 02706007</p>
+                  </div>
+                  <span class="shrink-0 text-[14px] font-medium text-ink-500">23</span>
+                </label>
+                <label
+                  data-product-item
+                  data-name="Product 3"
+                  data-price="16.00"
+                  class="flex cursor-pointer items-center gap-3 border-b border-surface-line py-3 last:border-b-0 hover:bg-surface-body/60"
+                >
+                  <input
+                    type="checkbox"
+                    
+                    class="h-4 w-4 shrink-0 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                  />
+                  <img src="/admin/assets/images/products/coffee-b-01.webp" alt="Product 3" class="h-11 w-11 shrink-0 rounded-base bg-surface-body object-cover" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-ink-900">Product 3</p>
+                    <p class="text-[13px] text-ink-400">Price: $16.00</p>
+                    <p class="text-[13px] text-ink-400">SKU: 03842004</p>
+                  </div>
+                  <span class="shrink-0 text-[14px] font-medium text-ink-500">29</span>
+                </label>
+                <label
+                  data-product-item
+                  data-name="Product 4"
+                  data-price="269.00"
+                  class="flex cursor-pointer items-center gap-3 border-b border-surface-line py-3 last:border-b-0 hover:bg-surface-body/60"
+                >
+                  <input
+                    type="checkbox"
+                    
+                    class="h-4 w-4 shrink-0 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                  />
+                  <img src="/admin/assets/images/products/organic-food-a-01.webp" alt="Product 4" class="h-11 w-11 shrink-0 rounded-base bg-surface-body object-cover" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-ink-900">Product 4</p>
+                    <p class="text-[13px] text-ink-400">Price: $269.00</p>
+                    <p class="text-[13px] text-ink-400">SKU: 02554001</p>
+                  </div>
+                  <span class="shrink-0 text-[14px] font-medium text-ink-500">41</span>
+                </label>
+                <label
+                  data-product-item
+                  data-name="Product 5"
+                  data-price="48.00"
+                  class="flex cursor-pointer items-center gap-3 border-b border-surface-line py-3 last:border-b-0 hover:bg-surface-body/60"
+                >
+                  <input
+                    type="checkbox"
+                    
+                    class="h-4 w-4 shrink-0 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                  />
+                  <img src="/admin/assets/images/products/bakery-product-img-02.webp" alt="Product 5" class="h-11 w-11 shrink-0 rounded-base bg-surface-body object-cover" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-ink-900">Product 5</p>
+                    <p class="text-[13px] text-ink-400">Price: $48.00</p>
+                    <p class="text-[13px] text-ink-400">SKU: 01933006</p>
+                  </div>
+                  <span class="shrink-0 text-[14px] font-medium text-ink-500">12</span>
+                </label>
+                <label
+                  data-product-item
+                  data-name="Product 6"
+                  data-price="89.00"
+                  class="flex cursor-pointer items-center gap-3 border-b border-surface-line py-3 last:border-b-0 hover:bg-surface-body/60"
+                >
+                  <input
+                    type="checkbox"
+                    
+                    class="h-4 w-4 shrink-0 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                  />
+                  <img src="/admin/assets/images/products/coffee-b-01.webp" alt="Product 6" class="h-11 w-11 shrink-0 rounded-base bg-surface-body object-cover" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-ink-900">Product 6</p>
+                    <p class="text-[13px] text-ink-400">Price: $89.00</p>
+                    <p class="text-[13px] text-ink-400">SKU: 07712003</p>
+                  </div>
+                  <span class="shrink-0 text-[14px] font-medium text-ink-500">8</span>
+                </label>
+                <label
+                  data-product-item
+                  data-name="Product 7"
+                  data-price="34.00"
+                  class="flex cursor-pointer items-center gap-3 border-b border-surface-line py-3 last:border-b-0 hover:bg-surface-body/60"
+                >
+                  <input
+                    type="checkbox"
+                    
+                    class="h-4 w-4 shrink-0 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                  />
+                  <img src="/admin/assets/images/products/organic-food-a-01.webp" alt="Product 7" class="h-11 w-11 shrink-0 rounded-base bg-surface-body object-cover" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-ink-900">Product 7</p>
+                    <p class="text-[13px] text-ink-400">Price: $34.00</p>
+                    <p class="text-[13px] text-ink-400">SKU: 05521009</p>
+                  </div>
+                  <span class="shrink-0 text-[14px] font-medium text-ink-500">55</span>
+                </label>
+              </div>
+              <p data-product-empty class="hidden py-8 text-center text-[14px] text-ink-400">No products match your search.</p>
+            </article>
+
+            <!-- Delivery Details -->
+            <article class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+              <h2 class="text-[18px] font-semibold text-ink-900">Delivery Details</h2>
+
+              <h3 class="mb-4 mt-5 text-[15px] font-semibold text-ink-900">Billing Address</h3>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">Address Line 1 <span class="text-danger-500">*</span></span>
+                  <input required name="billing_address1" placeholder="Address Line 1" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] placeholder:text-ink-400 focus:border-brand-600" />
+                </label>
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">Address Line 2</span>
+                  <input name="billing_address2" placeholder="Address Line 2" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] placeholder:text-ink-400 focus:border-brand-600" />
+                </label>
+              </div>
+
+              <div class="mt-5 grid gap-5 sm:grid-cols-3">
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">City</span>
+                  <input name="billing_city" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" />
+                </label>
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">Postcode <span class="text-danger-500">*</span></span>
+                  <input required name="billing_postcode" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" />
+                </label>
+                <label class="block">
+                  <span class="text-[13px] font-semibold text-ink-700">State <span class="text-danger-500">*</span></span>
+                  <input required name="billing_state" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" />
+                </label>
+              </div>
+
+              <label class="mt-5 block">
+                <span class="text-[13px] font-semibold text-ink-700">Country <span class="text-danger-500">*</span></span>
+                <select required name="billing_country" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600">
+                  <option value="" selected disabled>Select an option</option>
+                  <option>Australia</option>
+                  <option>United States</option>
+                  <option>United Kingdom</option>
+                  <option>Bangladesh</option>
+                  <option>India</option>
+                </select>
+              </label>
+
+              <label class="mt-5 flex items-center gap-2.5">
+                <input data-same-address type="checkbox" checked class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600" />
+                <span class="text-[14px] text-ink-700">Shipping address is the same as billing address</span>
+              </label>
+
+              <!-- Shipping Address (revealed when checkbox unchecked) -->
+              <div data-shipping-section class="hidden">
+                <h3 class="mb-4 mt-6 text-[15px] font-semibold text-ink-900">Shipping Address</h3>
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <label class="block">
+                    <span class="text-[13px] font-semibold text-ink-700">Address Line 1</span>
+                    <input name="shipping_address1" placeholder="Address Line 1" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] placeholder:text-ink-400 focus:border-brand-600" />
+                  </label>
+                  <label class="block">
+                    <span class="text-[13px] font-semibold text-ink-700">Address Line 2</span>
+                    <input name="shipping_address2" placeholder="Address Line 2" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] placeholder:text-ink-400 focus:border-brand-600" />
+                  </label>
+                </div>
+                <div class="mt-5 grid gap-5 sm:grid-cols-3">
+                  <label class="block">
+                    <span class="text-[13px] font-semibold text-ink-700">City</span>
+                    <input name="shipping_city" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" />
+                  </label>
+                  <label class="block">
+                    <span class="text-[13px] font-semibold text-ink-700">Postcode</span>
+                    <input name="shipping_postcode" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" />
+                  </label>
+                  <label class="block">
+                    <span class="text-[13px] font-semibold text-ink-700">State</span>
+                    <input name="shipping_state" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600" />
+                  </label>
+                </div>
+                <label class="mt-5 block">
+                  <span class="text-[13px] font-semibold text-ink-700">Country</span>
+                  <select name="shipping_country" class="mt-1.5 h-11 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600">
+                    <option value="" selected disabled>Select an option</option>
+                    <option>Australia</option>
+                    <option>United States</option>
+                    <option>United Kingdom</option>
+                    <option>Bangladesh</option>
+                    <option>India</option>
+                  </select>
+                </label>
+              </div>
+            </article>
+          </div>
+        </form>
+
+        <!-- Bottom action bar -->
+        <div class="mt-8 flex items-center justify-end gap-3 border-t border-surface-line pt-5">
+          <a href="/admin/orders" class="inline-flex h-11 items-center gap-2 rounded-base border border-surface-line px-5 text-[14px] font-semibold text-ink-700 hover:bg-surface-muted">Cancel</a>
+          <button type="submit" form="add-order-form" class="inline-flex h-11 items-center gap-2 rounded-base bg-brand-600 px-5 text-[14px] font-semibold text-white hover:bg-brand-700">
+            <i data-lucide="save" class="h-4 w-4"></i>
+            Save Changes
+          </button>
+        </div>
+      </main>
+
+

@@ -1,0 +1,56 @@
+@model Unimart.ViewModels.Admin.Brands.BrandFormViewModel
+@using Unimart.ViewModels.Admin.Shared
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Brand";
+    ViewData["AdminPage"] = "edit-brand";
+    ViewData["AdminScript"] = "/admin/assets/editBrand.bundle.js";
+}
+<main class="min-h-[calc(100vh-140px)] px-4 py-6 lg:px-6">
+  <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+    <div class="min-w-0">
+      <nav class="mb-1 flex items-center gap-1.5 text-[13px] text-ink-400">
+        <a href="/admin" class="hover:text-brand-600">Home</a>
+        <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+        <a href="/admin/brands" class="hover:text-brand-600">Catalog</a>
+        <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+        <span class="text-ink-700">Edit Brand</span>
+      </nav>
+      <h1 class="text-[24px] font-semibold text-ink-900">Edit Brand</h1>
+      <p class="mt-1 text-[14px] text-ink-500">Update brand details and storefront visibility.</p>
+    </div>
+    <form method="post" action="/admin/brands/@Model.Id/delete" class="shrink-0">
+      @Html.AntiForgeryToken()
+      @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new AdminButtonViewModel
+      {
+          Text = "Delete Brand", Variant = "danger", Icon = "trash-2", Type = "submit"
+      })
+    </form>
+  </div>
+
+  <partial name="_BrandForm" model="Model" />
+
+  <div class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-surface-line pt-5">
+    @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new AdminButtonViewModel
+    {
+        Text = "Cancel", Variant = "secondary", Href = "/admin/brands"
+    })
+    @await Html.PartialAsync("~/Views/Shared/Admin/_AdminButton.cshtml", new AdminButtonViewModel
+    {
+        Text = "Save Changes", Icon = "save", Type = "submit", Form = "edit-brand-form"
+    })
+  </div>
+</main>
+<partial name="~/Views/Shared/Admin/_DeleteModal.cshtml" />
+<script>
+  (() => {
+    const form = document.querySelector('form[action$="/delete"]');
+    const button = form?.querySelector('button[type="submit"]');
+    const modal = document.querySelector('[data-modal="confirm-delete"]');
+    if (!form || !button || !modal) return;
+    button.type = 'button';
+    button.dataset.modalOpen = 'confirm-delete';
+    button.dataset.modalMessage = 'This will permanently remove the brand. Products assigned to it will not be deleted.';
+    modal.querySelector('[data-modal-confirm]')?.addEventListener('click', () => form.submit());
+  })();
+</script>

@@ -1,0 +1,24 @@
+@model Unimart.ViewModels.Admin.Shared.AdminButtonViewModel
+@{
+    var variantClasses = Model.Variant.ToLowerInvariant() switch
+    {
+        "secondary" => "border border-surface-line bg-surface-card text-ink-700 hover:bg-surface-muted",
+        "danger" => "bg-danger-50 text-danger-500 hover:bg-danger-100",
+        _ => "bg-brand-600 text-white hover:bg-brand-700"
+    };
+    var classes = $"inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-base px-5 text-[14px] font-semibold transition-colors {variantClasses} {Model.AdditionalClasses}";
+}
+@if (!string.IsNullOrWhiteSpace(Model.Href))
+{
+    <a href="@Model.Href" class="@classes">
+        @if (!string.IsNullOrWhiteSpace(Model.Icon)) { <i data-lucide="@Model.Icon" class="h-4 w-4"></i> }
+        <span>@Model.Text</span>
+    </a>
+}
+else
+{
+    <button type="@Model.Type" form="@Model.Form" class="@classes" onclick="@(string.IsNullOrWhiteSpace(Model.ConfirmMessage) ? null : $"return confirm('{Model.ConfirmMessage}')")">
+        @if (!string.IsNullOrWhiteSpace(Model.Icon)) { <i data-lucide="@Model.Icon" class="h-4 w-4"></i> }
+        <span>@Model.Text</span>
+    </button>
+}

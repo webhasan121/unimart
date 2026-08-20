@@ -1,0 +1,42 @@
+/*
+ * The converted template uses several Font Awesome Pro style classes, but the
+ * local asset bundle only includes solid, regular, and brands font files.
+ * Map unavailable styles to installed local faces so icons render reliably.
+ */
+.fa-light,
+.fal,
+.fa-thin,
+.fat {
+    --fa-style: 400;
+}
+
+.fa-duotone,
+.fad,
+.fa-sharp-duotone,
+.fasds,
+.fasdr,
+.fasdl,
+.fasdt {
+    --fa-family: var(--fa-family-classic, "Font Awesome 7 Pro");
+    --fa-style: 900;
+}
+
+.fa-duotone::before,
+.fad::before,
+.fa-sharp-duotone::before,
+.fasds::before,
+.fasdr::before,
+.fasdl::before,
+.fasdt::before {
+    position: static;
+}
+
+.fa-duotone::after,
+.fad::after,
+.fa-sharp-duotone::after,
+.fasds::after,
+.fasdr::after,
+.fasdl::after,
+.fasdt::after {
+    display: none;
+}

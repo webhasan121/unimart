@@ -1,0 +1,887 @@
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Orders";
+    ViewData["AdminPage"] = "orders";
+}
+
+<main class="px-4 py-6 lg:px-6 min-h-[calc(100vh-140px)]">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="mb-1 text-[13px] font-semibold uppercase text-brand-600">Operations</p>
+            <h1 class="text-[24px] font-semibold text-ink-900">Orders Listing</h1>
+            <p class="mt-1 text-[14px] text-ink-500">Review, filter, and manage every customer order in one place.</p>
+          </div>
+          <a
+            href="/admin/orders/create"
+            class="inline-flex h-11 items-center gap-2 rounded-base bg-brand-600 px-4 text-[14px] font-semibold text-white hover:bg-brand-700"
+          >
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            Add Order
+          </a>
+        </div>
+
+        <section
+          data-list-table
+          data-list-noun="orders"
+          class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card"
+        >
+          <!-- Toolbar -->
+          <div class="mb-5 flex flex-wrap items-center gap-3">
+            <label class="relative block min-w-[220px] flex-1">
+              <span class="sr-only">Search orders</span>
+              <i
+                data-lucide="search"
+                class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+              ></i>
+              <input
+                data-list-search
+                class="h-11 w-full rounded-base border border-surface-line bg-surface-body pl-11 pr-4 text-[14px] focus:border-brand-600"
+                type="search"
+                placeholder="Search Order"
+              />
+            </label>
+            <div class="relative">
+              <i
+                data-lucide="calendar"
+                class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+              ></i>
+              <input
+                data-orders-daterange
+                type="text"
+                placeholder="Pick date range"
+                class="h-11 w-[200px] rounded-base border border-surface-line bg-surface-card pl-9 pr-3 text-[14px] text-ink-700 focus:border-brand-600"
+              />
+            </div>
+            <select
+              data-list-filter
+              class="h-11 rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600"
+            >
+              <option value="all">Status</option>
+              <option value="delivering">Delivering</option>
+              <option value="completed">Completed</option>
+              <option value="failed">Failed</option>
+            </select>
+            <div class="relative">
+              <button
+                type="button"
+                data-menu-toggle="cols-orders"
+                aria-haspopup="true"
+                aria-expanded="false"
+                class="inline-flex h-11 items-center gap-2 rounded-base border border-surface-line bg-surface-card px-4 text-[14px] font-semibold text-ink-700 transition-colors hover:bg-surface-muted"
+              >
+                <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
+                Columns
+              </button>
+              <div
+                data-menu="cols-orders"
+                class="absolute right-0 z-20 mt-2 hidden w-52 rounded-base border border-surface-line bg-surface-card p-2 shadow-card"
+              >
+                <p class="px-2 py-1 text-[12px] font-semibold uppercase text-ink-400">Toggle columns</p>
+                <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted">
+                  <input type="checkbox" data-col-item="3" checked aria-label="Toggle Customer column" /> Customer
+                </label>
+                <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted">
+                  <input type="checkbox" data-col-item="4" checked aria-label="Toggle Status column" /> Status
+                </label>
+                <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted">
+                  <input type="checkbox" data-col-item="5" checked aria-label="Toggle Total column" /> Total
+                </label>
+                <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted">
+                  <input type="checkbox" data-col-item="6" checked aria-label="Toggle Date Added column" /> Date Added
+                </label>
+                <label class="flex items-center gap-2 rounded px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted">
+                  <input type="checkbox" data-col-item="7" checked aria-label="Toggle Date Modified column" /> Date Modified
+                </label>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-bulk-delete
+              disabled
+              class="inline-flex h-11 items-center justify-center gap-2 rounded-base bg-danger-500 px-4 text-[14px] font-semibold text-white transition-colors hover:bg-danger-600 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <i data-lucide="trash-2" class="h-4 w-4"></i>
+              Delete Selected (<span data-bulk-count>0</span>)
+            </button>
+          </div>
+
+          <div class="dashboard-scrollbar overflow-x-auto">
+            <table class="w-full min-w-[920px] text-left">
+              <thead>
+                <tr class="border-b border-surface-line text-[13px] uppercase text-ink-400">
+                  <th class="w-10 pb-3 pr-3">
+                    <input
+                      data-select-all
+                      type="checkbox"
+                      aria-label="Select all"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </th>
+                  <th class="pb-3 pr-4 font-semibold">
+                    <button type="button" data-sort="id" data-sort-type="num" class="inline-flex items-center gap-1 uppercase hover:text-ink-700">
+                      Order ID <i data-lucide="chevrons-up-down" class="h-3.5 w-3.5"></i>
+                    </button>
+                  </th>
+                  <th class="pb-3 pr-4 font-semibold">
+                    <button type="button" data-sort="name" class="inline-flex items-center gap-1 uppercase hover:text-ink-700">
+                      Customer <i data-lucide="chevrons-up-down" class="h-3.5 w-3.5"></i>
+                    </button>
+                  </th>
+                  <th class="pb-3 pr-4 font-semibold">Status</th>
+                  <th class="pb-3 pr-4 text-right font-semibold">Total</th>
+                  <th class="pb-3 pr-4 font-semibold">Date Added</th>
+                  <th class="pb-3 pr-4 font-semibold">Date Modified</th>
+                  <th class="pb-3 text-right font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody data-orders-tbody class="text-[14px]">
+                <tr
+                  data-order-row
+                  data-id="13290"
+                  data-name="Francis Mitcham"
+                  data-status="delivering"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13290"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13290</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/customer-1.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Francis Mitcham</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-brand-50 text-brand-600">Delivering</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$449.00</td>
+                  <td class="py-4 pr-4 text-ink-700">11/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">16/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13290"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13290"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13290 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13291"
+                  data-name="Francis Mitcham"
+                  data-status="completed"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13291"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13291</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/customer-1.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Francis Mitcham</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-success-50 text-success-600">Completed</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$136.00</td>
+                  <td class="py-4 pr-4 text-ink-700">12/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">15/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13291"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13291"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13291 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13292"
+                  data-name="Ana Crown"
+                  data-status="delivering"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13292"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13292</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/customer-2.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Ana Crown</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-brand-50 text-brand-600">Delivering</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$168.00</td>
+                  <td class="py-4 pr-4 text-ink-700">11/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">14/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13292"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13292"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13292 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13293"
+                  data-name="Francis Mitcham"
+                  data-status="completed"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13293"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13293</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/customer-1.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Francis Mitcham</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-success-50 text-success-600">Completed</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$254.00</td>
+                  <td class="py-4 pr-4 text-ink-700">07/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">13/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13293"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13293"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13293 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13294"
+                  data-name="Dan Wilson"
+                  data-status="delivering"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13294"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13294</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/customer-3.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Dan Wilson</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-brand-50 text-brand-600">Delivering</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$342.00</td>
+                  <td class="py-4 pr-4 text-ink-700">11/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">12/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13294"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13294"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13294 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13295"
+                  data-name="Brian Cox"
+                  data-status="completed"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13295"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13295</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/admin-avatar.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Brian Cox</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-success-50 text-success-600">Completed</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$486.00</td>
+                  <td class="py-4 pr-4 text-ink-700">08/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">11/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13295"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13295"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13295 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13296"
+                  data-name="Ana Crown"
+                  data-status="completed"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13296"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13296</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/customer-2.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Ana Crown</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-success-50 text-success-600">Completed</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$176.00</td>
+                  <td class="py-4 pr-4 text-ink-700">04/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">10/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13296"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13296"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13296 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13297"
+                  data-name="Robert Doe"
+                  data-status="failed"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13297"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13297</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-full text-[13px] font-semibold bg-accent-50 text-accent-700">R</span>
+                      <span class="font-medium text-ink-700">Robert Doe</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-danger-50 text-danger-500">Failed</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$238.00</td>
+                  <td class="py-4 pr-4 text-ink-700">08/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">09/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13297"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13297"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13297 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13298"
+                  data-name="Ana Crown"
+                  data-status="completed"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13298"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13298</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <img src="/admin/assets/avatars/customer-2.svg" alt="" class="h-9 w-9 rounded-full bg-surface-body object-cover" />
+                      <span class="font-medium text-ink-700">Ana Crown</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-success-50 text-success-600">Completed</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$86.00</td>
+                  <td class="py-4 pr-4 text-ink-700">05/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">08/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13298"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13298"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13298 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr
+                  data-order-row
+                  data-id="13299"
+                  data-name="Mikaela Collins"
+                  data-status="completed"
+                  class="border-b border-surface-line hover:bg-surface-body/70"
+                >
+                  <td class="py-4 pr-3">
+                    <input
+                      data-row-select
+                      type="checkbox"
+                      aria-label="Select order 13299"
+                      class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+                    />
+                  </td>
+                  <td class="py-4 pr-4">
+                    <a href="/admin/orders/details" class="font-semibold text-ink-900 hover:text-brand-600">13299</a>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <div class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-full text-[13px] font-semibold bg-warning-50 text-warning-600">C</span>
+                      <span class="font-medium text-ink-700">Mikaela Collins</span>
+                    </div>
+                  </td>
+                  <td class="py-4 pr-4">
+                    <span class="badge bg-success-50 text-success-600">Completed</span>
+                  </td>
+                  <td class="py-4 pr-4 text-right font-semibold text-ink-900">$233.00</td>
+                  <td class="py-4 pr-4 text-ink-700">06/06/2026</td>
+                  <td class="py-4 pr-4 text-ink-700">07/06/2026</td>
+                  <td class="py-4 text-right">
+                    <div class="relative inline-block text-left">
+                      <button
+                        type="button"
+                        data-menu-toggle="order-actions-13299"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-base border border-surface-line px-3 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+                      >
+                        Actions
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                      </button>
+                      <div
+                        data-menu="order-actions-13299"
+                        class="absolute right-0 z-30 mt-1 hidden w-40 rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+                      >
+                        <a
+                          href="/admin/orders/details"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="eye" class="h-4 w-4 text-ink-500"></i> View</a
+                        >
+                        <a
+                          href="/admin/orders/edit"
+                          class="flex items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-ink-700 transition-colors hover:bg-surface-muted"
+                          ><i data-lucide="pencil" class="h-4 w-4 text-ink-500"></i> Edit</a
+                        >
+                        <button
+                          type="button"
+                          data-modal-open="confirm-delete"
+                          data-modal-message="Order 13299 will be permanently removed. This action cannot be undone."
+                          class="flex w-full items-center gap-2.5 rounded-base px-2 py-2 text-[13px] text-danger-500 transition-colors hover:bg-danger-50"
+                        >
+                          <i data-lucide="trash-2" class="h-4 w-4"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p data-list-empty class="hidden py-10 text-center text-[14px] text-ink-400">No orders match your search.</p>
+
+          <!-- Footer: page size + pagination -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-surface-line pt-4">
+            <select
+              class="h-9 rounded-base border border-surface-line bg-surface-card px-3 text-[13px] text-ink-700 focus:border-brand-600"
+              aria-label="Rows per page"
+            >
+              <option>10</option>
+              <option>25</option>
+              <option>50</option>
+            </select>
+            <div class="flex items-center gap-1">
+              <button type="button"
+                class="grid h-9 w-9 place-items-center rounded-base border border-surface-line text-ink-500 transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Previous page"
+                disabled
+              >
+                <i data-lucide="chevron-left" class="h-4 w-4"></i>
+              </button>
+              <button type="button" class="grid h-9 min-w-9 place-items-center rounded-base bg-brand-600 px-2 text-[13px] font-semibold text-white">1</button>
+              <button type="button" class="grid h-9 min-w-9 place-items-center rounded-base border border-surface-line px-2 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted">2</button>
+              <button type="button" class="grid h-9 min-w-9 place-items-center rounded-base border border-surface-line px-2 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted">3</button>
+              <button type="button" class="grid h-9 min-w-9 place-items-center rounded-base border border-surface-line px-2 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted">4</button>
+              <button type="button" class="grid h-9 min-w-9 place-items-center rounded-base border border-surface-line px-2 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted">5</button>
+              <button type="button"
+                class="grid h-9 w-9 place-items-center rounded-base border border-surface-line text-ink-500 transition-colors hover:bg-surface-muted"
+                aria-label="Next page"
+              >
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+<div
+      data-modal="confirm-delete"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-delete-title"
+    >
+      <div data-modal-backdrop class="absolute inset-0 bg-ink-900/50 opacity-0 transition-opacity duration-300"></div>
+    
+      <div
+        data-modal-panel
+        class="relative w-full max-w-md scale-95 rounded-card bg-surface-card p-6 text-center opacity-0 shadow-lift transition-all duration-300"
+      >
+        <button
+          type="button"
+          data-modal-close
+          class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-base text-ink-400 transition-colors hover:bg-surface-muted hover:text-ink-700"
+          aria-label="Close"
+        >
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+    
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-danger-50 text-danger-500">
+          <i data-lucide="trash-2" class="h-6 w-6"></i>
+        </div>
+    
+        <h3 id="confirm-delete-title" class="text-[20px] font-semibold text-ink-900">Are you sure?</h3>
+        <p class="mx-auto mt-2 max-w-xs text-[14px] text-ink-500" data-modal-message>
+          This item will be permanently removed. This action cannot be undone.
+        </p>
+    
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            data-modal-close
+            class="h-11 min-w-[88px] rounded-base border border-surface-line px-5 text-[14px] font-semibold text-ink-700 transition-colors hover:bg-surface-muted"
+          >
+            No
+          </button>
+          <button
+            type="button"
+            data-modal-confirm
+            class="h-11 min-w-[88px] rounded-base bg-danger-500 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-danger-600"
+          >
+            Yes, delete
+          </button>
+        </div>
+      </div>
+    </div>
+

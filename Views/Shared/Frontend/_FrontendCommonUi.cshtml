@@ -1,0 +1,1861 @@
+<!-- Shared cart sidebar: available on every frontend page. -->
+<div class="rbt-cart-side-menu rbt-sidebar-cart">
+    <div class="inner-wrapper">
+        <div class="inner-top">
+            <div class="rbt-cart-header">
+                <div class="title-section">
+                    <h2 class="title mb--0 h6"><i class="fa-sharp fa-regular fa-cart-shopping mr--12"></i> Your cart
+                    </h2>
+                </div>
+                <div class="rbt-btn-close" id="btn_sideNavClose">
+                    <button class="minicart-close-button rbt-round-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <nav class="side-nav w-100">
+                <ul class="rbt-minicart-wrapper">
+                    @* CartItems are loaded from the database through AJAX. *@
+                </ul>
+            </nav>
+        </div>
+        <div class="rbt-minicart-footer">
+            <hr class="mb--0 mt--16">
+            <div class="rbt-cart-subttotal">
+                <p>Subtotal (<span class="cart-items-count">0</span> items)</p>
+                <p class="price">$0.00</p>
+            </div>
+            <div class="rbt-cart-subttotal">
+                <p>Shipping</p>
+                <p class="price">$0.00</p>
+            </div>
+            <hr class="mb--0">
+            <div class="rbt-cart-subttotal">
+                <p class="subtotal"><strong>Total</strong></p>
+                <p class="price">$0.00</p>
+            </div>
+            <div class="rbt-minicart-bottom mt--24">
+                <div class="checkout-btn mt--20">
+                    <a class="rbt-btn w-100 text-center" href="/checkout">
+                        <span class="btn-text">Checkout</span>
+                    </a>
+                </div>
+                <div class="share-btn-grp rbt-link-hover">
+                    <a href="/cart" class="share-btn"><i class="fa-regular fa-pen mr--4"></i> View Cart</a>
+                    <button data-bs-toggle="modal" data-bs-target="#socialShareModal" type="button" class="share-btn"><i
+                            class="fa-sharp fa-solid fa-link mr--4"></i> Share Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Start Wishlist Modal Area -->
+<div class="rbt-default-modal modal fade has-rbt-top-folder-shape" id="wishlistModal" tabindex="-1" role="dialog"
+    aria-modal="true" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog sm-size modal-dialog-centered">
+        <div class="modal-content">
+            <div class="rbt-folder-shape-right-portion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="85" height="90" viewBox="0 0 85 90" fill="none">
+                    <path d="M0 0H11.1844C14.5695 0 17.7971 1.42971 20.0716 3.93671L82.1927 72.4059C83.9992 74.397 84.9999 76.9893 84.9999 79.6778C84.9999 85.6547 85.0001 90 85.0001 90H0V0Z" fill="white" />
+                </svg>
+            </div>
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="rbt-top-folder-shape-wrapper">
+                <div class="rbt-bg-color-white rbt-content-trs-portion">
+                    <div class="rbt-wishlist-modal-content">
+                        <div class="rbt-title rbt-text-bold h5" id="wishlistModalLabel">Product Wishlist</div>
+                        <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray pt--0 pb--0 mb--16">
+                            <table class="rbt-transparent-table-one mb--0 rbt-wishlist-table">
+                                <tbody class="wishlist-modal-items"></tbody>
+                            </table>
+                        </div>
+                        <div class="rbt-wishlist-modal-footer d-flex flex-wrap rbt-gap--16 justify-content-between align-items-center">
+                            <a href="/wishlist" class="rbt-link"><span class="icon mr--4"><i class="fa-sharp fa-regular fa-heart"></i></span>Open wishlist page</a>
+                            <a href="/shop" class="rbt-link">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Wishlist Modal Area -->
+
+<!-- Start Sign In Modal Area  -->
+<form id="frontend-antiforgery-token" class="d-none">@Html.AntiForgeryToken()</form>
+<script>
+document.addEventListener('click', async function (event) {
+    const button = event.target.closest('.js-add-to-cart');
+    if (!button) {
+        const removeButton = event.target.closest('.rbt-cart-side-menu.rbt-sidebar-cart .close-btn button');
+        if (removeButton) {
+            event.preventDefault();
+            const item = removeButton.closest('.minicart-item');
+            if (!item) return;
+            const token = document.querySelector('#frontend-antiforgery-token input[name="__RequestVerificationToken"]')?.value;
+            const response = await fetch('/cart/items/remove', { method: 'POST', headers: { 'RequestVerificationToken': token }, body: new URLSearchParams({ productId: item.dataset.productId }) });
+            if (response.status === 401) { window.location.href = '/account/signin'; return; }
+            if (response.ok) await refreshFrontendCart();
+            return;
+        }
+        const quantityButton = event.target.closest('.rbt-cart-side-menu.rbt-sidebar-cart .qty-item-btn-decr, .rbt-cart-side-menu.rbt-sidebar-cart .qty-item-btn-incr');
+        if (!quantityButton) return;
+        event.preventDefault();
+        const item = quantityButton.closest('.minicart-item');
+        const input = item?.querySelector('.items-qty-input');
+        if (!item || !input) return;
+        const current = parseInt(input.value, 10) || 1;
+        const quantity = quantityButton.classList.contains('qty-item-btn-incr') ? current + 1 : Math.max(1, current - 1);
+        quantityButton.disabled = true;
+        const token = document.querySelector('#frontend-antiforgery-token input[name="__RequestVerificationToken"]')?.value;
+        const response = await fetch('/cart/items/quantity', { method: 'POST', headers: { 'RequestVerificationToken': token }, body: new URLSearchParams({ productId: item.dataset.productId, quantity }) });
+        quantityButton.disabled = false;
+        if (response.status === 401) { window.location.href = '/account/signin'; return; }
+        if (response.ok) await refreshFrontendCart();
+        return;
+    }
+    event.preventDefault();
+    const token = document.querySelector('#frontend-antiforgery-token input[name="__RequestVerificationToken"]')?.value;
+    const body = new URLSearchParams({ productId: button.dataset.productId, quantity: button.dataset.quantity || '1' });
+    const response = await fetch('/cart/items', { method: 'POST', headers: { 'RequestVerificationToken': token }, body });
+    if (response.status === 401) { window.location.href = '/account/signin'; return; }
+    if (!response.ok) return;
+    const result = await response.json();
+    document.querySelectorAll('.rbt-mini-cart .access-box-count').forEach(count => count.textContent = result.count);
+    await refreshFrontendCart();
+    document.querySelector('.rbt-cart-sidenav-activation')?.click();
+});
+async function refreshFrontendCart() {
+    const response = await fetch('/cart/items');
+    if (!response.ok) return;
+    const cart = await response.json();
+    const list = document.querySelector('.rbt-cart-side-menu.rbt-sidebar-cart .rbt-minicart-wrapper');
+    if (!list) return;
+    list.innerHTML = cart.items.length === 0
+        ? `<li class="text-center py--40 px--20">
+            <div class="mb--16"><i class="fa-regular fa-cart-shopping fa-3x rbt-text-color-gray-500"></i></div>
+            <h3 class="title h6 mb--8">Your cart is empty</h3>
+            <p class="b3 mb--20">Looks like you haven't added any products yet.</p>
+            <a class="rbt-btn rbt-btn-sm" href="/shop"><span class="btn-text">Continue Shopping</span></a>
+        </li>`
+        : cart.items.map(item => `<li class="minicart-item" data-product-id="${item.productId}">
+        <div class="thumbnail"><a href="/products/details/${item.productId}"><img src="${item.thumbnailUrl || '/frontend/assets/images/product-img/electronics/electronics-bg-trans-10-a-1-hover.webp'}" alt="${item.name}"></a></div>
+        <div class="product-content">
+            <h3 class="title h6"><a href="/products/details/${item.productId}">${item.name}</a></h3>
+            <span class="quantity">${item.quantity}x <span class="price">$${Number(item.unitPrice).toFixed(2)}</span></span>
+            <div class="bottom-part">
+                <div class="rbt-qty-area">
+                    <button class="qty-item-btn qty-item-btn-decr" type="button"><i class="fa-solid fa-minus"></i></button>
+                    <input type="number" class="items-qty-input" value="${String(item.quantity).padStart(2, '0')}" min="1">
+                    <button class="qty-item-btn qty-item-btn-incr" type="button"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="close-btn"><button class="rbt-round-btn" type="button"><i class="fa-solid fa-xmark"></i></button></div>
+    </li>`).join('');
+    const footer = document.querySelector('.rbt-cart-side-menu.rbt-sidebar-cart .rbt-minicart-footer');
+    if (footer) {
+        footer.classList.toggle('d-none', cart.items.length === 0);
+        footer.querySelectorAll('.rbt-cart-subttotal .price')[0].textContent = `$${Number(cart.subtotal).toFixed(2)}`;
+        footer.querySelectorAll('.rbt-cart-subttotal .price')[1].textContent = `$${Number(cart.shipping).toFixed(2)}`;
+        footer.querySelectorAll('.rbt-cart-subttotal .price')[2].textContent = `$${(Number(cart.subtotal) + Number(cart.shipping)).toFixed(2)}`;
+    }
+    document.querySelectorAll('.cart-items-count').forEach(x => x.textContent = cart.count);
+    document.querySelectorAll('.rbt-mini-cart .access-box-count').forEach(x => x.textContent = cart.count);
+    const cartTotal = Number(cart.subtotal) + Number(cart.shipping);
+    document.querySelectorAll('.cart-total-amount').forEach(x => x.textContent = cartTotal.toFixed(2));
+}
+document.addEventListener('DOMContentLoaded', refreshFrontendCart);
+</script>
+<div class="rbt-default-modal modal fade has-rbt-top-folder-shape" id="signinModal" tabindex="-1" role="dialog"
+    aria-modal="true" aria-labelledby="signinModalLabel" aria-hidden="true">
+    <div class="modal-dialog rbt-register-form-modal modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="rbt-folder-shape-right-portion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="85" height="90" viewBox="0 0 85 90" fill="none">
+                    <path
+                        d="M0 0H11.1844C14.5695 0 17.7971 1.42971 20.0716 3.93671L82.1927 72.4059C83.9992 74.397 84.9999 76.9893 84.9999 79.6778C84.9999 85.6547 85.0001 90 85.0001 90H0V0Z"
+                        fill="white" />
+                </svg>
+            </div>
+
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="rbt-top-folder-shape-wrapper">
+                <div class="rbt-login-form rbt-bg-color-white rbt-content-trs-portion">
+                    <div class="rbt-login-form-inner">
+                        <div class="rbt-login-form-top">
+                            <div class="logo">
+                                <a href="/">
+                                    <img src="/frontend/assets/images/logo/logo.webp" alt="Ecommerce Logo Images">
+                                </a>
+                            </div>
+                            <h3 class="rbt-title rbt-text-bold mb--16 h6" id="signinModalLabel">Sign In To Proceed</h3>
+                            <div class="rbt-tab rbt-round-shape-tab">
+
+                                <!-- Start tabs -->
+                                <ul class="nav nav-tabs" id="registerFormTab1" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="rbt-form-tab-id-1" data-bs-toggle="tab"
+                                            data-bs-target="#rbt-form-tab-pane-1" type="button" role="tab"
+                                            aria-controls="rbt-form-tab-pane-1" aria-selected="true">
+                                            <i class="fa-sharp fa-regular fa-phone"></i>
+                                            Phone Number
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="rbt-form-tab-id-2" data-bs-toggle="tab"
+                                            data-bs-target="#rbt-form-tab-pane-2" type="button" role="tab"
+                                            aria-controls="rbt-form-tab-pane-2" aria-selected="false">
+                                            <i class="fa-sharp fa-regular fa-envelope"></i>
+                                            Email
+                                        </button>
+                                    </li>
+                                </ul>
+                                <!-- End tabs -->
+
+                                <form action="/account/signin" method="get">
+                                    <!-- Start tabs content -->
+                                    <div class="tab-content" id="registerFormTab1Content">
+                                        <div class="tab-pane fade show active" id="rbt-form-tab-pane-1" role="tabpanel"
+                                            aria-labelledby="rbt-form-tab-id-1" tabindex="0">
+                                            <div class="rbt-input-field-grp">
+                                                <label class="rbt-field-label" for="modal_signin_number">Your
+                                                    Number<span class="rbt-text-color-danger">*</span></label>
+                                                <input class="rbt-input-field" placeholder="Number" type="text"
+                                                    id="modal_signin_number">
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="rbt-form-tab-pane-2" role="tabpanel"
+                                            aria-labelledby="rbt-form-tab-id-2" tabindex="0">
+                                            <div class="rbt-input-field-grp">
+                                                <label class="rbt-field-label" for="modal_signin_email">Your Email<span
+                                                        class="rbt-text-color-danger">*</span></label>
+                                                <input class="rbt-input-field" placeholder="Email" type="email"
+                                                    id="modal_signin_email">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- End tabs content -->
+                                    <button type="submit" class="rbt-btn d-block w-100 mt--24 mb--16">
+                                        Continue
+                                    </button>
+                                    <div class="rbt-check-group">
+                                        <input id="modal_login_checked1" type="checkbox" name="login">
+                                        <label for="modal_login_checked1">Stay Logged In</label>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Separator -->
+                            <div class="d-flex align-items-center justify-content-center mb--24 mt--24">
+                                <hr class="rbt-separator rbt-bg-color-gray-light mb--0">
+                                <span class="pl--8 pr--8 b4 rbt-text-medium">OR</span>
+                                <hr class="rbt-separator rbt-bg-color-gray-light mb--0">
+                            </div>
+
+                            <!-- Start social login button -->
+                            <button type="submit"
+                                class="rbt-btn rbt-btn-border rbt-social-login-btn d-block w-100 mb--16 rbt-social-login-btn">
+                                <img class="icon" src="/frontend/assets/images/icons/fb-icon.webp" alt="Icon">
+                                Continue with Facebook
+                            </button>
+                            <button type="submit"
+                                class="rbt-btn rbt-btn-border rbt-social-login-btn d-block w-100 rbt-social-login-btn">
+                                <img class="icon" src="/frontend/assets/images/icons/google-icon.webp" alt="Icon">
+                                Continue with Google
+                            </button>
+                            <!-- End social login button -->
+
+                            <div class="rbt-login-system-switch rbt-link-hover">
+                                Don't have an account?
+                                <button class="rbt-switch-btn" data-bs-toggle="modal" data-bs-target="#signupModal"
+                                    data-bs-dismiss="modal" aria-label="Close"><span>Create an account</span></button>
+                            </div>
+                        </div>
+
+                        <!-- Start slider -->
+                        <div class="rbt-login-form-bottom rbt-swiper-container-pagination position-relative">
+                            <div class="swiper rbt-log-slide-activation pb--40">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-pagination rbt-swiper-progress rbt-swiper-pagination-dot-extend">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End slider -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Sign In Modal Area  -->
+<!-- Start Sign In Modal Area  -->
+<div class="rbt-default-modal has-rbt-top-folder-shape modal fade" id="signupModal" tabindex="-1" role="dialog"
+    aria-modal="true" aria-labelledby="signupModalLabel" aria-hidden="true">
+    <div class="modal-dialog rbt-register-form-modal modal-dialog-centered">
+        <div class="modal-content">
+
+
+            <div class="rbt-folder-shape-right-portion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="85" height="90" viewBox="0 0 85 90" fill="none">
+                    <path
+                        d="M0 0H11.1844C14.5695 0 17.7971 1.42971 20.0716 3.93671L82.1927 72.4059C83.9992 74.397 84.9999 76.9893 84.9999 79.6778C84.9999 85.6547 85.0001 90 85.0001 90H0V0Z"
+                        fill="white" />
+                </svg>
+            </div>
+
+
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="rbt-top-folder-shape-wrapper">
+                <div class="rbt-login-form rbt-bg-color-white rbt-content-trs-portion">
+                    <div class="rbt-login-form-inner">
+                        <div class="rbt-login-form-top">
+                            <div class="logo">
+                                <a href="/">
+                                    <img src="/frontend/assets/images/logo/logo.webp" alt="Ecommerce Logo Images">
+                                </a>
+                            </div>
+                            <h3 class="rbt-title rbt-text-bold mb--16 h6" id="signupModalLabel">Create an Account</h3>
+                            <p class="description">I want grocery delivery for my:</p>
+                            <ul class="rbt-signup-radio-list">
+                                <li class="rbt-check-grp ml--0">
+                                    <input id="modal-rbt-signup-radio-1" type="radio" name="modal-rbt-signup-radio">
+                                    <label for="modal-rbt-signup-radio-1">
+                                        <span class="rbt-lable-text">Home</span>
+                                    </label>
+                                </li>
+                                <li class="rbt-check-grp ml--0">
+                                    <input id="modal-rbt-signup-radio-2" type="radio" name="modal-rbt-signup-radio">
+                                    <label for="modal-rbt-signup-radio-2">
+                                        <span class="rbt-lable-text">Office</span>
+                                    </label>
+                                </li>
+                                <li class="rbt-check-grp ml--0">
+                                    <input id="modal-rbt-signup-radio-3" type="radio" name="modal-rbt-signup-radio">
+                                    <label for="modal-rbt-signup-radio-3">
+                                        <span class="rbt-lable-text">Business</span>
+                                    </label>
+                                </li>
+                                <li class="rbt-check-grp ml--0">
+                                    <input id="modal-rbt-signup-radio-4" type="radio" name="modal-rbt-signup-radio">
+                                    <label for="modal-rbt-signup-radio-4">
+                                        <span class="rbt-lable-text">Others</span>
+                                    </label>
+                                </li>
+                            </ul>
+                            <div class="rbt-tab rbt-round-shape-tab">
+
+                                <!-- Start tabs -->
+                                <ul class="nav nav-tabs" id="modal_signinTab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="rbt-form-tab-id-3" data-bs-toggle="tab"
+                                            data-bs-target="#rbt-form-tab-pane-3" type="button" role="tab"
+                                            aria-controls="rbt-form-tab-pane-3" aria-selected="true">
+                                            <i class="fa-sharp fa-regular fa-phone"></i>
+                                            Phone Number
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="rbt-form-tab-id-4" data-bs-toggle="tab"
+                                            data-bs-target="#rbt-form-tab-pane-4" type="button" role="tab"
+                                            aria-controls="rbt-form-tab-pane-4" aria-selected="false">
+                                            <i class="fa-sharp fa-regular fa-envelope"></i>
+                                            Email
+                                        </button>
+                                    </li>
+                                </ul>
+                                <!-- End tabs -->
+
+                                <!-- Start tabs content -->
+                                <form>
+                                    <div class="tab-content" id="modal_signinTabContent">
+                                        <div class="tab-pane fade show active" id="rbt-form-tab-pane-3" role="tabpanel"
+                                            aria-labelledby="rbt-form-tab-id-3" tabindex="0">
+                                            <div class="rbt-input-field-grp">
+                                                <label class="rbt-field-label" for="modal_register_number">Your
+                                                    Number<span class="rbt-text-color-danger">*</span></label>
+                                                <input class="rbt-input-field" placeholder="Number" type="text"
+                                                    id="modal_register_number">
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="rbt-form-tab-pane-4" role="tabpanel"
+                                            aria-labelledby="rbt-form-tab-id-4" tabindex="0">
+                                            <div class="rbt-input-field-grp">
+                                                <label class="rbt-field-label" for="modal_register_email">Your
+                                                    Email<span class="rbt-text-color-danger">*</span></label>
+                                                <input class="rbt-input-field" placeholder="Email" type="email"
+                                                    id="modal_register_email">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="rbt-btn d-block w-100 mt--24 mb--16">
+                                        Continue
+                                    </button>
+                                    <div class="rbt-check-group">
+                                        <input id="modal_signup_login_checked2" type="checkbox" name="login">
+                                        <label for="modal_signup_login_checked2">Stay Logged In</label>
+                                    </div>
+                                </form>
+                                <!-- End tabs content -->
+
+                            </div>
+
+                            <!-- Separator -->
+                            <div class="d-flex align-items-center justify-content-center mb--24 mt--24">
+                                <hr class="rbt-separator rbt-bg-color-gray-light mb--0">
+                                <span class="pl--8 pr--8 b4 rbt-text-medium">OR</span>
+                                <hr class="rbt-separator rbt-bg-color-gray-light mb--0">
+                            </div>
+
+                            <!-- Start social login button -->
+                            <button type="submit"
+                                class="rbt-btn rbt-btn-border rbt-social-login-btn d-block w-100 mb--16 rbt-social-login-btn">
+                                <img class="icon" src="/frontend/assets/images/icons/fb-icon.webp" alt="Icon">
+                                Continue with Facebook
+                            </button>
+                            <button type="submit"
+                                class="rbt-btn rbt-btn-border rbt-social-login-btn d-block w-100 rbt-social-login-btn">
+                                <img class="icon" src="/frontend/assets/images/icons/google-icon.webp" alt="Icon">
+                                Continue with Google
+                            </button>
+                            <!-- End social login button -->
+
+                            <div class="rbt-login-system-switch rbt-link-hover">
+                                Already a customer?
+                                <a class="rbt-switch-btn" href="/account/signin"><span>Sign In</span></a>
+                            </div>
+                        </div>
+
+                        <!-- Start slider -->
+                        <div class="rbt-login-form-bottom rbt-swiper-container-pagination position-relative">
+                            <div class="swiper rbt-log-slide-activation pb--40">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="rbt-client-review">
+                                            <ul class="rbt-rating-icon-list d-flex justify-content-center">
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
+                                            </ul>
+                                            <p class="rbt-review-text mt--8 mb--12">
+                                                "The shirt fits great, very good quality of the material. Training
+                                                in it is pure
+                                                pleasure."
+                                            </p>
+                                            <div class="d-flex flex-wrap justify-content-center rbt-gap--8">
+                                                <h3 class="mb--0 h6">Szilagyi Erik</h3>
+                                                <div class="rbt-verified-badge badge-rounded">
+                                                    <i class="fa-sharp fa-solid fa-shield-check"></i>
+                                                    Verified Reviewer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-pagination rbt-swiper-progress rbt-swiper-pagination-dot-extend">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End slider -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Sign In Modal Area  -->
+<!-- Start Demos Modal Area -->
+<div class="rbt-default-modal modal fade has-rbt-top-folder-shape" id="demos-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-fullwidth">
+        <div class="modal-content">
+            <div class="rbt-folder-shape-right-portion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="85" height="90" viewBox="0 0 85 90" fill="none">
+                    <path
+                        d="M0 0H11.1844C14.5695 0 17.7971 1.42971 20.0716 3.93671L82.1927 72.4059C83.9992 74.397 84.9999 76.9893 84.9999 79.6778C84.9999 85.6547 85.0001 90 85.0001 90H0V0Z"
+                        fill="white" />
+                </svg>
+            </div>
+            <div class="modal-header">
+                <button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="rbt-top-folder-shape-wrapper">
+                <div class="rbt-bg-color-white rbt-content-trs-portion">
+                    <div class="container">
+                        <div class="row overflow-hidden">
+                            <div class="col-12 col-lg-10 col-xl-9 mx-auto">
+                                <div class="rbt-exclusive-section-title text-center position-relative pt--48 mb--20">
+                                    <span class="rbt-overlay-counter counter-sm top-0">
+                                        <span class="odometer" data-count="100">00</span>
+                                        <span class="counter-suffix">+</span>
+                                    </span>
+                                    <h2 class="rbt-title mb--48 sm_mb--32 md_mb--40">
+                                        <span class="rbt-bold--text">Best-In-Class Designs<br></span>
+                                        <span class="rbt-title-sm-text">To Discover Awesome Creative Designs</span>
+                                    </h2>
+                                    <div class="section-indicator d-xl-none d-xxl-block">
+                                        <span class="icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="54" height="26"
+                                                viewBox="0 0 54 26" fill="none">
+                                                <path
+                                                    d="M32.0552 6.59302C25.1245 1.4584 15.1617 3.14549 5.41547 10.9941C7.5813 11.5076 9.81933 9.23368 11.6964 11.2142C11.6242 11.5809 11.6964 11.9477 11.6242 12.0211C8.51983 13.4881 5.41547 15.0285 2.23892 16.3488C1.15601 16.7889 0.000891783 16.2021 0.000891667 14.8818C0.00089143 12.1678 -0.071302 9.38039 1.08381 6.22627C2.02233 7.47325 2.67208 8.35347 3.10524 8.94028C6.1374 6.88643 8.953 4.61252 12.0574 2.99878C19.4212 -0.962218 26.9294 -1.18227 34.1488 3.43889C35.3039 4.17241 36.1703 4.02571 37.3254 3.65895C42.2346 1.97186 46.9272 2.63202 51.1867 5.63945C52.7028 6.73972 54.3632 8.06006 53.9301 10.9941C51.8364 7.98671 49.3096 6.44631 46.2775 5.71279C43.3175 5.05262 40.3575 4.97927 37.6142 6.44631C38.1195 9.23368 38.9136 11.8743 38.9136 14.515C38.9858 17.1557 38.5527 19.943 37.7585 22.437C36.9644 25.0043 34.582 26.2513 32.344 25.9579C30.1059 25.7378 28.3733 23.9774 27.8679 21.2634C27.0738 16.9356 28.0845 12.8279 30.3225 9.08698C30.9001 8.28011 31.4776 7.39989 32.0552 6.59302ZM34.221 8.72022C31.261 12.2411 30.3225 15.9087 30.6835 19.943C30.8279 21.2634 31.1889 22.5837 32.7771 22.6571C34.1488 22.7304 34.7986 21.6301 35.0874 20.4565C36.1703 16.7156 35.9537 12.9746 34.221 8.72022Z"
+                                                    fill="#215ADA"></path>
+                                            </svg>
+                                        </span>
+                                        <span class="indicator-text text-start">Craft exceptional visitor
+                                            <br>experience.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="rbt-isotop-scroll rbt-scroll-trigger fade_in animation-order-3">
+                                    <div class="rbt-isotop-tabs rbt-nav-effect-activation">
+                                        <div class="rbt-product-nav-grp rbt-tab-btn-list">
+                                            <button data-filter="*" class="active"><span class="filter-text">All
+                                                    Together</span></button>
+                                            <button data-filter=".fashion"><span
+                                                    class="filter-text">Fashion</span></button>
+                                            <button data-filter=".accessories"><span
+                                                    class="filter-text">Accessories</span></button>
+                                            <button data-filter=".furniture"><span
+                                                    class="filter-text">Furniture</span></button>
+                                            <button data-filter=".electronics"><span
+                                                    class="filter-text">Electronics</span></button>
+                                            <button data-filter=".cosmetics"><span
+                                                    class="filter-text">Cosmetics</span></button>
+                                            <button data-filter=".interior"><span
+                                                    class="filter-text">Decor/Interior</span></button>
+                                            <button data-filter=".printing"><span
+                                                    class="filter-text">Printing</span></button>
+                                            <button data-filter=".sports"><span
+                                                    class="filter-text">Sports</span></button>
+                                        </div>
+                                        <div class="rbt-product-nav-grp rbt-tab-btn-list">
+                                            <button data-filter=".coming-soon"><span class="filter-text">️‍🔥 Coming
+                                                    Soon</span></button>
+                                        </div>
+                                        <span class="rbt-bg-highlight isotop-tab-bg-highlight"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rbt-demo-prev-wrapper rbt-demos-presentation-modals pl--8 pr--12 mt--24">
+                            <!-- Start Demos Area -->
+                            <div class="rbt-isotop-demos-area isotop-demo-mesonry-activation">
+                                <div class="row mt_dec--24">
+                                    <div class="col-12">
+                                        <div class="grid-5-meso">
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-1">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="/"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-1.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="/">Electronics - 1</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-2">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-fashion.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-5.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-fashion.html">Fashion -
+                                                                    1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition furniture">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-3">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-furniture.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-8.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-furniture.html">Furniture - 1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-4">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-printing-service.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-6.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-printing-service.html">Print Service -
+                                                                    1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition cosmetics fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-5">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-cosmetic-beauty.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-2.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-cosmetic-beauty.html">Cosmetic Beauty -
+                                                                    1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition interior">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-6">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-sports.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-9.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-sports.html">Sports -
+                                                                    1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-7">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-glass.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-3.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-glass.html">Glass -
+                                                                    1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-8">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-phone-case.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-4.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-phone-case.html">Phone -
+                                                                    1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition glass">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-9">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-accessories.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-10.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-accessories.html">Accessories - 1</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-jewellery.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-jewellery.html">Jewellery - 1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-furniture-two.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-furniture-02.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-furniture-two.html">Furniture - 2</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-fashion-two.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-fashion-02.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-fashion-two.html">Fashion - 2</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-ladies-bag.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-leather-goods-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-ladies-bag.html">Luxury
+                                                                    leather goods</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-perfume.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-fragrance-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-perfume.html">Fragrance</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-jewellery-two.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-jewellery-02.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-jewellery-two.html">Jewellery - 2</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-cosmetic-beauty-two.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-cosmetics-02.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-cosmetic-beauty-two.html">Cosmetics
+                                                                    Beauty 2</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-cosmetic-beauty-three.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-cosmetics-03.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-cosmetic-beauty-three.html">Cosmetics
+                                                                    Beauty 3</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-cosmetic-beauty-four.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-cosmetics-04.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-cosmetic-beauty-four.html">Cosmetics
+                                                                    Beauty 4</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-laggage-bag.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-laggage-bag.html">Luggage Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-watch.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-watch-02.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-watch.html">Watch
+                                                                    Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-straller.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-straller.html">Stroller
+                                                                    (Baby Walker)</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-paddle-boards.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-paddle-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-paddle-boards.html">Paddle Boards</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-shocks-store.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-socks-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-shocks-store.html">Socks
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-headphones-store.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-headphone-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-headphones-store.html">Headphones
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-dog-accessories.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-dog-accessories-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-dog-accessories.html">Dog Accessories</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-cat-accessories-01.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-cat-accessories-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-cat-accessories-01.html">Cat
+                                                                    Accessories</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-kids-cloth.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-kids-cloth-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-kids-cloth.html">Kids
+                                                                    Cloth</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-gym-supliments-one.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-gym-suppliment-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-gym-supliments-one.html">Gym
+                                                                    Supplement</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-plant-one.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-plant-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-plant-one.html">Plants
+                                                                    Store </a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-kitchen-accessories.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-kitchenware-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-kitchen-accessories.html">Kitchen
+                                                                    Accessories</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-electric-cycle.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-cycle-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-electric-cycle.html">Electric Cycle</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-fashion-three.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-fashion-03.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-fashion-three.html">Fashion - 3</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-ceramics.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-ceramic-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-ceramics.html">Ceramics
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-drinkware.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-drinkware-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-drinkware.html">Drinkware Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-camping-gear.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-camping-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-camping-gear.html">Camping Gear</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-flower-plants.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-flowers-shop-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-flower-plants.html">Flowers Plants</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-tennis-accessories.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-tennis-accessories-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-tennis-accessories.html">Tennis
+                                                                    Accessories</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-coffee-store.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-coffee-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-coffee-store.html">Coffee Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-bakery-shop.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-bakery-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-bakery-shop.html">Bakery
+                                                                    Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-packaging-shop.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-packaging-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-packaging-shop.html">Packaging Shop</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-hoodie-stores-one.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-hoodie-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-hoodie-stores-one.html">Hoodie Store -
+                                                                    1</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-hoodie-stores-two.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-hoodie-02.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-hoodie-stores-two.html">Hoodie Store -
+                                                                    2</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-borkha-shop.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-borkha-shop.html">Borka
+                                                                    Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-hijab-shop.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-hijab-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-hijab-shop.html">Hijab
+                                                                    Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-hats-store.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-hat-store-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-hats-store.html">Hats
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-sneakers.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-sneakers-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-sneakers.html">Sneakers</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-yoga-store.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-yoga-store.html">Yoga
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-furniture-three.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-furniture-three.html">Furniture - 3</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-shoes.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-shoes-women-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-shoes.html">Shoes</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-organic-food.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-organic-food-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-organic-food.html">Organic Food Shop</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-black-friday-sale.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-black-friday-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-black-friday-sale.html">Black Friday
+                                                                    Sale</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-tea-stores.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-tea-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-tea-stores.html">Tea
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-book-store.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-book-shop-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-book-store.html">Book
+                                                                    Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-furniture-four.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-furniture-four.html">Furniture - 4</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-watch-two.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-watch-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-watch-two.html">Smart
+                                                                    watch</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-games-store.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-game-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-games-store.html">Games
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-car-automobile-accessories.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-car-%26-automobile-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-car-automobile-accessories.html">Car &
+                                                                    Automobile Accessories</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-electronics-two.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-electronics-02.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-electronics-two.html">Electronics - 2</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-electronics-three.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-electronics-03.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-electronics-three.html">Electronics -
+                                                                    3</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-electronics-four.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-electronics-04.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-electronics-four.html">Electronics -
+                                                                    4</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition fashion">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-beard-oil.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-beard-oil-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-beard-oil.html">Beard
+                                                                    Oil Shop</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-cyber-monday.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-11.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-cyber-monday.html">Cyber
+                                                                    Monday Sale</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-laptop.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-laptop-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a href="home-laptop.html">Laptop
+                                                                    Store</a></h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Single Demo -->
+                                            <div class="rbt-meso-item transition phone electronics">
+                                                <div class="demo-single rbt-scroll-trigger zoom_in animation-order-10">
+                                                    <div class="inner">
+                                                        <div class="thumbnail">
+                                                            <a href="home-mobile-phone.html"><img
+                                                                    src="/frontend/assets/images/splash/demo-pages/demo-mobile-01.webp"
+                                                                    alt="Demo Images"></a>
+                                                        </div>
+                                                        <div class="content">
+                                                            <h3 class="rbt-title"><a
+                                                                    href="home-mobile-phone.html">Mobile Phone Store</a>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Demos Area -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Demos Modal Area  -->
+<div class="rbt-toolbar rbt-toolbar--bottom d-block d-xl-none">
+    <div class="container p--0">
+        <div class="row row row--0">
+            <div class="col-md-12">
+                <ul class="rbt-quick-access onepagenav">
+                    <li class="rbt-access-box">
+                        <a href="/shop" class="rbt-round-btn has-rbt-md-fsize">
+                            <i class="fa-regular fa-bag-shopping"></i>
+                            <span class="rbt-toolbar-label"> Shop</span>
+                        </a>
+                    </li>
+
+                    <li class="rbt-access-box rbt-wishlist">
+                        <a class="rbt-round-btn has-rbt-md-fsize" href="#!" data-bs-toggle="modal"
+                            data-bs-target="#wishlistModal">
+                            <i class="fa-regular fa-heart"></i>
+                            <div class="access-box-count">3</div>
+                            <span class="rbt-toolbar-label"> Wishist</span>
+                        </a>
+                    </li>
+
+                    <li class="rbt-access-box">
+                        <a class="rbt-common-search-trigger-active rbt-round-btn has-rbt-md-fsize rbt-modern-close-btn"
+                            href="/">
+                            <i class="fa-regular fa-house search-icon"></i>
+                            <div class="modern-close-wrapper"></div>
+                            <span class="rbt-toolbar-label"> Home</span>
+                        </a>
+                    </li>
+
+
+
+                    <li class="rbt-access-box">
+                        <a href="/compare" class="rbt-round-btn has-rbt-md-fsize">
+                            <i class="fa-regular fa-code-compare"></i>
+                            <div class="access-box-count">4</div>
+                            <span class="rbt-toolbar-label"> Compare</span>
+                        </a>
+                    </li>
+
+                    <li class="rbt-access-box">
+                        <a href="@(User.Identity?.IsAuthenticated == true ? "/account" : "/account/signin")" class="rbt-round-btn has-rbt-md-fsize">
+                            <i class="fa-regular fa-user"></i>
+                            <span class="rbt-toolbar-label"> Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Footer aera -->
+    <div class="rbt-toaster rbt-toaster-compare" role="alert" aria-atomic="true" aria-live="assertive"><i
+        class="fa-regular fa-check mr--8"></i>Added in Compare</div>
+<div class="rbt-toaster rbt-toaster-wishlist" role="alert" aria-atomic="true" aria-live="assertive"><i
+        class="fa-regular fa-check mr--8"></i>Added in Wishlist</div>
+<div class="rbt-progress-parent">
+    <svg class="rbt-back-circle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+    </svg>
+</div>
+
+<a class="close_side_menu catagories-close_side_menu" href="javascript:void(0);"></a>
+<a href="javascript:void(0);" class="common-close_search_dropdown"></a>

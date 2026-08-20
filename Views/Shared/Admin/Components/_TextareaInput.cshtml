@@ -1,0 +1,28 @@
+@model Unimart.ViewModels.Admin.Forms.AdminTextareaInputViewModel
+@{
+    var textareaClass = string.IsNullOrWhiteSpace(Model.TextareaClass)
+        ? "mt-1.5 min-h-[92px] w-full resize-y rounded-base border border-surface-line bg-surface-body px-3 py-3 text-[14px] text-ink-700 placeholder:text-ink-400 focus:border-brand-600"
+        : Model.TextareaClass;
+}
+
+<label class="@Model.ContainerClass">
+  <span class="text-[13px] font-semibold text-ink-700">
+    @Model.Label
+    @if (Model.Required)
+    {
+      <span class="text-danger-500">*</span>
+    }
+  </span>
+  <textarea
+    rows="@Model.Rows"
+    name="@Model.Name"
+    required="@Model.Required"
+    placeholder="@Model.Placeholder"
+    class="@textareaClass"
+  >@Model.Value</textarea>
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", Model.Name)
+  @if (!string.IsNullOrWhiteSpace(Model.HelpText))
+  {
+    <p class="mt-1 text-[12px] text-ink-400">@Model.HelpText</p>
+  }
+</label>

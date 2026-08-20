@@ -1,0 +1,17 @@
+@model Unimart.ViewModels.Admin.Forms.AdminCheckboxInputViewModel
+
+<label class="@Model.ContainerClass">
+  <input
+    type="checkbox"
+    name="@Model.Name"
+    value="@Model.Value"
+    checked="@Model.Checked"
+    class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+  />
+  @if (Model.IncludeFalseValue)
+  {
+    <input type="hidden" name="@Model.Name" value="false" />
+  }
+  @Model.Label
+</label>
+@await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", Model.Name)

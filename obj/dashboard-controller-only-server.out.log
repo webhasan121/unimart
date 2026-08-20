@@ -1,0 +1,836 @@
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]
+      User profile is available. Using 'C:\Users\codex\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:2937
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\don-net-projects\unimart
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 61.2731ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 77.3258ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 123.8620ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "AdminRoot", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult AdminRoot() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.RedirectToActionResult[1]
+      Executing RedirectResult, redirecting to /admin/dashboard.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart) in 22.5522ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin - 302 0 - 26.2871ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 2.5876ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 2.7956ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 6.7528ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "AdminRoot", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult AdminRoot() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.RedirectToActionResult[1]
+      Executing RedirectResult, redirecting to /admin/dashboard.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart) in 0.684ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin - 302 0 - 1.6567ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "AdminRoot", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult AdminRoot() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.RedirectToActionResult[1]
+      Executing RedirectResult, redirecting to /admin/dashboard.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart) in 0.1567ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin - 302 0 - 0.4881ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 2.8731ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 3.0688ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 3.3475ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/ - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /'
+info: Microsoft.AspNetCore.Http.Result.RedirectResult[1]
+      Executing RedirectResult, redirecting to /admin/dashboard.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/ - 302 0 - 11.7091ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 1.186ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 1.378ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 2.2193ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01-1280.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/admin-template.css - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/avatars/admin-avatar.svg - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/avatars/admin-avatar.svg'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\avatars\admin-avatar.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/avatars/admin-avatar.svg - 200 397 image/svg+xml 29.0724ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/admin-template.css'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\admin-template.css'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/banner/main-banner-01-1280.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\banner\main-banner-01-1280.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01-1280.webp - 200 31550 image/webp 30.7425ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/admin-template.css - 200 72973 text/css 30.5344ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/logo/logo.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/logo/logo.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\logo\logo.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/logo/logo.webp - 200 19996 image/webp 6.8807ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/main.bundle.js'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\main.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - 200 2628315 text/javascript 85.3476ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-01.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-01.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-02.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-03.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-02.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-03.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-01.webp'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-01.webp - 200 2996 image/webp 4.0215ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-01.webp - 200 8454 image/webp 4.6431ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-02.webp - 200 1318 image/webp 3.7774ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-03.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-03.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-03.webp - 200 1430 image/webp 3.3756ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-03.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-03.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-03.webp - 200 25270 image/webp 4.9230ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-02.webp - 200 20188 image/webp 5.0501ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2 - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2 - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2 - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2 - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-08.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-09.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-08.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-08.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-08.webp - 200 1686 image/webp 2.4303ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-09.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-09.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-09.webp - 200 1690 image/webp 2.3718ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-400-normal-CexE3FJz.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2 - 200 16776 font/woff2 10.0385ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-700-normal-BSVyX4_V.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2 - 200 16556 font/woff2 9.6680ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-500-normal-IdFnxyia.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2 - 200 17592 font/woff2 9.5010ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-600-normal-DtpeLQXC.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2 - 200 17492 font/woff2 10.4977ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-10.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-04.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-05.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-06.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-05.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-05.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-05.webp - 200 13434 image/webp 5.6438ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-07.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-10.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-10.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-10.webp - 200 1882 image/webp 9.6625ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/organic-food-a-01.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-06.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-06.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-06.webp - 200 1922 image/webp 1.8232ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/organic-food-a-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\organic-food-a-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/organic-food-a-01.webp - 200 11084 image/webp 4.3201ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-07.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-07.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-07.webp - 200 1340 image/webp 5.0227ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/bakery-product-img-02.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-04.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-04.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-04.webp - 200 23086 image/webp 14.2532ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/coffee-b-01.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/coffee-b-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\coffee-b-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/coffee-b-01.webp - 200 12868 image/webp 8.3450ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/bakery-product-img-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\bakery-product-img-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/bakery-product-img-02.webp - 200 50864 image/webp 14.9596ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/main.bundle.js'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\main.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - 200 2628315 text/javascript 29.9251ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/favicon.png - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/favicon.png'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\favicon.png'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/favicon.png - 200 5395 image/png 5.7131ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/products - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.ProductsController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.ProductsController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Products/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Products/Index.cshtml executed in 15.5382ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.ProductsController.Index (unimart) in 16.2586ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.ProductsController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/products - 200 - text/html;+charset=utf-8 26.7576ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/products/create - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.ProductsController.Create (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Create() on controller Unimart.Controllers.Admin.ProductsController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Products/Create.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Products/Create.cshtml executed in 10.916ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.ProductsController.Create (unimart) in 11.3429ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.ProductsController.Create (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/products/create - 200 - text/html;+charset=utf-8 13.6280ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/addProduct.bundle.js - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/addProduct.bundle.js'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\addProduct.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/addProduct.bundle.js - 200 2633673 text/javascript 326.9976ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/products/create - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.ProductsController.Create (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Create() on controller Unimart.Controllers.Admin.ProductsController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Products/Create.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Products/Create.cshtml executed in 1.5108ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.ProductsController.Create (unimart) in 1.7373ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.ProductsController.Create (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/products/create - 200 - text/html;+charset=utf-8 3.1344ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/addProduct.bundle.js - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/addProduct.bundle.js'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\addProduct.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/addProduct.bundle.js - 200 2633673 text/javascript 27.5617ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 0.7364ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 0.8813ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 317.3836ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "AdminRoot", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult AdminRoot() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.RedirectToActionResult[1]
+      Executing RedirectResult, redirecting to /admin/dashboard.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart) in 0.2444ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.AdminRoot (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin - 302 0 - 0.7615ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 6.9164ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 7.0546ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 7.5234ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 0.7497ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 0.9399ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 1.3183ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01-1280.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/admin-template.css - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/banner/main-banner-01-1280.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\banner\main-banner-01-1280.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01-1280.webp - 200 31550 image/webp 0.8261ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/avatars/admin-avatar.svg - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/avatars/admin-avatar.svg'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\avatars\admin-avatar.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/avatars/admin-avatar.svg - 200 397 image/svg+xml 0.4956ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/admin-template.css'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\admin-template.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/admin-template.css - 200 72973 text/css 1.0618ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/logo/logo.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/logo/logo.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\logo\logo.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/logo/logo.webp - 200 19996 image/webp 1.0359ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2 - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2 - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-400-normal-CexE3FJz.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2 - 200 16776 font/woff2 0.6428ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-600-normal-DtpeLQXC.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2 - 200 17492 font/woff2 0.4291ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2 - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-500-normal-IdFnxyia.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2 - 200 17592 font/woff2 6.7359ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2 - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-700-normal-BSVyX4_V.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2 - 200 16556 font/woff2 0.5054ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-01.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-01.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-02.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-01.webp - 200 2996 image/webp 14.5475ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-01.webp - 200 8454 image/webp 14.8909ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-02.webp - 200 1318 image/webp 8.9253ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-03.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-02.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-02.webp - 200 20188 image/webp 1.6913ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-03.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-03.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-03.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-03.webp - 200 1430 image/webp 2.9204ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-03.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-03.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-03.webp - 200 25270 image/webp 0.6871ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-08.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-09.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-09.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-09.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-09.webp - 200 1690 image/webp 0.4339ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-08.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-08.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-08.webp - 200 1686 image/webp 0.4721ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-10.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-10.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-10.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-10.webp - 200 1882 image/webp 37.0101ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-04.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-04.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-04.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-04.webp - 200 23086 image/webp 0.6283ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-05.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-05.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-05.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-05.webp - 200 13434 image/webp 0.4371ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-06.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-06.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-06.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-06.webp - 200 1922 image/webp 0.4076ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-07.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-07.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-07.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-07.webp - 200 1340 image/webp 0.4191ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/organic-food-a-01.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/bakery-product-img-02.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/organic-food-a-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\organic-food-a-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/organic-food-a-01.webp - 200 11084 image/webp 0.9014ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/coffee-b-01.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/bakery-product-img-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\bakery-product-img-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/bakery-product-img-02.webp - 200 50864 image/webp 0.9834ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/coffee-b-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\coffee-b-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/coffee-b-01.webp - 200 12868 image/webp 0.3798ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/main.bundle.js'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\main.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - 200 2628315 text/javascript 214.5002ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[10]
+      Sending bytes 2326528-2326528/2628315 of file D:\don-net-projects\unimart\wwwroot\admin\assets\main.bundle.js
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - 206 1 text/javascript 9.8132ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[10]
+      Sending bytes 2326528-2628314/2628315 of file D:\don-net-projects\unimart\wwwroot\admin\assets\main.bundle.js
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - 206 301787 text/javascript 3.8111ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/favicon.png - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/favicon.png'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\favicon.png'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/favicon.png - 200 5395 image/png 0.8295ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 0.7334ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 0.8891ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 1.1835ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/admin-template.css - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01-1280.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/banner/main-banner-01-1280.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\banner\main-banner-01-1280.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01-1280.webp - 200 31550 image/webp 0.5791ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/avatars/admin-avatar.svg - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/avatars/admin-avatar.svg'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\avatars\admin-avatar.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/avatars/admin-avatar.svg - 200 397 image/svg+xml 0.4072ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/admin-template.css'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\admin-template.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/admin-template.css - 200 72973 text/css 5.4948ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/logo/logo.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/logo/logo.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\logo\logo.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/logo/logo.webp - 200 19996 image/webp 0.9871ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/main.bundle.js'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\main.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/main.bundle.js - 200 2628315 text/javascript 25.5517ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2 - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2 - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-400-normal-CexE3FJz.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-400-normal-CexE3FJz.woff2 - 200 16776 font/woff2 1.1222ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-600-normal-DtpeLQXC.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-600-normal-DtpeLQXC.woff2 - 200 17492 font/woff2 0.4631ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2 - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2 - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-500-normal-IdFnxyia.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-500-normal-IdFnxyia.woff2 - 200 17592 font/woff2 25.3842ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\cabin-latin-700-normal-BSVyX4_V.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/cabin-latin-700-normal-BSVyX4_V.woff2 - 200 16556 font/woff2 25.7228ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-01.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-01.webp - 200 8454 image/webp 3.7177ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-02.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-02.webp - 200 1318 image/webp 1.1251ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-03.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-03.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-03.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-03.webp - 200 25270 image/webp 0.8807ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-08.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-08.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-08.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-08.webp - 200 1686 image/webp 0.7691ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-02.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-02.webp - 200 20188 image/webp 0.3092ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-09.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-09.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-09.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-09.webp - 200 1690 image/webp 0.5563ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-01.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-01.webp - 200 2996 image/webp 0.5308ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-03.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-03.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-03.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-03.webp - 200 1430 image/webp 0.3216ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-04.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-10.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-05.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-05.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-05.webp'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-bg-headphones-04.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-bg-headphones-04.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-04.webp - 200 23086 image/webp 0.4467ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-bg-headphones-05.webp - 200 13434 image/webp 0.1541ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-10.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-10.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-10.webp - 200 1882 image/webp 9.3876ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-06.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-06.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-06.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-06.webp - 200 1922 image/webp 1.2789ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-07.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/organic-food-a-01.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/catagory-img/cat-transp-img-07.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\catagory-img\cat-transp-img-07.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/catagory-img/cat-transp-img-07.webp - 200 1340 image/webp 0.5595ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/bakery-product-img-02.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/organic-food-a-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\organic-food-a-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/coffee-b-01.webp - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/organic-food-a-01.webp - 200 11084 image/webp 0.4308ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/coffee-b-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\coffee-b-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/coffee-b-01.webp - 200 12868 image/webp 0.2869ms
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/products/bakery-product-img-02.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\products\bakery-product-img-02.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/products/bakery-product-img-02.webp - 200 50864 image/webp 0.4872ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/favicon.png - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/favicon.png'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\favicon.png'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/favicon.png - 200 5395 image/png 0.4517ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Dashboard"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.DashboardController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Dashboard/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Dashboard/Index.cshtml executed in 45.6907ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.DashboardController.Index (unimart) in 46.3062ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.DashboardController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/dashboard - 200 - text/html;+charset=utf-8 46.6001ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/products - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.ProductsController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.ProductsController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Products/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Products/Index.cshtml executed in 1.5663ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.ProductsController.Index (unimart) in 1.7614ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.ProductsController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/products - 200 - text/html;+charset=utf-8 2.2728ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/tax - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.TaxController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Tax"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.TaxController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Tax/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Tax/Index.cshtml executed in 6.3749ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.TaxController.Index (unimart) in 6.7859ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.TaxController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/tax - 200 - text/html;+charset=utf-8 9.4191ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/notifications - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.NotificationsController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Notifications"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.NotificationsController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Notifications/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Notifications/Index.cshtml executed in 7.4955ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.NotificationsController.Index (unimart) in 7.9389ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.NotificationsController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/notifications - 200 - text/html;+charset=utf-8 10.3722ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/media - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Unimart.Controllers.Admin.MediaController.Index (unimart)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Index", controller = "Media"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Unimart.Controllers.Admin.MediaController (unimart).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view ~/Views/Admin/Media/Index.cshtml.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view ~/Views/Admin/Media/Index.cshtml executed in 6.0455ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action Unimart.Controllers.Admin.MediaController.Index (unimart) in 6.7551ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Unimart.Controllers.Admin.MediaController.Index (unimart)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/media - 200 - text/html;+charset=utf-8 12.3950ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01.webp - - -
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/admin/assets/images/banner/main-banner-01.webp'. Physical path: 'D:\don-net-projects\unimart\wwwroot\admin\assets\images\banner\main-banner-01.webp'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:2937/admin/assets/images/banner/main-banner-01.webp - 200 49538 image/webp 8.4039ms

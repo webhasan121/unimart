@@ -1,0 +1,896 @@
+@using System.Globalization
+@using Unimart.ViewModels.Admin.Forms
+@model Unimart.ViewModels.Admin.Products.ProductFormViewModel
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    var isEdit = Model.IsEdit;
+    var formAction = isEdit ? $"/admin/products/{Model.Id}/edit" : "/admin/products/create";
+    var formId = "add-product-form";
+    var selectedStatus = Model.Status.ToLowerInvariant();
+    var selectedDiscount = Model.DiscountType switch
+    {
+        "Percentage %" => "percentage",
+        "Fixed Price" => "fixed",
+        _ => "none"
+    };
+
+    var categoryOptions = new List<AdminSelectOptionViewModel>
+    {
+        new() { Value = "", Label = "Select an option" }
+    };
+    categoryOptions.AddRange(Model.Categories.Select(category => new AdminSelectOptionViewModel
+    {
+        Value = category.Id.ToString(),
+        Label = category.Name
+    }));
+
+    var statusOptions = Model.Statuses
+        .Select(status => new AdminSelectOptionViewModel { Value = status.ToLowerInvariant(), Label = status })
+        .ToList();
+    var discountOptions = new List<AdminSelectOptionViewModel>
+    {
+        new() { Value = "none", Label = "No Discount" },
+        new() { Value = "percentage", Label = "Percentage %" },
+        new() { Value = "fixed", Label = "Fixed Price" }
+    };
+    var taxOptions = new List<AdminSelectOptionViewModel>
+    {
+        new() { Value = "", Label = "Select an option" }
+    };
+    taxOptions.AddRange(Model.TaxClasses.Select(taxClass => new AdminSelectOptionViewModel { Value = taxClass, Label = taxClass }));
+    var templateOptions = Model.Templates.Select(template => new AdminSelectOptionViewModel { Value = template, Label = template }).ToList();
+    var brandOptions = new List<AdminSelectOptionViewModel> { new() { Value = "", Label = "Select a brand" } };
+    brandOptions.AddRange(Model.Brands.Select(brand => new AdminSelectOptionViewModel { Value = brand.Id.ToString(), Label = brand.Name }));
+
+    Func<decimal?, string?> decimalValue = value => value.HasValue ? value.Value.ToString("0.##", CultureInfo.InvariantCulture) : null;
+    Func<int?, string?> nullableIntValue = value => value.HasValue ? value.Value.ToString(CultureInfo.InvariantCulture) : null;
+    Func<int, string?> intValue = value => isEdit || value > 0 ? value.ToString(CultureInfo.InvariantCulture) : null;
+    var priceValue = isEdit || Model.Price > 0 ? Model.Price.ToString("0.##", CultureInfo.InvariantCulture) : null;
+    var minimumOrderQuantityValue = Math.Max(1, Model.MinimumOrderQuantity).ToString(CultureInfo.InvariantCulture);
+    var statusDotClass = selectedStatus == "published"
+        ? "bg-success-500"
+        : selectedStatus == "draft" ? "bg-warning-500" : "bg-ink-300";
+    var attributeJson = System.Text.Json.JsonSerializer.Serialize(
+        Model.Attributes,
+        new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+
+    ViewData["Title"] = isEdit ? "Edit Product" : "Add Product";
+    ViewData["AdminPage"] = isEdit ? "products" : "add-product";
+    ViewData["AdminScript"] = isEdit ? "/admin/assets/editProduct.bundle.js" : "/admin/assets/addProduct.bundle.js";
+}
+
+<main class="min-h-[calc(100vh-140px)] px-4 py-5 lg:px-6">
+  <div class="add-product-page-header mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0 max-w-full">
+      <nav class="mb-1 flex items-center gap-1.5 text-[13px] text-ink-400">
+        <a href="/admin/dashboard" class="hover:text-brand-600">Home</a>
+        <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+        <a href="/admin/products" class="hover:text-brand-600">Products</a>
+        <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+        <span class="text-ink-700">@(isEdit ? "Edit Product" : "Add New Product")</span>
+      </nav>
+      <h1 class="text-[22px] font-semibold text-ink-900">Product Form</h1>
+      <p class="mt-1 break-words text-[14px] text-ink-500">
+        @(isEdit ? "Update catalog item with media, pricing, inventory, and SEO details." : "Create a catalog item with media, pricing, inventory, and SEO details.")
+      </p>
+    </div>
+    <button
+      type="button"
+      data-drawer-open="form-guide"
+      class="inline-flex h-10 items-center gap-2 rounded-base border border-surface-line px-4 text-[13px] font-semibold text-ink-700 hover:bg-surface-muted"
+    >
+      <i data-lucide="panel-left" class="h-4 w-4"></i>
+      Form Guide
+    </button>
+  </div>
+
+  <form id="@formId" method="post" action="@formAction" enctype="multipart/form-data" novalidate class="grid min-w-0 max-w-full gap-4 xl:grid-cols-[280px_minmax(0,1fr)]">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="hidden" name="CompareAtPrice" value="@decimalValue(Model.CompareAtPrice)" />
+
+    <div class="min-w-0 space-y-4 xl:order-2">
+      <div class="flex border-b border-surface-line" role="tablist" aria-label="Product form tabs">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab-trigger="general"
+          class="relative -mb-px border-b-2 border-brand-600 px-4 pb-3 pt-1 text-[14px] font-semibold text-brand-600 transition-colors"
+        >
+          General
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab-trigger="advanced"
+          class="relative -mb-px border-b-2 border-transparent px-4 pb-3 pt-1 text-[14px] font-semibold text-ink-500 transition-colors hover:text-ink-700"
+        >
+          Advanced
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab-trigger="seo"
+          class="relative -mb-px border-b-2 border-transparent px-4 pb-3 pt-1 text-[14px] font-semibold text-ink-500 transition-colors hover:text-ink-700"
+        >
+          SEO
+        </button>
+      </div>
+
+      <div data-tab-panel="general" class="space-y-4">
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">General</h2>
+          <div class="space-y-4">
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Product Name",
+                Name = "Name",
+                Value = Model.Name,
+                Required = true,
+                Placeholder = "Product name",
+                HelpText = "A product name is required and recommended to be unique."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_RichTextareaInput.cshtml", new AdminRichTextareaInputViewModel
+            {
+                Label = "Description",
+                Name = "Description",
+                Value = Model.Description,
+                Placeholder = "Type your text here...",
+                HelpText = "Set a description to the product for better visibility."
+            })
+          </div>
+        </article>
+
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Storefront Display</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_SelectInput.cshtml", new AdminSelectInputViewModel
+            {
+                Label = "Brand Name",
+                Name = "BrandId",
+                Value = Model.BrandId?.ToString(),
+                Options = brandOptions,
+                HelpText = "Shown near the product title and filters."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Product Badges",
+                Name = "ProductBadges",
+                Value = Model.ProductBadges,
+                Placeholder = "New, Hot, Sale",
+                HelpText = "Separate multiple storefront badges with commas."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Average Rating",
+                Name = "AverageRating",
+                Value = decimalValue(Model.AverageRating),
+                Type = "number",
+                Min = "0",
+                Max = "5",
+                Step = "0.1",
+                Placeholder = "4.8",
+                HelpText = "Optional rating value for preview/demo storefronts."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Review Count",
+                Name = "ReviewCount",
+                Value = nullableIntValue(Model.ReviewCount),
+                Type = "number",
+                Min = "0",
+                Placeholder = "52",
+                HelpText = "Used for the review summary beside the stars."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+            {
+                Label = "Short Summary",
+                Name = "ShortSummary",
+                Value = Model.ShortSummary,
+                Rows = 3,
+                Placeholder = "Wireless earbuds with active noise cancellation, long battery life, and fast charging.",
+                HelpText = "A compact intro for the upper product detail area.",
+                ContainerClass = "block md:col-span-2"
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+            {
+                Label = "Key Highlights",
+                Name = "KeyHighlights",
+                Value = Model.KeyHighlights,
+                Rows = 3,
+                Placeholder = "Bluetooth 5.3; Noise cancellation; Fast charging; Water resistant",
+                HelpText = "Separate product highlight chips or bullets with semicolons.",
+                ContainerClass = "block md:col-span-2"
+            })
+          </div>
+        </article>
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_DropzoneUpload.cshtml", new AdminDropzoneUploadViewModel
+        {
+            Label = "Media",
+            FileName = "MediaFiles",
+            ExistingUrlsName = "MediaUrls",
+            ExistingUrls = Model.MediaUrls,
+            Multiple = true,
+            Accept = "image/*",
+            Title = "Drop files here or click to upload.",
+            Subtitle = "Upload up to 10 files",
+            PreviewId = "media-preview",
+            HelpText = "Set the product media gallery."
+        })
+
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Pricing</h2>
+          <div class="space-y-4">
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Base Price",
+                Name = "Price",
+                Value = priceValue,
+                Type = "number",
+                Required = true,
+                Min = "0",
+                Step = "0.01",
+                Placeholder = "Product price",
+                HelpText = "Set the product price."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_RadioGroup.cshtml", new AdminRadioGroupViewModel
+            {
+                Label = "Discount Type",
+                Name = "DiscountType",
+                Value = selectedDiscount,
+                Options = discountOptions,
+                OptionDataAttributeName = "data-discount-option"
+            })
+
+            <div id="discount-value-row" class="@(selectedDiscount == "none" ? "hidden" : "")">
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+              {
+                  Label = selectedDiscount == "fixed" ? "Fixed Discount Price ($)" : selectedDiscount == "percentage" ? "Discount Percentage (%)" : "Discount Value",
+                  Name = "DiscountValue",
+                  Value = decimalValue(Model.DiscountValue),
+                  Type = "number",
+                  Min = "0",
+                  Step = "0.01",
+                  Placeholder = "0",
+                  InputClass = "mt-1.5 h-10 w-full max-w-xs rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600"
+              })
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_SelectInput.cshtml", new AdminSelectInputViewModel
+              {
+                  Label = "Tax Class",
+                  Name = "TaxClass",
+                  Value = Model.TaxClass,
+                  Required = true,
+                  Options = taxOptions,
+                  HelpText = "Set the product tax class."
+              })
+
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+              {
+                  Label = "VAT Amount (%)",
+                  Name = "VatAmount",
+                  Value = decimalValue(Model.VatAmount),
+                  Type = "number",
+                  Min = "0",
+                  Max = "100",
+                  Step = "0.01",
+                  Placeholder = "0",
+                  HelpText = "Set the product VAT amount."
+              })
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Options &amp; Buy Box</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Color Swatches",
+                Name = "ColorSwatches",
+                Value = Model.ColorSwatches,
+                Placeholder = "Black:#111111, White:#ffffff, Pink:#f8c7d8",
+                HelpText = "Use name:hex pairs for color selectors."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Style Options",
+                Name = "StyleOptions",
+                Value = Model.StyleOptions,
+                Placeholder = "Basic, Premium, Wireless",
+                HelpText = "Shown as selectable style chips on the product page."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Offer Banner",
+                Name = "OfferBanner",
+                Value = Model.OfferBanner,
+                Placeholder = "Limited time coupon: save 10%",
+                HelpText = "Optional message for the coupon or promo strip."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Minimum Order Quantity",
+                Name = "MinimumOrderQuantity",
+                Value = minimumOrderQuantityValue,
+                Type = "number",
+                Min = "1",
+                Placeholder = "1",
+                HelpText = "Controls the default quantity selector floor."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Shipping Message",
+                Name = "ShippingMessage",
+                Value = Model.ShippingMessage,
+                Placeholder = "Free shipping, arrives in 3-5 days",
+                HelpText = "Displayed near delivery and fulfillment details."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Payment Methods",
+                Name = "PaymentMethods",
+                Value = Model.PaymentMethods,
+                Placeholder = "Visa, Mastercard, PayPal, Cash on delivery",
+                HelpText = "Payment labels or icons shown below the buy buttons."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+            {
+                Label = "Service Badges",
+                Name = "ServiceBadges",
+                Value = Model.ServiceBadges,
+                Rows = 3,
+                Placeholder = "Free returns; Secure payment; Authentic guarantee; Warranty included",
+                HelpText = "Small trust badges displayed around the buy box.",
+                ContainerClass = "block md:col-span-2"
+            })
+          </div>
+        </article>
+      </div>
+
+      <div data-tab-panel="advanced" class="hidden space-y-4">
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Inventory</h2>
+          <div class="space-y-4">
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "SKU",
+                Name = "Sku",
+                Value = Model.Sku,
+                Required = true,
+                Placeholder = "SKU Number",
+                HelpText = "Enter the product SKU."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Barcode",
+                Name = "Barcode",
+                Value = Model.Barcode,
+                Required = true,
+                Placeholder = "Barcode Number",
+                HelpText = "Enter the product barcode number."
+            })
+
+            <div>
+              <span class="text-[13px] font-semibold text-ink-700">Quantity <span class="text-danger-500">*</span></span>
+              <div class="mt-1.5 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <input
+                    type="number"
+                    name="QuantityOnShelf"
+                    value="@intValue(Model.QuantityOnShelf)"
+                    min="0"
+                    placeholder="On shelf"
+                    class="h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600"
+                  />
+                  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", nameof(Model.QuantityOnShelf))
+                </div>
+                <div>
+                  <input
+                    type="number"
+                    name="QuantityInWarehouse"
+                    value="@intValue(Model.QuantityInWarehouse)"
+                    min="0"
+                    placeholder="In warehouse"
+                    class="h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600"
+                  />
+                  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", nameof(Model.QuantityInWarehouse))
+                </div>
+              </div>
+              <p class="mt-1 text-[12px] text-ink-400">Enter the product quantity.</p>
+            </div>
+
+            <div>
+              <span class="mb-2 block text-[13px] font-semibold text-ink-700">Allow Backorders</span>
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_CheckboxInput.cshtml", new AdminCheckboxInputViewModel
+              {
+                  Label = "Yes",
+                  Name = "AllowBackorders",
+                  Checked = Model.AllowBackorders,
+                  ContainerClass = "inline-flex cursor-pointer items-center gap-2 text-[14px] text-ink-700"
+              })
+              <p class="mt-1 text-[12px] text-ink-400">Allow customers to purchase products that are out of stock.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Variations</h2>
+          <p class="mb-4 text-[13px] font-semibold text-ink-700">Add Product Variations</p>
+          <div id="variations-list" class="space-y-3">
+            @for (var i = 0; i < Math.Max(1, Model.AttributeSelections.Count); i++)
+            {
+              var selection = i < Model.AttributeSelections.Count ? Model.AttributeSelections[i] : new Unimart.ViewModels.Admin.Products.ProductAttributeSelectionFormViewModel();
+              <div class="flex items-start gap-2 variation-row">
+              <div class="flex-1">
+                <select
+                  name="AttributeSelections[@i].ProductAttributeId"
+                  data-attribute-select
+                  data-ms-enhanced="true"
+                  class="h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600"
+                >
+                  <option value="">Select an attribute</option>
+                  @foreach (var attributeOption in Model.Attributes)
+                  {
+                    <option
+                      value="@attributeOption.Id"
+                      data-values="@System.Text.Json.JsonSerializer.Serialize(attributeOption.Values)"
+                      selected="@(attributeOption.Id == selection.ProductAttributeId ? "selected" : null)"
+                    >@attributeOption.Name</option>
+                  }
+                </select>
+              </div>
+              <div class="flex-1">
+                <select name="AttributeSelections[@i].ProductAttributeValueId" data-value-select data-ms-enhanced="true" data-selected-value="@selection.ProductAttributeValueId"
+                  class="h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600"
+                ><option value="">Select a value</option></select>
+              </div>
+              <button
+                type="button"
+                data-remove-variation
+                class="grid h-9 w-9 shrink-0 place-items-center rounded-base border border-danger-100 bg-danger-50 text-danger-500 hover:bg-danger-100"
+              >
+                <i data-lucide="x" class="h-4 w-4"></i>
+              </button>
+              </div>
+            }
+          </div>
+          <button
+            type="button"
+            id="add-dynamic-variation-btn"
+            class="mt-4 inline-flex h-9 items-center gap-2 rounded-base bg-brand-50 px-3 text-[13px] font-semibold text-brand-600 hover:bg-brand-100 hover:text-brand-700"
+          >
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            Add another variation
+          </button>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-surface-line pt-4">
+            <p class="text-[13px] text-ink-500">Generate purchasable combinations from the selected attribute values.</p>
+            <button type="button" id="generate-variants-btn" class="inline-flex h-9 items-center gap-2 rounded-base border border-brand-200 bg-brand-50 px-3 text-[13px] font-semibold text-brand-600 hover:bg-brand-100">
+              <i data-lucide="combine" class="h-4 w-4"></i>
+              Generate variants
+            </button>
+          </div>
+          @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", nameof(Model.Variants))
+
+          <div id="variants-panel" class="mt-4 @(Model.Variants.Count == 0 ? "hidden" : "") overflow-x-auto rounded-base border border-surface-line">
+            <table class="w-full min-w-[760px] text-left text-[13px]">
+              <thead class="bg-surface-muted text-ink-600">
+                <tr><th class="px-3 py-2.5">Variant</th><th class="px-3 py-2.5">SKU</th><th class="px-3 py-2.5">Price</th><th class="px-3 py-2.5">Stock</th><th class="px-3 py-2.5">Active</th><th class="px-3 py-2.5">Default</th></tr>
+              </thead>
+              <tbody id="variants-list" class="divide-y divide-surface-line">
+                @for (var variantIndex = 0; variantIndex < Model.Variants.Count; variantIndex++)
+                {
+                  var variant = Model.Variants[variantIndex];
+                  var labels = Model.Attributes.SelectMany(attribute => attribute.Values.Select(value => new { value.Id, Label = $"{attribute.Name}: {value.Name}" }))
+                    .Where(value => variant.AttributeValueIds.Contains(value.Id)).Select(value => value.Label);
+                  <tr data-variant-row>
+                    <td class="px-3 py-2.5 font-medium text-ink-800">@string.Join(" / ", labels)
+                      @foreach (var valueId in variant.AttributeValueIds) { <input type="hidden" name="Variants[@variantIndex].AttributeValueIds" value="@valueId" /> }
+                      <input type="hidden" name="Variants[@variantIndex].Id" value="@variant.Id" />
+                    </td>
+                    <td class="px-3 py-2"><input name="Variants[@variantIndex].Sku" value="@variant.Sku" class="h-9 w-full rounded-base border border-surface-line bg-surface-body px-2.5" /></td>
+                    <td class="px-3 py-2"><input type="number" step="0.01" min="0.01" name="Variants[@variantIndex].Price" value="@variant.Price.ToString("0.##", CultureInfo.InvariantCulture)" class="h-9 w-24 rounded-base border border-surface-line bg-surface-body px-2.5" /></td>
+                    <td class="px-3 py-2"><input type="number" min="0" name="Variants[@variantIndex].Stock" value="@variant.Stock" class="h-9 w-20 rounded-base border border-surface-line bg-surface-body px-2.5" /></td>
+                    <td class="px-3 py-2"><input type="checkbox" name="Variants[@variantIndex].IsActive" value="true" checked="@(variant.IsActive ? "checked" : null)" /></td>
+                    <td class="px-3 py-2"><input type="checkbox" name="Variants[@variantIndex].IsDefault" value="true" data-default-variant checked="@(variant.IsDefault ? "checked" : null)" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Shipping</h2>
+          @await Html.PartialAsync("~/Views/Shared/Admin/Components/_CheckboxInput.cshtml", new AdminCheckboxInputViewModel
+          {
+              Label = "This is a physical product",
+              Name = "IsPhysicalProduct",
+              Checked = Model.IsPhysicalProduct,
+              ContainerClass = "inline-flex cursor-pointer items-center gap-2 text-[14px] text-ink-700"
+          })
+          <p class="mt-2 text-[12px] text-ink-400">
+            Set if the product is a physical or digital item. Physical products may require shipping.
+          </p>
+        </article>
+
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Product Content &amp; Relations</h2>
+          <div class="space-y-4">
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+            {
+                Label = "Specification Rows",
+                Name = "SpecificationRows",
+                Value = Model.SpecificationRows,
+                Rows = 3,
+                Placeholder = "Brand: Beats; Model: Studio Buds; Material: Plastic; Warranty: 1 year",
+                HelpText = "Use key:value pairs separated by semicolons for the specification table.",
+                TextareaClass = "mt-1.5 min-h-[112px] w-full resize-y rounded-base border border-surface-line bg-surface-body px-3 py-3 text-[14px] focus:border-brand-600"
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+            {
+                Label = "Package Includes",
+                Name = "PackageIncludes",
+                Value = Model.PackageIncludes,
+                Rows = 3,
+                Placeholder = "Earbuds; Charging case; USB-C cable; User manual",
+                HelpText = "Items shown in product details or comparison sections."
+            })
+
+            <div class="grid gap-4 md:grid-cols-2">
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+              {
+                  Label = "Bundle Product SKUs",
+                  Name = "BundleProductSkus",
+                  Value = Model.BundleProductSkus,
+                  Placeholder = "EAR-100, CASE-210, CHG-003",
+                  HelpText = "Products in the bundle card."
+              })
+
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+              {
+                  Label = "Frequently Bought Together",
+                  Name = "FrequentlyBoughtSkus",
+                  Value = Model.FrequentlyBoughtSkus,
+                  Placeholder = "HEAD-201, CAM-430, TAB-110",
+                  HelpText = "SKU list for the frequently-bought carousel."
+              })
+
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+              {
+                  Label = "Similar Product SKUs",
+                  Name = "SimilarProductSkus",
+                  Value = Model.SimilarProductSkus,
+                  Placeholder = "BUD-401, BUD-402, BUD-403",
+                  HelpText = "Used for similar and recommended product cards."
+              })
+
+              @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+              {
+                  Label = "Comparison Group SKUs",
+                  Name = "ComparisonGroupSkus",
+                  Value = Model.ComparisonGroupSkus,
+                  Placeholder = "BUD-401, CASE-210, EAR-100",
+                  HelpText = "Products to show in the compare similar items table."
+              })
+            </div>
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+            {
+                Label = "Review Video URLs",
+                Name = "ReviewVideoUrls",
+                Value = Model.ReviewVideoUrls,
+                Rows = 3,
+                Placeholder = "https://youtube.com/watch?v=...; https://vimeo.com/...",
+                HelpText = "Video links for the review videos section."
+            })
+          </div>
+        </article>
+      </div>
+
+      <div data-tab-panel="seo" class="hidden space-y-4">
+        <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+          <h2 class="mb-4 text-[16px] font-semibold text-ink-900">Meta Options</h2>
+          <div class="space-y-4">
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Meta Tag Title",
+                Name = "MetaTitle",
+                Value = Model.MetaTitle,
+                Placeholder = "Meta tag name",
+                HelpText = "Set a meta tag title. Recommended to be simple and precise keywords."
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_RichTextareaInput.cshtml", new AdminRichTextareaInputViewModel
+            {
+                Label = "Meta Tag Description",
+                Name = "MetaDescription",
+                Value = Model.MetaDescription,
+                Placeholder = "Type your text here...",
+                HelpText = "Set a meta tag description to the product for increased SEO ranking.",
+                TextareaClass = "min-h-[88px] w-full resize-y bg-transparent px-3 py-3 text-[14px] text-ink-700 placeholder:text-ink-400 focus:outline-none"
+            })
+
+            @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+            {
+                Label = "Meta Tag Keywords",
+                Name = "MetaKeywords",
+                Value = Model.MetaKeywords,
+                Placeholder = "e.g. shoes, clothing, apparel",
+                HelpText = "Set a list of keywords the product is related to. Separate keywords with a comma."
+            })
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="min-w-0 space-y-4 xl:order-1">
+      @await Html.PartialAsync("~/Views/Shared/Admin/Components/_ThumbnailUpload.cshtml", new AdminThumbnailUploadViewModel
+      {
+          Label = "Thumbnail",
+          FileName = "ThumbnailFile",
+          ExistingUrlName = "ThumbnailUrl",
+          ExistingUrl = Model.ThumbnailUrl,
+          InputId = "thumb-input",
+          PreviewId = "thumb-preview",
+          IconId = "thumb-icon",
+          Accept = ".png,.jpg,.jpeg,.webp",
+          HelpText = "Set the product thumbnail image. Only *.png, *.jpg, *.jpeg and *.webp image files are accepted."
+      })
+
+      <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="text-[15px] font-semibold text-ink-900">Status</h3>
+          <span id="status-dot" class="h-2.5 w-2.5 rounded-full @statusDotClass"></span>
+        </div>
+        <select
+          name="Status"
+          id="status-select"
+          class="h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600"
+        >
+          @foreach (var option in statusOptions)
+          {
+            <option value="@option.Value" selected="@(option.Value == selectedStatus ? "selected" : null)">@option.Label</option>
+          }
+        </select>
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", nameof(Model.Status))
+        <p class="mt-2 text-[12px] text-ink-400">Set the product status.</p>
+      </article>
+
+      <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+        <h3 class="mb-3 text-[15px] font-semibold text-ink-900">Product Details</h3>
+        <div class="space-y-4">
+          @await Html.PartialAsync("~/Views/Shared/Admin/Components/_SelectInput.cshtml", new AdminSelectInputViewModel
+          {
+              Label = "Categories",
+              Name = "CategoryId",
+              Value = Model.CategoryId?.ToString(),
+              Required = true,
+              Options = categoryOptions,
+              SelectClass = "h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600",
+              HelpText = "Add product to a category."
+          })
+
+          <a
+            href="/admin/categories/create"
+            class="inline-flex h-9 items-center gap-1.5 rounded-base bg-brand-50 px-3 text-[13px] font-semibold text-brand-600 hover:bg-brand-100 hover:text-brand-700"
+          >
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+            Create new category
+          </a>
+
+          @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+          {
+              Label = "Tags",
+              Name = "Tags",
+              Value = Model.Tags,
+              Placeholder = "Add tags...",
+              InputClass = "h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600",
+              HelpText = "Add tags to a product."
+          })
+        </div>
+      </article>
+
+      <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+        <h3 class="mb-3 text-[15px] font-semibold text-ink-900">Weekly Sales</h3>
+        <p class="text-[13px] text-ink-400">
+          No data available. Sales data will begin capturing once product has been published.
+        </p>
+      </article>
+
+      <article class="rounded-card border border-surface-line bg-surface-card p-5 shadow-card">
+        <h3 class="mb-3 text-[15px] font-semibold text-ink-900">Product Template</h3>
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_SelectInput.cshtml", new AdminSelectInputViewModel
+        {
+            Label = "Select a product template",
+            Name = "Template",
+            Value = Model.Template,
+            Options = templateOptions,
+            SelectClass = "h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600"
+        })
+        <p class="mt-2 text-[12px] text-ink-400">
+          Assign a template from your current theme to define how a single product is displayed.
+        </p>
+      </article>
+    </div>
+  </form>
+
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FormActions.cshtml", new AdminFormActionsViewModel
+  {
+      FormId = formId,
+      CancelUrl = "/admin/products"
+  })
+</main>
+
+<div data-drawer="form-guide" class="fixed inset-0 z-50 hidden justify-end" role="dialog" aria-modal="true">
+  <div data-drawer-backdrop class="absolute inset-0 bg-ink-900/45 opacity-0 transition-opacity duration-200"></div>
+  <aside
+    data-drawer-panel
+    class="relative ml-auto flex h-full w-full max-w-md translate-x-full flex-col bg-surface-card shadow-lift transition-transform duration-200"
+  >
+    <div class="flex items-start justify-between gap-4 border-b border-surface-line px-5 py-4">
+      <div>
+        <p class="text-[12px] font-semibold uppercase tracking-wide text-brand-600">Form Guide</p>
+        <h2 class="mt-1 text-[18px] font-semibold text-ink-900">Compact editing checklist</h2>
+        <p class="mt-1 text-[13px] text-ink-500">Use the tabs to finish only the section you are working on.</p>
+      </div>
+      <button
+        type="button"
+        data-drawer-close
+        class="grid h-9 w-9 shrink-0 place-items-center rounded-base border border-surface-line text-ink-500 hover:bg-surface-muted hover:text-ink-900"
+        aria-label="Close form guide"
+      >
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-5">
+      <div class="space-y-4">
+        <section class="rounded-base border border-surface-line p-4">
+          <h3 class="text-[14px] font-semibold text-ink-900">Before publishing</h3>
+          <ul class="mt-3 space-y-2 text-[13px] text-ink-500">
+            <li class="flex gap-2">
+              <i data-lucide="check" class="mt-0.5 h-4 w-4 text-success-500"></i>
+              Required name, code, price, or status fields are filled.
+            </li>
+            <li class="flex gap-2">
+              <i data-lucide="check" class="mt-0.5 h-4 w-4 text-success-500"></i>
+              Images and preview cards match the final storefront content.
+            </li>
+            <li class="flex gap-2">
+              <i data-lucide="check" class="mt-0.5 h-4 w-4 text-success-500"></i>
+              SEO, rules, and schedule tabs are reviewed before saving.
+            </li>
+          </ul>
+        </section>
+
+        <section class="rounded-base border border-surface-line p-4">
+          <h3 class="text-[14px] font-semibold text-ink-900">Fast layout tips</h3>
+          <p class="mt-2 text-[13px] leading-6 text-ink-500">
+            The main form now groups related fields into tabs and tighter two-column rows. Sidebar cards keep live preview,
+            status, schedule, and template controls close without taking over the page.
+          </p>
+        </section>
+
+        <section class="rounded-base border border-surface-line p-4">
+          <h3 class="text-[14px] font-semibold text-ink-900">Common saves</h3>
+          <div class="mt-3 grid grid-cols-2 gap-2 text-[12px] font-semibold text-ink-600">
+            <span class="rounded-base bg-surface-muted px-3 py-2">Draft first</span>
+            <span class="rounded-base bg-surface-muted px-3 py-2">Check preview</span>
+            <span class="rounded-base bg-surface-muted px-3 py-2">Review rules</span>
+            <span class="rounded-base bg-surface-muted px-3 py-2">Save changes</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<template id="variation-row-template">
+  <div class="flex items-start gap-2 variation-row">
+    <div class="flex-1">
+      <select data-attribute-select data-ms-enhanced="true" class="h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600">
+        <option value="">Select an attribute</option>
+        @foreach (var attributeOption in Model.Attributes)
+        {
+          <option value="@attributeOption.Id">@attributeOption.Name</option>
+        }
+      </select>
+    </div>
+    <div class="flex-1">
+      <select data-value-select data-ms-enhanced="true" disabled class="h-10 w-full rounded-base border border-surface-line bg-surface-body px-3 text-[14px] focus:border-brand-600">
+        <option value="">Select a value</option>
+      </select>
+    </div>
+    <button type="button" data-remove-variation class="grid h-9 w-9 shrink-0 place-items-center rounded-base border border-danger-100 bg-danger-50 text-danger-500 hover:bg-danger-100" aria-label="Remove variation">
+      <i data-lucide="x" class="h-4 w-4"></i>
+    </button>
+  </div>
+</template>
+
+<script>
+  (() => {
+    const list = document.getElementById('variations-list');
+    if (!list) return;
+    const attributes = @Html.Raw(attributeJson);
+    const escapeHtml = value => String(value).replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
+    const sync = row => {
+      const attributeSelect = row.querySelector('[data-attribute-select]');
+      const valueSelect = row.querySelector('[data-value-select]');
+      const attribute = attributes.find(item => String(item.id) === attributeSelect.value);
+      const values = attribute?.values ?? [];
+      const selectedValue = valueSelect.dataset.selectedValue;
+      valueSelect.innerHTML = '<option value="">Select a value</option>' + values.map(value =>
+        `<option value="${value.id}" ${String(value.id) === selectedValue ? 'selected' : ''}>${escapeHtml(value.name)}</option>`
+      ).join('');
+      valueSelect.disabled = values.length === 0;
+    };
+    const wireRow = row => {
+      sync(row);
+      row.querySelector('[data-attribute-select]').addEventListener('change', () => {
+        row.querySelector('[data-value-select]').dataset.selectedValue = '';
+        sync(row);
+      });
+    };
+    list.querySelectorAll('.variation-row').forEach(wireRow);
+    const reindex = () => list.querySelectorAll('.variation-row').forEach((row, index) => { row.querySelector('[data-attribute-select]').name = `AttributeSelections[${index}].ProductAttributeId`; row.querySelector('[data-value-select]').name = `AttributeSelections[${index}].ProductAttributeValueId`; });
+    document.getElementById('add-dynamic-variation-btn')?.addEventListener('click', () => { const template = document.getElementById('variation-row-template'); const row = template.content.firstElementChild.cloneNode(true); list.appendChild(row); wireRow(row); reindex(); window.__renderLucideIcons?.(); });
+    list.addEventListener('click', event => { const button = event.target.closest('[data-remove-variation]'); if (!button || list.querySelectorAll('.variation-row').length === 1) return; button.closest('.variation-row').remove(); reindex(); });
+
+    const variantsList = document.getElementById('variants-list');
+    const variantsPanel = document.getElementById('variants-panel');
+    const slug = value => String(value).trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const renderVariants = combinations => {
+      const baseSku = document.querySelector('[name="Sku"]')?.value?.trim() || 'PRODUCT';
+      const basePrice = document.querySelector('[name="Price"]')?.value || '0';
+      variantsList.innerHTML = combinations.map((combination, index) => {
+        const suffix = combination.map(item => slug(item.valueName)).join('-');
+        const sku = `${slug(baseSku)}-${suffix}`;
+        const label = combination.map(item => `${item.attributeName}: ${item.valueName}`).join(' / ');
+        const hiddenValues = combination.map(item => `<input type="hidden" name="Variants[${index}].AttributeValueIds" value="${item.valueId}">`).join('');
+        return `<tr data-variant-row><td class="px-3 py-2.5 font-medium text-ink-800">${escapeHtml(label)}${hiddenValues}</td><td class="px-3 py-2"><input name="Variants[${index}].Sku" value="${escapeHtml(sku)}" class="h-9 w-full rounded-base border border-surface-line bg-surface-body px-2.5"></td><td class="px-3 py-2"><input type="number" step="0.01" min="0.01" name="Variants[${index}].Price" value="${escapeHtml(basePrice)}" class="h-9 w-24 rounded-base border border-surface-line bg-surface-body px-2.5"></td><td class="px-3 py-2"><input type="number" min="0" name="Variants[${index}].Stock" value="0" class="h-9 w-20 rounded-base border border-surface-line bg-surface-body px-2.5"></td><td class="px-3 py-2"><input type="checkbox" name="Variants[${index}].IsActive" value="true" checked></td><td class="px-3 py-2"><input type="checkbox" name="Variants[${index}].IsDefault" value="true" data-default-variant ${index === 0 ? 'checked' : ''}></td></tr>`;
+      }).join('');
+      variantsPanel.classList.toggle('hidden', combinations.length === 0);
+    };
+    document.getElementById('generate-variants-btn')?.addEventListener('click', () => {
+      const grouped = {};
+      list.querySelectorAll('.variation-row').forEach(row => {
+        const attribute = row.querySelector('[data-attribute-select]');
+        const value = row.querySelector('[data-value-select]');
+        if (!attribute.value || !value.value) return;
+        const attributeName = attribute.options[attribute.selectedIndex].textContent;
+        const valueName = value.options[value.selectedIndex].textContent;
+        (grouped[attribute.value] ??= []).push({ attributeName, valueName, valueId: Number(value.value) });
+      });
+      const groups = Object.values(grouped).map(values => [...new Map(values.map(item => [item.valueId, item])).values()]);
+      const combinations = groups.reduce((result, group) => result.flatMap(existing => group.map(item => [...existing, item])), [[]]);
+      renderVariants(groups.length ? combinations : []);
+    });
+    variantsList?.addEventListener('change', event => { if (!event.target.matches('[data-default-variant]') || !event.target.checked) return; variantsList.querySelectorAll('[data-default-variant]').forEach(input => { if (input !== event.target) input.checked = false; }); });
+  })();
+</script>
+
+
+

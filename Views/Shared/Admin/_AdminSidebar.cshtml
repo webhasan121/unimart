@@ -1,0 +1,649 @@
+@using Microsoft.AspNetCore.Identity
+@using Unimart.Models
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var adminUser = User.Identity?.IsAuthenticated == true ? await UserManager.GetUserAsync(User) : null;
+    var adminDisplayName = string.IsNullOrWhiteSpace(adminUser?.FullName)
+        ? User.Identity?.Name ?? "Admin User"
+        : adminUser.FullName;
+    var adminEmail = adminUser?.Email ?? User.Identity?.Name ?? "admin@unimart.local";
+}
+<aside
+  id="admin-sidebar"
+  data-sidebar
+  class="dashboard-scrollbar fixed inset-y-0 left-0 z-40 flex w-sidebar -translate-x-full flex-col border-r border-surface-line bg-surface-card text-ink-700 lg:translate-x-0"
+  aria-label="Primary navigation"
+>
+  <!-- Header: workspace switcher + collapse toggle -->
+  <div class="sidebar-header relative flex items-center gap-2 p-3">
+    <a
+      href="/admin/dashboard"
+      class="ws-switch flex flex-1 items-center gap-2 rounded-base px-2 py-1.5"
+      aria-label="Unimart dashboard"
+    >
+      <img
+        src="/admin/assets/images/logo/logo.webp"
+        alt="Unimart"
+        width="142"
+        height="32"
+        decoding="async"
+        class="logo-full h-8 w-auto dark:hidden max-w-[300px]"
+      />
+      <img
+        src="/admin/assets/images/logo/logo-blackbg.webp"
+        alt="Unimart"
+        width="142"
+        height="32"
+        loading="lazy"
+        decoding="async"
+        class="logo-full hidden h-8 w-auto dark:block"
+      />
+      <img
+        src="/admin/assets/images/favicon.png"
+        alt="Unimart"
+        width="36"
+        height="36"
+        loading="lazy"
+        decoding="async"
+        class="logo-mark hidden h-9 w-9 shrink-0 rounded-lg object-contain"
+      />
+    </a>
+
+    <button
+      type="button"
+      data-sidebar-collapse
+      class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-base text-ink-400 transition-colors hover:bg-surface-muted hover:text-ink-700 lg:inline-flex"
+      aria-label="Collapse sidebar"
+    >
+      <i data-lucide="panel-left" class="h-[18px] w-[18px]"></i>
+    </button>
+
+    <button
+      type="button"
+      data-sidebar-toggle
+      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-base text-ink-400 hover:bg-surface-muted lg:hidden"
+      aria-label="Close sidebar"
+    >
+      <i data-lucide="x" class="h-5 w-5"></i>
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="nav-search px-3">
+    <div class="relative">
+      <i
+        data-lucide="search"
+        class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+      ></i>
+      <input
+        type="search"
+        placeholder="Search"
+        class="h-10 w-full rounded-base border border-surface-line bg-surface-muted/50 pl-9 pr-12 text-[14px] text-ink-700 placeholder:text-ink-400 focus:border-brand-600"
+      />
+      <kbd
+        class="absolute right-3 top-1/2 -translate-y-1/2 rounded border border-surface-line bg-surface-card px-1.5 py-0.5 text-[11px] font-medium text-ink-400"
+        >⌘1</kbd
+      >
+    </div>
+  </div>
+
+  <!-- Scrollable nav -->
+  <nav class="dashboard-scrollbar mt-3 flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
+    <!-- Dashboard -->
+    <a
+      data-nav="dashboard"
+      href="/admin/dashboard"
+      title="Dashboard"
+      class="sidebar-link flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+    >
+      <i data-lucide="layout-dashboard" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+      <span class="nav-text flex-1">Dashboard</span>
+    </a>
+
+    <!-- Product -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Product"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="store" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Product</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="products"
+              href="/admin/products"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Products</a
+            >
+            <a
+              data-nav="add-product"
+              href="/admin/products/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Add New Product</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Category"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="list-tree" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Category</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="categories"
+              href="/admin/categories"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Category List</a
+            >
+            <a
+              data-nav="add-category"
+              href="/admin/categories/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Add New Category</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Brand"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="star" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Brand</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="brands"
+              href="/admin/brands"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Brand List</a
+            >
+            <a
+              data-nav="add-brand"
+              href="/admin/brands/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Add New Brand</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attributes -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Attributes"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="sliders-horizontal" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Attributes</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="attributes"
+              href="/admin/attributes"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Attributes</a
+            >
+            <a
+              data-nav="add-attribute"
+              href="/admin/attributes/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Add Attributes</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Users"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="users" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Users</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="users"
+              href="/admin/users"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >All Users</a
+            >
+            <a
+              data-nav="add-user"
+              href="/admin/users/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Add New User</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roles -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Roles"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="shield-check" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Roles</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="roles"
+              href="/admin/roles"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >All Roles</a
+            >
+            <a
+              data-nav="create-role"
+              href="/admin/roles/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Create Role</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Media -->
+    <a
+      data-nav="media"
+      href="/admin/media"
+      title="Media"
+      class="sidebar-link flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+    >
+      <i data-lucide="image" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+      <span class="nav-text flex-1">Media</span>
+    </a>
+
+    <!-- Orders -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Orders"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="shopping-bag" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Orders</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="orders"
+              href="/admin/orders"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Order List</a
+            >
+            <a
+              data-nav="order-detail"
+              href="/admin/orders/details"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Order Details</a
+            >
+            <a
+              data-nav="add-order"
+              href="/admin/orders/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Add Order</a
+            >
+            <a
+              data-nav="edit-order"
+              href="/admin/orders/edit"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Edit Order</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Localization -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Localization"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="globe" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Localization</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="translation"
+              href="/admin/translation"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Translation</a
+            >
+            <a
+              data-nav="currency-rates"
+              href="/admin/currency/rates"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Currency Rates</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coupons -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Coupons"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="badge-percent" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Coupons</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="coupons"
+              href="/admin/coupons"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Coupon List</a
+            >
+            <a
+              data-nav="add-coupon"
+              href="/admin/coupons/create"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Create Coupon</a
+            >
+            <a
+              data-nav="edit-coupon"
+              href="/admin/coupons/edit"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Edit Coupon</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tax -->
+    <a
+      data-nav="tax"
+      href="/admin/tax"
+      title="Tax"
+      class="sidebar-link flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+    >
+      <i data-lucide="receipt" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+      <span class="nav-text flex-1">Tax</span>
+    </a>
+
+    <!-- Product Review -->
+    <a
+      data-nav="product-reviews"
+      href="/admin/reviews/products"
+      title="Product Reviews"
+      class="sidebar-link flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+    >
+      <i data-lucide="star" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+      <span class="nav-text flex-1">Product Reviews</span>
+    </a>
+
+    <!-- Support Ticket -->
+    <a
+      data-nav="support-tickets"
+      href="/admin/support/tickets"
+      title="Support Tickets"
+      class="sidebar-link flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+    >
+      <i data-lucide="life-buoy" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+      <span class="nav-text flex-1">Support Tickets</span>
+    </a>
+
+    <!-- Settings -->
+    <div data-nav-group data-open="false">
+      <button
+        type="button"
+        data-nav-trigger
+        title="Settings"
+        class="sidebar-link flex w-full items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+        aria-expanded="false"
+      >
+        <i data-lucide="settings" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+        <span class="nav-text flex-1 text-left">Settings</span>
+        <i
+          data-lucide="chevron-right"
+          data-nav-chevron
+          class="nav-text h-4 w-4 shrink-0 text-ink-400 transition-transform duration-300"
+        ></i>
+      </button>
+      <div data-nav-submenu class="nav-text grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+        <div class="overflow-hidden">
+          <div class="mt-0.5 space-y-0.5 pl-9 text-[13px]">
+            <a
+              data-nav="settings"
+              href="/admin/settings"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Store Profile</a
+            >
+            <a
+              data-nav="shipping-settings"
+              href="/admin/shipping/settings"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Shipping</a
+            >
+            <a
+              data-nav="payment-settings"
+              href="/admin/payments/settings"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Payments</a
+            >
+            <a
+              data-nav="permission-settings"
+              href="/admin/permissions/settings"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Permissions</a
+            >
+            <a
+              data-nav="notifications"
+              href="/admin/notifications"
+              class="block rounded-base px-2 py-2 text-ink-500 transition-colors hover:bg-surface-muted hover:text-ink-900"
+              >Notifications</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports -->
+    <a
+      data-nav="reports"
+      href="/admin/reports"
+      title="Reports"
+      class="sidebar-link flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+    >
+      <i data-lucide="bar-chart-3" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+      <span class="nav-text flex-1">Reports</span>
+    </a>
+
+    <!-- List Page -->
+    <a
+      data-nav="list-page"
+      href="/admin/list-page"
+      title="List Page"
+      class="sidebar-link flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+    >
+      <i data-lucide="list" class="h-[18px] w-[18px] shrink-0 text-ink-500"></i>
+      <span class="nav-text flex-1">List Page</span>
+    </a>
+  </nav>
+
+  <!-- User profile -->
+  <div class="relative border-t border-surface-line p-3">
+    <button
+      type="button"
+      data-menu-toggle="user"
+      aria-controls="sidebar-user-menu"
+      aria-expanded="false"
+      aria-haspopup="menu"
+      class="user-switch flex w-full items-center gap-3 rounded-base px-2 py-2 text-left transition-colors hover:bg-surface-muted"
+    >
+      <img
+        src="/admin/assets/avatars/admin-avatar.svg"
+        alt="@adminDisplayName"
+        class="h-9 w-9 shrink-0 rounded-full object-cover"
+      />
+      <span class="user-text min-w-0 flex-1">
+        <span class="block truncate text-[14px] font-semibold text-ink-900">@adminDisplayName</span>
+        <span class="block truncate text-[12px] text-ink-400"><a href="mailto:@adminEmail">@adminEmail</a></span>
+      </span>
+      <i data-lucide="chevrons-up-down" class="user-text h-4 w-4 shrink-0 text-ink-400"></i>
+    </button>
+
+    <!-- User dropdown -->
+    <div
+      id="sidebar-user-menu"
+      data-menu="user"
+      class="absolute bottom-full left-3 right-3 z-50 mb-2 hidden rounded-card border border-surface-line bg-surface-card p-1.5 shadow-lift"
+      role="menu"
+    >
+      <div class="flex items-center gap-3 border-b border-surface-line px-2 pb-3 pt-2">
+        <img src="/admin/assets/avatars/admin-avatar.svg" alt="@adminDisplayName" class="h-9 w-9 rounded-full object-cover" />
+        <span class="min-w-0 flex-1"
+          ><span class="block truncate text-[14px] font-semibold text-ink-900">@adminDisplayName</span
+          ><span class="block truncate text-[12px] text-ink-400"><a href="mailto:@adminEmail">@adminEmail</a></span></span
+        >
+      </div>
+      <div class="space-y-0.5 py-1.5">
+        <a
+          data-nav="integrations"
+          href="/admin/integrations"
+          role="menuitem"
+          class="flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+          ><i data-lucide="folder" class="h-[18px] w-[18px] text-ink-500"></i> Integrations</a
+        >
+        <a
+          data-nav="history"
+          href="/admin/history"
+          role="menuitem"
+          class="flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+          ><i data-lucide="history" class="h-[18px] w-[18px] text-ink-500"></i> History</a
+        >
+      </div>
+      <div class="border-t border-surface-line py-1.5">
+        <a
+          data-nav="update-app"
+          href="/admin/update-app"
+          role="menuitem"
+          class="flex items-center gap-3 rounded-base bg-success-50 px-2 py-2 text-[14px] font-semibold text-success-600 transition-colors hover:bg-success-100"
+        >
+          <span class="h-2 w-2 rounded-full bg-success-500"></span> Update App
+        </a>
+        <a
+          href="/admin/logout"
+          role="menuitem"
+          class="mt-0.5 flex items-center gap-3 rounded-base px-2 py-2 text-[14px] text-ink-700 transition-colors hover:bg-surface-muted"
+          ><i data-lucide="log-out" class="h-[18px] w-[18px] text-ink-500"></i> Logout</a
+        >
+      </div>
+      <p class="px-2 pb-1 pt-2 text-[12px] text-ink-400">v1.5.69 • Terms &amp; Conditions</p>
+    </div>
+  </div>
+</aside>
+
+

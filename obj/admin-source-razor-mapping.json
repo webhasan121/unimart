@@ -1,0 +1,371 @@
+﻿[
+    {
+        "Source":  "index.html",
+        "Razor":  "Views/Admin/Dashboard/Index.cshtml",
+        "Route":  "/admin/dashboard",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Dashboard",
+        "Page":  "dashboard"
+    },
+    {
+        "Source":  "index-2.html",
+        "Razor":  "Views/Admin/Dashboard/Index2.cshtml",
+        "Route":  "/admin/dashboard/index-2",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Dashboard",
+        "Page":  "dashboard"
+    },
+    {
+        "Source":  "products.html",
+        "Razor":  "Views/Admin/Products/Index.cshtml",
+        "Route":  "/admin/products",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Products",
+        "Page":  "products"
+    },
+    {
+        "Source":  "add-product.html",
+        "Razor":  "Views/Admin/Products/Create.cshtml",
+        "Route":  "/admin/products/create",
+        "Script":  "/admin/assets/addProduct.bundle.js",
+        "Shell":  true,
+        "Title":  "Add Product",
+        "Page":  "add-product"
+    },
+    {
+        "Source":  "edit-product.html",
+        "Razor":  "Views/Admin/Products/Edit.cshtml",
+        "Route":  "/admin/products/edit",
+        "Script":  "/admin/assets/editProduct.bundle.js",
+        "Shell":  true,
+        "Title":  "Edit Product",
+        "Page":  "edit-product"
+    },
+    {
+        "Source":  "categories.html",
+        "Razor":  "Views/Admin/Categories/Index.cshtml",
+        "Route":  "/admin/categories",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Categories",
+        "Page":  "categories"
+    },
+    {
+        "Source":  "add-category.html",
+        "Razor":  "Views/Admin/Categories/Create.cshtml",
+        "Route":  "/admin/categories/create",
+        "Script":  "/admin/assets/addCategory.bundle.js",
+        "Shell":  true,
+        "Title":  "Add Category",
+        "Page":  "add-category"
+    },
+    {
+        "Source":  "edit-category.html",
+        "Razor":  "Views/Admin/Categories/Edit.cshtml",
+        "Route":  "/admin/categories/edit",
+        "Script":  "/admin/assets/editCategory.bundle.js",
+        "Shell":  true,
+        "Title":  "Edit Category",
+        "Page":  "edit-category"
+    },
+    {
+        "Source":  "brands.html",
+        "Razor":  "Views/Admin/Brands/Index.cshtml",
+        "Route":  "/admin/brands",
+        "Script":  "/admin/assets/brands.bundle.js",
+        "Shell":  true,
+        "Title":  "Brands",
+        "Page":  "brands"
+    },
+    {
+        "Source":  "add-brand.html",
+        "Razor":  "Views/Admin/Brands/Create.cshtml",
+        "Route":  "/admin/brands/create",
+        "Script":  "/admin/assets/addBrand.bundle.js",
+        "Shell":  true,
+        "Title":  "Add Brand",
+        "Page":  "add-brand"
+    },
+    {
+        "Source":  "edit-brand.html",
+        "Razor":  "Views/Admin/Brands/Edit.cshtml",
+        "Route":  "/admin/brands/edit",
+        "Script":  "/admin/assets/editBrand.bundle.js",
+        "Shell":  true,
+        "Title":  "Edit Brand",
+        "Page":  "edit-brand"
+    },
+    {
+        "Source":  "attributes.html",
+        "Razor":  "Views/Admin/Attributes/Index.cshtml",
+        "Route":  "/admin/attributes",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Attributes",
+        "Page":  "attributes"
+    },
+    {
+        "Source":  "add-attribute.html",
+        "Razor":  "Views/Admin/Attributes/Create.cshtml",
+        "Route":  "/admin/attributes/create",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Add Attribute",
+        "Page":  "add-attribute"
+    },
+    {
+        "Source":  "customers.html",
+        "Razor":  "Views/Admin/Customers/Index.cshtml",
+        "Route":  "/admin/customers",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Customers",
+        "Page":  "customers"
+    },
+    {
+        "Source":  "add-user.html",
+        "Razor":  "Views/Admin/Users/Create.cshtml",
+        "Route":  "/admin/users/create",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Add User",
+        "Page":  "add-user"
+    },
+    {
+        "Source":  "roles.html",
+        "Razor":  "Views/Admin/Roles/Index.cshtml",
+        "Route":  "/admin/roles",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Roles",
+        "Page":  "roles"
+    },
+    {
+        "Source":  "create-role.html",
+        "Razor":  "Views/Admin/Roles/Create.cshtml",
+        "Route":  "/admin/roles/create",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Create Role",
+        "Page":  "create-role"
+    },
+    {
+        "Source":  "media.html",
+        "Razor":  "Views/Admin/Media/Index.cshtml",
+        "Route":  "/admin/media",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Media",
+        "Page":  "media"
+    },
+    {
+        "Source":  "orders.html",
+        "Razor":  "Views/Admin/Orders/Index.cshtml",
+        "Route":  "/admin/orders",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Orders",
+        "Page":  "orders"
+    },
+    {
+        "Source":  "add-order.html",
+        "Razor":  "Views/Admin/Orders/Create.cshtml",
+        "Route":  "/admin/orders/create",
+        "Script":  "/admin/assets/addOrder.bundle.js",
+        "Shell":  true,
+        "Title":  "Add Order",
+        "Page":  "add-order"
+    },
+    {
+        "Source":  "edit-order.html",
+        "Razor":  "Views/Admin/Orders/Edit.cshtml",
+        "Route":  "/admin/orders/edit",
+        "Script":  "/admin/assets/editOrder.bundle.js",
+        "Shell":  true,
+        "Title":  "Edit Order",
+        "Page":  "edit-order"
+    },
+    {
+        "Source":  "order-detail.html",
+        "Razor":  "Views/Admin/Orders/Details.cshtml",
+        "Route":  "/admin/orders/details",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Order Details",
+        "Page":  "order-detail"
+    },
+    {
+        "Source":  "coupons.html",
+        "Razor":  "Views/Admin/Coupons/Index.cshtml",
+        "Route":  "/admin/coupons",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Coupons",
+        "Page":  "coupons"
+    },
+    {
+        "Source":  "add-coupon.html",
+        "Razor":  "Views/Admin/Coupons/Create.cshtml",
+        "Route":  "/admin/coupons/create",
+        "Script":  "/admin/assets/addCoupon.bundle.js",
+        "Shell":  true,
+        "Title":  "Add Coupon",
+        "Page":  "add-coupon"
+    },
+    {
+        "Source":  "edit-coupon.html",
+        "Razor":  "Views/Admin/Coupons/Edit.cshtml",
+        "Route":  "/admin/coupons/edit",
+        "Script":  "/admin/assets/editCoupon.bundle.js",
+        "Shell":  true,
+        "Title":  "Edit Coupon",
+        "Page":  "edit-coupon"
+    },
+    {
+        "Source":  "tax.html",
+        "Razor":  "Views/Admin/Tax/Index.cshtml",
+        "Route":  "/admin/tax",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Tax",
+        "Page":  "tax"
+    },
+    {
+        "Source":  "product-reviews.html",
+        "Razor":  "Views/Admin/Reviews/ProductReviews.cshtml",
+        "Route":  "/admin/reviews/products",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Product Reviews",
+        "Page":  "product-reviews"
+    },
+    {
+        "Source":  "support-tickets.html",
+        "Razor":  "Views/Admin/Support/Tickets.cshtml",
+        "Route":  "/admin/support/tickets",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Support Tickets",
+        "Page":  "support-tickets"
+    },
+    {
+        "Source":  "reports.html",
+        "Razor":  "Views/Admin/Reports/Index.cshtml",
+        "Route":  "/admin/reports",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Reports",
+        "Page":  "reports"
+    },
+    {
+        "Source":  "notifications.html",
+        "Razor":  "Views/Admin/Notifications/Index.cshtml",
+        "Route":  "/admin/notifications",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Notifications",
+        "Page":  "notifications"
+    },
+    {
+        "Source":  "settings.html",
+        "Razor":  "Views/Admin/Settings/Index.cshtml",
+        "Route":  "/admin/settings",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Settings",
+        "Page":  "settings"
+    },
+    {
+        "Source":  "shipping-settings.html",
+        "Razor":  "Views/Admin/Shipping/Settings.cshtml",
+        "Route":  "/admin/shipping/settings",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Shipping Settings",
+        "Page":  "shipping-settings"
+    },
+    {
+        "Source":  "payment-settings.html",
+        "Razor":  "Views/Admin/Payments/Settings.cshtml",
+        "Route":  "/admin/payments/settings",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Payment Settings",
+        "Page":  "payment-settings"
+    },
+    {
+        "Source":  "permission-settings.html",
+        "Razor":  "Views/Admin/Permissions/Settings.cshtml",
+        "Route":  "/admin/permissions/settings",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Permission Settings",
+        "Page":  "permission-settings"
+    },
+    {
+        "Source":  "translation.html",
+        "Razor":  "Views/Admin/Translation/Index.cshtml",
+        "Route":  "/admin/translation",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Translation",
+        "Page":  "translation"
+    },
+    {
+        "Source":  "currency-rates.html",
+        "Razor":  "Views/Admin/Currency/Rates.cshtml",
+        "Route":  "/admin/currency/rates",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Currency Rates",
+        "Page":  "currency-rates"
+    },
+    {
+        "Source":  "integrations.html",
+        "Razor":  "Views/Admin/Integrations/Index.cshtml",
+        "Route":  "/admin/integrations",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Integrations",
+        "Page":  "integrations"
+    },
+    {
+        "Source":  "history.html",
+        "Razor":  "Views/Admin/History/Index.cshtml",
+        "Route":  "/admin/history",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "History",
+        "Page":  "history"
+    },
+    {
+        "Source":  "update-app.html",
+        "Razor":  "Views/Admin/UpdateApp/Index.cshtml",
+        "Route":  "/admin/update-app",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "Update App",
+        "Page":  "update-app"
+    },
+    {
+        "Source":  "list-page.html",
+        "Razor":  "Views/Admin/ListPage/Index.cshtml",
+        "Route":  "/admin/list-page",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  true,
+        "Title":  "List Page",
+        "Page":  "list-page"
+    },
+    {
+        "Source":  "signin.html",
+        "Razor":  "Views/Admin/Auth/SignIn.cshtml",
+        "Route":  "/admin/signin",
+        "Script":  "/admin/assets/main.bundle.js",
+        "Shell":  false,
+        "Title":  "Sign In",
+        "Page":  "signin"
+    }
+]

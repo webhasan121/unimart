@@ -1,0 +1,27 @@
+@model Unimart.ViewModels.Admin.Forms.AdminSelectInputViewModel
+@{
+    var selectClass = string.IsNullOrWhiteSpace(Model.SelectClass)
+        ? "mt-1.5 h-10 w-full rounded-base border border-surface-line bg-surface-card px-3 text-[14px] text-ink-700 focus:border-brand-600"
+        : Model.SelectClass;
+}
+
+<label class="@Model.ContainerClass">
+  <span class="text-[13px] font-semibold text-ink-700">
+    @Model.Label
+    @if (Model.Required)
+    {
+      <span class="text-danger-500">*</span>
+    }
+  </span>
+  <select name="@Model.Name" required="@Model.Required" class="@selectClass">
+    @foreach (var option in Model.Options)
+    {
+      <option value="@option.Value" selected="@(option.Value == Model.Value ? "selected" : null)">@option.Label</option>
+    }
+  </select>
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", Model.Name)
+  @if (!string.IsNullOrWhiteSpace(Model.HelpText))
+  {
+    <p class="mt-1 text-[12px] text-ink-400">@Model.HelpText</p>
+  }
+</label>

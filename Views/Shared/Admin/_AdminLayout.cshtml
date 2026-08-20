@@ -1,0 +1,273 @@
+﻿@{
+    Layout = null;
+    var adminPage = ViewData["AdminPage"] as string ?? "dashboard";
+    var adminTitle = ViewData["Title"] as string ?? "Dashboard";
+    var adminScript = ViewData["AdminScript"] as string ?? "/admin/assets/main.bundle.js";
+    var useAdminShell = ViewData["AdminUseShell"] as bool? ?? true;
+    var adminBodyClass = ViewData["AdminBodyClass"] as string ?? "min-h-screen bg-surface-body";
+}
+<!doctype html>
+<html lang="en">
+  
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Unimart-inspired Tailwind admin dashboard HTML template." />
+    <meta name="theme-color" content="#215ada" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="/admin/assets/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/admin/assets/images/favicon.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="/admin/assets/images/banner/main-banner-01-1280.webp"
+      imagesrcset="/admin/assets/images/banner/main-banner-01-640.webp 640w, /admin/assets/images/banner/main-banner-01-1280.webp 1280w, /admin/assets/images/banner/main-banner-01.webp 1856w" imagesizes="(min-width: 1024px) calc(100vw - 326px), calc(100vw - 32px)"
+      fetchpriority="high"
+    />
+    <title>@adminTitle | Unimart Admin</title>
+    <script>
+      try {
+        var d = document.documentElement;
+        if (localStorage.getItem('unimart-theme') === 'dark') d.classList.add('dark');
+        if (localStorage.getItem('unimart-sidebar-collapsed') === '1') d.classList.add('sidebar-collapsed');
+      } catch (e) {}
+    </script>
+    <!-- Inline preloader styles prevent an unstyled first paint. -->
+    <style>
+.rbt-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+      html.dark .rbt-preloader {
+        background: #181d29;
+      }
+      .rbt-preloader.is-loaded {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .rbt-preloader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .rbt-preloader-cart {
+        display: block;
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 1.25em auto;
+      }
+      .preloader-text {
+        position: relative;
+        height: 1.4em;
+        width: 280px;
+      }
+      .preloader-msg {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-family: 'Cabin', sans-serif;
+        font-size: 14px;
+        color: #555555;
+        animation: ldr-msg 0.3s 13.7s linear forwards;
+      }
+      html.dark .preloader-msg {
+        color: #94a3b8;
+      }
+      .preloader-msg--last {
+        visibility: hidden;
+        animation-direction: reverse;
+        animation-delay: 14s;
+      }
+      .rbt-preloader-cart-lines,
+      .rbt-preloader-cart-top,
+      .rbt-preloader-cart-wheel1,
+      .rbt-preloader-cart-wheel2,
+      .rbt-preloader-cart-wheel-stroke {
+        animation: ldr-cartLines 2s ease-in-out infinite;
+      }
+      .rbt-preloader-cart-lines {
+        stroke: #215ada;
+      }
+      .rbt-preloader-cart-top {
+        animation-name: ldr-cartTop;
+      }
+      .rbt-preloader-cart-wheel1 {
+        animation-name: ldr-cartWheel1;
+        transform: rotate(-0.25turn);
+        transform-origin: 43px 111px;
+      }
+      .rbt-preloader-cart-wheel2 {
+        animation-name: ldr-cartWheel2;
+        transform: rotate(0.25turn);
+        transform-origin: 102px 111px;
+      }
+      .rbt-preloader-cart-wheel-stroke {
+        animation-name: ldr-cartWheelStroke;
+      }
+      .rbt-preloader-cart-track {
+        stroke: rgba(136, 136, 136, 0.2);
+      }
+      @@keyframes ldr-msg {
+        from {
+          opacity: 1;
+          visibility: visible;
+        }
+        99.9% {
+          opacity: 0;
+          visibility: visible;
+        }
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      @@keyframes ldr-cartLines {
+        from,
+        to {
+          opacity: 0;
+        }
+        8%,
+        92% {
+          opacity: 1;
+        }
+      }
+      @@keyframes ldr-cartTop {
+        from {
+          stroke-dashoffset: -338;
+        }
+        50% {
+          stroke-dashoffset: 0;
+        }
+        to {
+          stroke-dashoffset: 338;
+        }
+      }
+      @@keyframes ldr-cartWheel1 {
+        from {
+          transform: rotate(-0.25turn);
+        }
+        to {
+          transform: rotate(2.75turn);
+        }
+      }
+      @@keyframes ldr-cartWheel2 {
+        from {
+          transform: rotate(0.25turn);
+        }
+        to {
+          transform: rotate(3.25turn);
+        }
+      }
+      @@keyframes ldr-cartWheelStroke {
+        from,
+        to {
+          stroke-dashoffset: 81.68;
+        }
+        50% {
+          stroke-dashoffset: 40.84;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/admin/assets/admin-template.css" />
+    <script defer src="@adminScript"></script>
+  </head>
+  <body data-page="@(useAdminShell ? adminPage : null)" data-sidebar-open="@(useAdminShell ? "false" : null)" class="@(useAdminShell ? null : adminBodyClass)">
+    @if (useAdminShell)
+    {
+    <!-- Preloader -->
+<div class="rbt-preloader" data-preloader>
+  <div class="rbt-preloader-inner">
+    <svg
+      class="rbt-preloader-cart"
+      role="img"
+      aria-label="Shopping cart line animation"
+      viewBox="0 0 128 128"
+      width="128px"
+      height="128px"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+        <g class="rbt-preloader-cart-track" stroke="hsla(0,10%,10%,0.1)">
+          <polyline points="4,4 21,4 26,22 124,22 112,64 35,64 39,80 106,80" />
+          <circle cx="43" cy="111" r="13" />
+          <circle cx="102" cy="111" r="13" />
+        </g>
+        <g class="rbt-preloader-cart-lines" stroke="currentColor">
+          <polyline
+            class="rbt-preloader-cart-top"
+            points="4,4 21,4 26,22 124,22 112,64 35,64 39,80 106,80"
+            stroke-dasharray="338 338"
+            stroke-dashoffset="-338"
+          />
+          <g class="rbt-preloader-cart-wheel1" transform="rotate(-90,43,111)">
+            <circle
+              class="rbt-preloader-cart-wheel-stroke"
+              cx="43"
+              cy="111"
+              r="13"
+              stroke-dasharray="81.68 81.68"
+              stroke-dashoffset="81.68"
+            />
+          </g>
+          <g class="rbt-preloader-cart-wheel2" transform="rotate(90,102,111)">
+            <circle
+              class="rbt-preloader-cart-wheel-stroke"
+              cx="102"
+              cy="111"
+              r="13"
+              stroke-dasharray="81.68 81.68"
+              stroke-dashoffset="81.68"
+            />
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="preloader-text">
+      <p class="preloader-msg">Gearing up something amazing for you...</p>
+      <p class="preloader-msg preloader-msg--last">Still waiting? Magic takes a moment.</p>
+    </div>
+  </div>
+</div>
+ @await Html.PartialAsync("~/Views/Shared/Admin/_AdminSidebar.cshtml")
+
+<button
+  data-sidebar-overlay
+  type="button"
+  class="fixed inset-0 z-30 hidden bg-ink-900/40 lg:hidden"
+  aria-label="Close sidebar overlay"
+></button>
+
+
+
+    <div class="min-h-screen lg:pl-sidebar">
+      @await Html.PartialAsync("~/Views/Shared/Admin/_AdminHeader.cshtml")
+
+      @RenderBody()
+
+@await Html.PartialAsync("~/Views/Shared/Admin/_AdminFooter.cshtml")
+
+    </div>
+    }
+    else
+    {
+      @RenderBody()
+    }
+
+</body>
+
+</html>
+
+
+
+

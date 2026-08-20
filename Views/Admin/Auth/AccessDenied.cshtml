@@ -1,0 +1,21 @@
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Access Denied";
+    ViewData["AdminPage"] = "access-denied";
+}
+
+<main class="min-h-[calc(100vh-140px)] px-4 py-6 lg:px-6">
+  <section class="mx-auto max-w-xl rounded-card border border-surface-line bg-surface-card p-6 text-center shadow-card">
+    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-danger-50 text-danger-500">
+      <i data-lucide="shield-alert" class="h-6 w-6"></i>
+    </div>
+    <h1 class="text-[24px] font-semibold text-ink-900">Access denied</h1>
+    <p class="mt-2 text-[14px] text-ink-500">Your account does not have permission to open this admin page.</p>
+    <a
+      href="/admin/dashboard"
+      class="mt-6 inline-flex h-11 items-center justify-center rounded-base bg-brand-600 px-5 text-[14px] font-semibold text-white hover:bg-brand-700"
+    >
+      Back to dashboard
+    </a>
+  </section>
+</main>

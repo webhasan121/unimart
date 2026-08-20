@@ -1,0 +1,100 @@
+@model Unimart.ViewModels.Admin.Auth.SignInViewModel
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "Sign In";
+    ViewData["AdminPage"] = "signin";
+    ViewData["AdminUseShell"] = false;
+    ViewData["AdminBodyClass"] = "min-h-screen bg-surface-body";
+}
+
+<main class="grid min-h-screen lg:grid-cols-[minmax(0,0.9fr)_minmax(460px,1fr)]">
+      <section
+        class="hidden bg-gradient-to-b from-admin-sidebar to-admin-sidebar-dark p-10 text-white lg:flex lg:flex-col"
+      >
+        <a href="/admin/dashboard" class="inline-flex items-center" aria-label="Unimart dashboard">
+          <img src="/admin/assets/images/logo/logo-white.webp" alt="Unimart" class="h-10 w-auto" />
+        </a>
+        <div class="mt-auto max-w-lg">
+          <p class="text-[14px] font-semibold uppercase text-white/70">Admin workspace</p>
+          <h1 class="mt-3 text-[38px] font-semibold leading-tight text-white">
+            A calm command center for modern ecommerce teams.
+          </h1>
+          <p class="mt-4 text-[16px] leading-7 text-white/75">
+            Manage catalog, orders, customers, and fulfillment with the same restrained Unimart visual language.
+          </p>
+        </div>
+      </section>
+
+      <section class="flex items-center justify-center px-4 py-10">
+        <form method="post" action="/admin/signin" class="w-full max-w-[440px] rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+          <a href="/admin/dashboard" class="inline-flex items-center lg:hidden" aria-label="Unimart dashboard">
+            <img src="/admin/assets/images/logo/logo.webp" alt="Unimart" class="h-9 w-auto" />
+          </a>
+          <div class="mt-8 lg:mt-0">
+            <p class="mb-1 text-[13px] font-semibold uppercase text-brand-600">Welcome back</p>
+            <h2 class="text-[26px] font-semibold text-ink-900">Sign in to admin</h2>
+            <p class="mt-2 text-[14px] text-ink-500">Use your admin account to manage Unimart.</p>
+          </div>
+
+          @if (!ViewData.ModelState.IsValid)
+          {
+            <div class="mt-5 rounded-base border border-danger-500/30 bg-danger-50 px-4 py-3 text-[13px] font-semibold text-danger-600">
+              @foreach (var error in ViewData.ModelState.Values.SelectMany(value => value.Errors))
+              {
+                <p>@error.ErrorMessage</p>
+              }
+            </div>
+          }
+
+          <div class="mt-6 space-y-4">
+            <label class="block">
+              <span class="text-[14px] font-semibold text-ink-700">Email address</span>
+              <input
+                class="mt-2 h-11 w-full rounded-base border border-surface-line bg-surface-body px-4 text-[14px] focus:border-brand-600"
+                type="email"
+                name="Email"
+                value="@Model.Email"
+                autocomplete="username"
+              />
+            </label>
+            <label class="block">
+              <span class="text-[14px] font-semibold text-ink-700">Password</span>
+              <input
+                class="mt-2 h-11 w-full rounded-base border border-surface-line bg-surface-body px-4 text-[14px] focus:border-brand-600"
+                type="password"
+                name="Password"
+                autocomplete="current-password"
+              />
+            </label>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between gap-3 text-[14px]">
+            <label class="flex items-center gap-2 text-ink-600">
+              <input
+                type="checkbox"
+                name="RememberMe"
+                value="true"
+                @(Model.RememberMe ? "checked" : "")
+                class="h-4 w-4 rounded border-surface-line text-brand-600 focus:ring-brand-600"
+              />
+              <input type="hidden" name="RememberMe" value="false" />
+              Remember me
+            </label>
+            <a href="/admin/signin" class="font-semibold text-brand-600 hover:text-brand-700">Forgot password?</a>
+          </div>
+
+          <button
+            type="submit"
+            class="mt-6 inline-flex h-11 w-full items-center justify-center rounded-base bg-brand-600 text-[14px] font-semibold text-white hover:bg-brand-700"
+            >Sign In</button
+          >
+          <p class="mt-4 text-center text-[13px] text-ink-400">
+            Secured with ASP.NET Core Identity and MySQL.
+          </p>
+        </form>
+      </section>
+    </main>
+
+

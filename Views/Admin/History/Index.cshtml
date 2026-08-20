@@ -1,0 +1,42 @@
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    ViewData["Title"] = "History";
+    ViewData["AdminPage"] = "history";
+}
+
+<main class="min-h-[calc(100vh-140px)] px-4 py-6 lg:px-6">
+        <div class="mb-6">
+          <p class="mb-1 text-[13px] font-semibold uppercase text-brand-600">Workspace</p>
+          <h1 class="text-[24px] font-semibold text-ink-900">History</h1>
+          <p class="mt-1 text-[14px] text-ink-500">
+            Review recent admin activity across catalog, orders, and settings.
+          </p>
+        </div>
+
+        <section class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+          <div class="space-y-5">
+            <div class="flex gap-3">
+              <span class="mt-1 h-2.5 w-2.5 rounded-full bg-success-500"></span>
+              <div>
+                <p class="text-[14px] font-semibold text-ink-900">Product updated</p>
+                <p class="text-[13px] text-ink-500">Organic Grocery Pack was updated by Emay Walter.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="mt-1 h-2.5 w-2.5 rounded-full bg-brand-600"></span>
+              <div>
+                <p class="text-[14px] font-semibold text-ink-900">Coupon created</p>
+                <p class="text-[13px] text-ink-500">SUMMER25 coupon campaign was created.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="mt-1 h-2.5 w-2.5 rounded-full bg-warning-500"></span>
+              <div>
+                <p class="text-[14px] font-semibold text-ink-900">Role permissions changed</p>
+                <p class="text-[13px] text-ink-500">Store Manager permissions were updated.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+

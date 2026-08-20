@@ -1,0 +1,28 @@
+@model Unimart.ViewModels.Admin.Forms.AdminRadioGroupViewModel
+
+<div class="@Model.ContainerClass">
+  <span class="text-[13px] font-semibold text-ink-700">@Model.Label</span>
+  <div class="@Model.OptionGridClass">
+    @foreach (var option in Model.Options)
+    {
+      var selected = option.Value == Model.Value;
+      var dataAttribute = string.IsNullOrWhiteSpace(Model.OptionDataAttributeName)
+        ? string.Empty
+        : $" {Model.OptionDataAttributeName}";
+      <label
+        @Html.Raw(dataAttribute)
+        class="flex cursor-pointer items-center gap-3 rounded-base border px-4 py-3 @(selected ? "border-brand-600 bg-brand-50/60" : "border-surface-line hover:bg-surface-muted")"
+      >
+        <input
+          type="radio"
+          name="@Model.Name"
+          value="@option.Value"
+          checked="@selected"
+          class="h-4 w-4 border-surface-line text-brand-600 focus:ring-brand-600"
+        />
+        <span class="text-[14px] font-semibold text-ink-900">@option.Label</span>
+      </label>
+    }
+  </div>
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FieldErrors.cshtml", Model.Name)
+</div>

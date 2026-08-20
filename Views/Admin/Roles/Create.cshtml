@@ -1,0 +1,83 @@
+@using Unimart.ViewModels.Admin.Forms
+@model Unimart.ViewModels.Admin.Roles.RoleFormViewModel
+@{
+    Layout = "~/Views/Shared/Admin/_AdminLayout.cshtml";
+    var isEdit = Model.IsEdit;
+    var formAction = isEdit ? $"/admin/roles/{Model.Id}/edit" : "/admin/roles/create";
+
+    ViewData["Title"] = isEdit ? "Edit Role" : "Create Role";
+    ViewData["AdminPage"] = isEdit ? "roles" : "create-role";
+}
+
+<main class="min-h-[calc(100vh-140px)] px-4 py-6 lg:px-6">
+  <div class="mb-6">
+    <p class="mb-1 text-[13px] font-semibold uppercase text-brand-600">Access Control</p>
+    <h1 class="text-[24px] font-semibold text-ink-900">@(isEdit ? "Edit Role" : "Create Role")</h1>
+    <p class="mt-1 text-[14px] text-ink-500">@(isEdit ? "Update role details and dashboard permissions." : "Define role details and dashboard permissions.")</p>
+  </div>
+
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FormErrors.cshtml")
+
+  <form id="create-role-form" method="post" action="@formAction" class="space-y-6">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <article class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+      <h2 class="mb-5 text-[17px] font-semibold text-ink-900">Role Details</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextInput.cshtml", new AdminTextInputViewModel
+        {
+            Label = "Role Name",
+            Name = "Name",
+            Value = Model.Name,
+            Required = true,
+            Placeholder = "Store Manager"
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_SelectInput.cshtml", new AdminSelectInputViewModel
+        {
+            Label = "Status",
+            Name = "Status",
+            Value = Model.Status,
+            Options =
+            [
+                new() { Value = "Active", Label = "Active" },
+                new() { Value = "Draft", Label = "Draft" }
+            ]
+        })
+
+        @await Html.PartialAsync("~/Views/Shared/Admin/Components/_TextareaInput.cshtml", new AdminTextareaInputViewModel
+        {
+            Label = "Description",
+            Name = "Description",
+            Value = Model.Description,
+            ContainerClass = "block md:col-span-2"
+        })
+      </div>
+    </article>
+
+    <article class="rounded-card border border-surface-line bg-surface-card p-6 shadow-card">
+      <h2 class="mb-5 text-[17px] font-semibold text-ink-900">Permissions</h2>
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        @foreach (var permission in Model.Permissions)
+        {
+          @await Html.PartialAsync("~/Views/Shared/Admin/Components/_CheckboxInput.cshtml", new AdminCheckboxInputViewModel
+          {
+              Label = permission.Label,
+              Name = "SelectedPermissions",
+              Value = permission.Value,
+              Checked = permission.IsSelected,
+              IncludeFalseValue = false,
+              ContainerClass = "flex items-center gap-3 rounded-base border border-surface-line px-4 py-3 text-[14px] font-semibold text-ink-700"
+          })
+        }
+      </div>
+    </article>
+  </form>
+
+  @await Html.PartialAsync("~/Views/Shared/Admin/Components/_FormActions.cshtml", new AdminFormActionsViewModel
+  {
+      FormId = "create-role-form",
+      CancelUrl = "/admin/roles"
+  })
+</main>
