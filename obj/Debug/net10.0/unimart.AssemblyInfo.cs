@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("unimart")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+984778a895f14deee34c2839e63947ba7c3befd3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d6ed6065031ed2b76ddb5c6e4e3d5a5d1cab421")]
 [assembly: System.Reflection.AssemblyProductAttribute("unimart")]
 [assembly: System.Reflection.AssemblyTitleAttribute("unimart")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -7324,3 +7324,4 @@ D:\don-net-projects\unimart\.codex-build-check\runtimes\win-x64\native\k5sprt64.
 D:\don-net-projects\unimart\.codex-build-check\runtimes\win-x64\native\krb5_64.dll
 D:\don-net-projects\unimart\.codex-build-check\runtimes\win-x64\native\krbcc64.dll
 D:\don-net-projects\unimart\.codex-build-check\runtimes\win\lib\net10.0\System.Windows.Extensions.dll
+D:\don-net-projects\unimart\obj\Debug\net10.0\unimart.sourcelink.json

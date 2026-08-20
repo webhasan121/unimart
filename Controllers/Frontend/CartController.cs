@@ -53,7 +53,14 @@ public class CartController : Controller
     [HttpGet("cart/items")]
     public async Task<IActionResult> Items()
     {
-        if (User.Identity?.IsAuthenticated != true) return Ok(new { items = Array.Empty<object>(), count = 0, subtotal = 0m });
+        if (User.Identity?.IsAuthenticated != true)
+            return Ok(new
+            {
+                items = Array.Empty<object>(),
+                count = 0,
+                subtotal = 0m,
+                shipping = 0m
+            });
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var items = await _db.CartItems.AsNoTracking().Where(i => i.Cart.UserId == userId)
             .Include(i => i.Product).Select(i => new { i.ProductId, i.Product.Name, i.Product.Sku, i.Product.ThumbnailUrl, i.Quantity, i.UnitPrice }).ToListAsync();
