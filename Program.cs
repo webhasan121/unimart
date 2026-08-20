@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.DataProtection;
+using System.Security.Cryptography.X509Certificates;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Unimart.Data;
 using Unimart.Infrastructure;
@@ -14,6 +16,36 @@ using Unimart.Services.Admin.Uploads;
 using Unimart.Services.Admin.Users;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var dataProtection = builder.Services
+    .AddDataProtection()
+    .SetApplicationName("Unimart");
+
+if (builder.Environment.IsProduction())
+{
+    var certificatePath =
+        builder.Configuration["DataProtection:CertificatePath"];
+
+    var certificatePassword =
+        builder.Configuration["DataProtection:CertificatePassword"];
+
+    if (string.IsNullOrWhiteSpace(certificatePath) ||
+        string.IsNullOrWhiteSpace(certificatePassword))
+    {
+        throw new InvalidOperationException(
+            "Data Protection certificate configuration is missing.");
+    }
+
+    var certificate = X509CertificateLoader.LoadPkcs12FromFile(
+        certificatePath,
+        certificatePassword,
+        X509KeyStorageFlags.EphemeralKeySet);
+
+    dataProtection
+        .PersistKeysToFileSystem(
+            new DirectoryInfo("/var/lib/unimart/dpkeys"))
+        .ProtectKeysWithCertificate(certificate);
+}
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? "server=localhost;port=3306;database=unimart_db;user=root;password=;";
