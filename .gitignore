@@ -1,0 +1,49 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Codex local files
+.codex-build-check/
+.codex-logs/
+.tmp/
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.*
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Test results
+TestResults/
+*.trx
+
+# Coverage
+coverage/
+
+# Publish output
+publish/
+
+# OS files
+.DS_Store
+Thumbs.db
