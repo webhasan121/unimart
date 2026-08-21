@@ -30,7 +30,7 @@ public class HomeController : Controller
             .ToListAsync();
 
         ViewBag.FeaturedCategories = categories;
-        const int pageSize = 12;
+        const int pageSize = 10;
         var productsQuery = _dbContext.Products
             .AsNoTracking()
             .Include(product => product.Category)
