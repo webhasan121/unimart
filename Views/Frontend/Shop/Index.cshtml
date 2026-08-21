@@ -2180,57 +2180,11 @@
     <!-- Product lists -->
 @foreach (var product in (ViewBag.Products as IReadOnlyList<Unimart.Models.Product> ?? []))
 {
-    var image = string.IsNullOrWhiteSpace(product.ThumbnailUrl)
-        ? "/frontend/assets/images/product-img/electronics/electronics-bg-trans-12-a-1.webp"
-        : product.ThumbnailUrl;
-
     <div class="col-lg-4 col-md-6 col-sm-6 col-6 mt--24">
-        <div class="rbt-card rbt-product-card has-hover-box-shadow dynamic-product-card">
-            <div class="inner">
-                <div class="rbt-card-img rbt-bg-color-default">
-                    <a href="/products/details/@product.Id">
-                        <img class="rbt-prd-img" src="@image" alt="@product.Name">
-                    </a>
-                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                        <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button"
-                            data-bs-toggle="modal" data-bs-target="#wishlistModal"
-                            data-tooltip="Add to wishlist" data-tooltip-position="left">
-                            <i class="fa-regular fa-heart"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="rbt-card-body">
-                    <a href="/categories/@product.Category?.Slug" class="rbt-card-subtitle rbt-card-catagories-text">
-                        @product.Category?.Name
-                    </a>
-                    <h2 class="rbt-card-title">
-                        <a href="/products/details/@product.Id">@product.Name</a>
-                    </h2>
-                    <div class="rbt-card-rating">
-                        <ul class="rbt-rating-icon-list">
-                            @for (var star = 0; star < 5; star++)
-                            {
-                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                            }
-                        </ul>
-                        <p class="rating-digit">(@(product.ReviewCount ?? 0))</p>
-                    </div>
-                    <div class="pricing-part">
-                        <span class="price-text">@product.Price.ToString("C")</span>
-                        <div class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
-                            @product.Stock in Stock
-                        </div>
-                    </div>
-                    <div class="prd-btn-grp">
-                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon js-add-to-cart" href="#" data-product-id="@product.Id">
-                            <i class="fa-regular fa-cart-shopping"></i> Add To Cart
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @await Html.PartialAsync("~/Views/Shared/Frontend/Components/_ProductCard.cshtml", product)
     </div>
-}</div>
+}
+</div>
 <!-- End Card Area -->
                     <div class="row mt--40 mt_sm--16">
                         <div class="col-12">

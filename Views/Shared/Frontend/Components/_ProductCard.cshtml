@@ -1,0 +1,52 @@
+@model Unimart.Models.Product
+@{
+    var image = string.IsNullOrWhiteSpace(Model.ThumbnailUrl)
+        ? "/frontend/assets/images/product-img/electronics/electronics-bg-trans-12-a-1.webp"
+        : Model.ThumbnailUrl;
+    var categoryName = Model.Category?.Name ?? "Uncategorized";
+    var categorySlug = Model.Category?.Slug ?? "";
+    var rating = Math.Clamp((int)Math.Round(Model.AverageRating ?? 5m), 0, 5);
+}
+
+
+<div class="rbt-card rbt-product-card has-hover-box-shadow dynamic-product-card">
+    <div class="inner">
+        <div class="rbt-card-img rbt-bg-color-default">
+            <a href="/products/details/@Model.Id">
+                <img class="rbt-prd-img" src="@image" alt="@Model.Name">
+            </a>
+            <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
+                <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal"
+                        data-bs-target="#wishlistModal" data-tooltip="Add to wishlist" data-tooltip-position="left">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+        </div>
+        <div class="rbt-card-body">
+            <a href="/categories/@categorySlug" class="rbt-card-subtitle rbt-card-catagories-text">@categoryName</a>
+            <h2 class="rbt-card-title"><a href="/products/details/@Model.Id">@Model.Name</a></h2>
+            <div class="rbt-card-rating">
+                <ul class="rbt-rating-icon-list">
+                    @for (var star = 0; star < 5; star++)
+                    {
+                        <li><i class="fa-solid fa-star @(star < rating ? "rbt-rated-icon" : "")"></i></li>
+                    }
+                </ul>
+                <p class="rating-digit">(@(Model.ReviewCount ?? 0))</p>
+            </div>
+            <div class="pricing-part">
+                <span class="price-text">@Model.Price.ToString("C")</span>
+                <div class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
+                    @Model.Stock in Stock
+                </div>
+            </div>
+            <div class="prd-btn-grp">
+                <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon js-add-to-cart"
+                   href="#" data-product-id="@Model.Id">
+                    <i class="fa-regular fa-cart-shopping"></i> Add To Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
